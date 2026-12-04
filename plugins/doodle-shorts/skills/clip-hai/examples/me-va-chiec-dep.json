@@ -78,7 +78,7 @@
       "sfx": [{"t": 0.0, "name": "tiptoe", "vol": 0.5}, {"t": 1.1, "name": "rimshot", "vol": 0.6}]
     }
   ],
-  "outro": {"text": "Follow {handle} nếu bạn cũng từng như Tèo!", "dur": 1.6, "tag": "Tập mới mỗi ngày"},
+  "outro": {"text": "Follow {handle} nếu bạn cũng từng như Tèo!", "dur": 3.0, "tag": "Tập mới mỗi ngày"},
   "publish": {
     "title": "Mẹ ném dép thần thánh... nhưng trúng ai? 🩴😂",
     "caption": "Chiếc dép của mẹ chưa bao giờ trượt... cho đến hôm nay 🤣 Ai từng bị mẹ bắt quả tang thức khuya điểm danh!",

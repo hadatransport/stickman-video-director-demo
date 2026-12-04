@@ -109,7 +109,7 @@ Nhân vật mục tiêu `crouch` (né) đúng lúc vật bay qua; người thứ
 ```
 
 ### Kết thúc có nút + CTA
-Shot cuối 1.8–2.4s: kẻ thắng `laughing`/`smug`, kẻ thua `sit_ground` + `cry` + `rain_cloud`, đám đông `cover_mouth`/`facepalm`, `sad_trombone` hoặc `rimshot`. Outro CTA tự đè 1.6s cuối.
+Shot cuối 1.8–2.4s: kẻ thắng `laughing`/`smug`, kẻ thua `sit_ground` + `cry` + `rain_cloud`, đám đông `cover_mouth`/`facepalm`, `sad_trombone` hoặc `rimshot`. Thẻ CTA cuối (outro) hiện 3s cuối (`outro.dur`), đứng yên đến khung hình cuối cùng.
 
 ## Kiểm soát chất lượng hình
 

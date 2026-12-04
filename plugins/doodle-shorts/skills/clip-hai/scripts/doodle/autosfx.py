@@ -212,7 +212,7 @@ def auto_events(story, starts):
     if story.get("hook", {}).get("text"):
         add(story["hook"].get("start", 0.0) + 0.02, "pop", 0.4, kind="fx")
     if story.get("outro", {}).get("text"):
-        add(total - story["outro"].get("dur", 1.5), "ding", 0.28, kind="fx")
+        add(total - story["outro"].get("dur", 3.0), "ding", 0.28, kind="fx")
     return dedupe(ev)
 
 

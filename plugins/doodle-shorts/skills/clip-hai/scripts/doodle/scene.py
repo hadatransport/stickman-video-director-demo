@@ -514,7 +514,7 @@ class Renderer:
         brand = story.get("brand", {})
         outro = story.get("outro")
         if outro and outro.get("text"):
-            od = outro.get("dur", 1.5)
+            od = outro.get("dur", 3.0)
             if gt >= self.total - od:
                 draw_outro(img, outro, gt - (self.total - od), W, H, brand.get("handle", ""))
         if brand.get("handle") and brand.get("watermark", True):
@@ -674,22 +674,33 @@ def draw_bubble(img, text, anchor, t, kind, W, H, side=None, size=1.0, head_x=No
 
 
 def draw_outro(img, outro, t, W, H, handle):
+    """End-card CTA: fades in once (0.2s), then stays perfectly still until the last frame."""
     d = ImageDraw.Draw(img, "RGBA")
-    k = clamp(t / 0.25)
+    k = clamp(t / 0.2)
     a = int(255 * k)
-    px = int(W * 0.042)
+    px = int(W * 0.05 * outro.get("size", 1.0))
     f = font("bold", px)
     text = outro["text"].replace("{handle}", handle)
-    lines = wrap(text, f, W * 0.86, d)
-    y = H * outro.get("y", 0.765)
-    for i, l in enumerate(lines):
-        d.text((W / 2, y + i * px * 1.25), l, font=f, fill=(35, 32, 28, a), anchor="mm",
-               stroke_width=max(3, px // 10), stroke_fill=(255, 255, 255, a))
+    lines = wrap(text, f, W * 0.8, d)
+    lh = px * 1.22
     tag = outro.get("tag")
+    tf = font("bold", int(px * 0.78))
+    tw = max(d.textlength(l, font=f) for l in lines)
+    pad = px * 0.55
+    box_h = lh * len(lines) + pad * 1.3 + (px * 1.25 if tag else 0)
+    cy = H * outro.get("y", 0.80)
+    x0, x1 = W / 2 - tw / 2 - pad, W / 2 + tw / 2 + pad
+    y0 = cy - box_h / 2
+    ink = (30, 28, 25, a)
+    d.rounded_rectangle((x0 + 6, y0 + 8, x1 + 6, y0 + box_h + 8), radius=int(px * 0.5), fill=(0, 0, 0, int(40 * k)))
+    d.rounded_rectangle((x0, y0, x1, y0 + box_h), radius=int(px * 0.5), fill=(255, 255, 255, int(245 * k)),
+                        outline=ink, width=max(3, int(W * 0.005)))
+    y = y0 + pad * 0.65 + lh / 2
+    for i, l in enumerate(lines):
+        d.text((W / 2, y + i * lh), l, font=f, fill=ink, anchor="mm")
     if tag:
-        tf = font("bold", int(px * 0.85))
-        tw = d.textlength(tag, font=tf)
-        ty = y + len(lines) * px * 1.25 + px * 0.2
-        d.rounded_rectangle((W / 2 - tw / 2 - px * 0.4, ty - px * 0.55, W / 2 + tw / 2 + px * 0.4, ty + px * 0.55),
+        tw2 = d.textlength(tag, font=tf)
+        ty = y + len(lines) * lh - lh / 2 + px * 0.75
+        d.rounded_rectangle((W / 2 - tw2 / 2 - px * 0.45, ty - px * 0.5, W / 2 + tw2 / 2 + px * 0.45, ty + px * 0.5),
                             radius=int(px * 0.3), fill=(226, 72, 60, a))
         d.text((W / 2, ty), tag, font=tf, fill=(255, 255, 255, a), anchor="mm")

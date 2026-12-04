@@ -34,7 +34,7 @@ Tên hợp lệ (pose, expr, prop, fx, sfx, mood…) luôn lấy từ `python3 s
   "voice": {"engine": "auto"},            // auto: file voice/ (ElevenLabs) -> edge-tts -> ú ớ | "gibberish": luôn ú ớ
   "captions": [ {"t0": 0.5, "t1": 2.0, "text": "phụ đề toàn cục"} ],  // tuỳ chọn (dùng khi có giọng đọc thật)
   "shots": [ ... ],
-  "outro": {"text": "Follow {handle} để xem tập sau!", "dur": 1.6, "tag": "Tập mới mỗi ngày"},
+  "outro": {"text": "Follow {handle} để xem tập sau!", "dur": 3.0, "tag": "Tập mới mỗi ngày"},   // thẻ CTA: hiện `dur` giây cuối, đứng yên đến hết video
   "cover_t": 6.9,                         // tuỳ chọn: giây lấy ảnh bìa (mặc định: shot cận mạnh nhất)
   "publish": { ... }
 }
