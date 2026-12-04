@@ -22,7 +22,9 @@ Tên hợp lệ (pose, expr, prop, fx, sfx, mood…) luôn lấy từ `python3 s
   "fps": 24,                              // 24 = cảm giác hoạt hình; 30 cũng được
   "size": [1080, 1920],                   // 9:16 chuẩn Reels/TikTok/Shorts
   "brand": {"handle": "@TenKenh", "watermark": true, "watermark_y": 0.725},
-  "setting": "park",                      // bối cảnh mặc định cho mọi shot
+  "style": "vivid",                       // vivid (mặc định): bối cảnh màu rực + chuyển động nền, trang phục sặc sỡ có hoạ tiết, má hồng, tư thế nảy, máy quay trôi nhẹ | classic: nét be nhạt kiểu cũ
+  "auto_fx": true,                        // (vivid) biểu tượng cảm xúc + hành động tự động: gân giận, giọt mồ hôi, tim bay, vạch u ám, lấp lánh, gai sốc, sao chóng mặt, vệt tốc độ + bụi khi chạy, bụi khi ngã
+  "setting": "park",                      // bối cảnh mặc định: park, street, beach, night, room, bedroom, classroom, kitchen, bathroom, office, plain
   "bg": "cream",                          // nền mặc định: cream | drama | night | dark | blue | pink | green | "#hex"
   "cast": { ... },
   "music": [ {"from": 0, "mood": "bouncy"}, ... ],
@@ -52,6 +54,7 @@ Tên hợp lệ (pose, expr, prop, fx, sfx, mood…) luôn lấy từ `python3 s
 - `preset`: adult, man, kid, girl, baby, elder, grandpa, woman, mom, dad, grandma, teacher, chubby, tall, boss, cool.
 - `tts` (giọng đọc): `{"eleven": "<voice_id>", "file_speed": 1.12, "file_pitch": 1.0, "edge": "vi-VN-HoaiMyNeural", "edge_rate": "+10%", "edge_pitch": "+20Hz", "speed": 1.08, "pitch": 2}`. Bỏ trống → lấy từ `channel.json > voices.<id>` rồi mặc định theo preset.
 - Ghi đè bất kỳ thuộc tính: `hair` (none, tuft, spiky, sidepart, bowl, long, bun, pigtails, curly, cap, bald_ring, wrap, mohawk), `hair_color`, `skin`, `shirt` (màu áo, null = cởi trần kiểu doodle), `bottom` (shorts, pants, skirt, dress, diaper, none), `bottom_color`, `mustache`, `glasses`, `wrinkles`, `lashes`, `accessory` (tie, sunglasses), `cap_color`, `voice` (cao độ giọng: 0.75 trầm … 2.2 em bé), `eye_scale`, `nose_scale`.
+- Trang phục (style vivid tự gán bộ màu nổi theo preset; ghi đè được): `shirt`, `pattern` (none, stripes, dots, stars, flowers), `pattern_color`, `bottom_color`, `foot` (màu giày), `cheeks` (true/false má hồng). Ví dụ: `{"preset": "kid", "shirt": "#7bd389", "pattern": "dots", "pattern_color": "#ffffff", "foot": "#ff4f4f"}`.
 - `ghost: true` → nhân vật nền mờ 42% (đám đông kiểu clip mẫu). `ghost_opacity` để chỉnh.
 - Giữ **id tiếng Việt không dấu, ngắn** (teo, me, bo, ongba, coGiao).
 
@@ -84,12 +87,13 @@ Nhân vật **không được liệt kê trong shot thì không xuất hiện** 
 | `zoom` | `[z0, z1]` zoom dần trong shot (mặc định `[1.0, 1.035]`); `1.15` = đẩy vào mạnh |
 | `punch` | giây xảy ra cú zoom giật (ví dụ `0.4`) |
 | `shake` | `[[t, dur, biên_độ_px], ...]` rung máy (10 nhẹ, 20 mạnh, 30 động đất) |
-| `bg` | nền shot: `drama` (hồng toả tròn — dùng cho cận cảm xúc), `night`, `dark`, `cream`, `#hex`, hoặc `["#trong", "#ngoai"]` gradient |
+| `bg` | nền shot: `drama` (hồng toả tròn — dùng cho cận cảm xúc), `rays` (tia nắng vàng xoay — đắc thắng, khoe), `love` (hồng tia xoay — mê mẩn), `shock` (tia đỏ cam — sốc), `gloom` (xanh xám vệt mưa — buồn, thất bại), `night`, `dark`, `cream`, `#hex`, hoặc `["#trong", "#ngoai"]` gradient |
 | `track` | `true` = máy bám theo nhân vật khi họ di chuyển (mặc định khoá khung tại t=0) |
 | `at` | thời điểm (s) lấy khung khi `track` false |
 | `pan` | `[[dx0,dy0],[dx1,dy1]]` lia máy |
 | `dx`, `dy`, `w`, `x`, `y` | tinh chỉnh tâm/độ rộng khung (đơn vị thế giới) |
 | `no_setting` | `true` = ẩn bối cảnh (nền trơn) |
+| `drift` | (vivid) `false` = tắt máy quay tự trôi/đẩy nhẹ trong shot |
 
 ### beat — hành động của nhân vật
 
@@ -156,6 +160,7 @@ Tư thế tuỳ biến: `"pose": {"base": "stand", "hf": ["mouth", 0.2, 0], "lea
 - Đặt theo toạ độ (`x`, `y`) hoặc gắn nhân vật: `on` + `at` (`head`, `head_top`, `mouth`, `hand_f`, `hand_b`, `chest`, `hip`, `feet`) + `dx`, `dy`.
 - Loại: impact, text_pop, dust, poof, smoke, stink, fart_cloud, sweat_fly, hearts, question, exclaim (`count`: 2 → "!!"), stars, splash (`color`), zzz, anger, sparkle, lightbulb, shock_lines, rain_cloud, confetti, tear_fountain, motion_lines (`dir`: -1 vệt về trái / 1 về phải), skull, music_notes, dollar, fire, ghost; toàn màn hình: `flash` (`strength`), `speed_lines` (`cx`, `cy` tâm 0..1).
 - `sfx`: tên âm thanh riêng cho fx, hoặc `false` để tắt tiếng tự động.
+- Hiệu ứng tự động (`auto_fx`, style vivid) chạy theo `expr` và `pose` của nhân vật — không cần đặt fx tay cho gân giận, mồ hôi, tim, sao... Tắt cho một shot: `"auto_fx": false` trên shot; cho một nhân vật trong một beat: `"auto_fx": false` trên beat.
 
 ### sfx — âm thanh đặt tay
 

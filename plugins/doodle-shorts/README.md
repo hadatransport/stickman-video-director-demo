@@ -61,6 +61,14 @@ SFX: tự sinh từ hành động trong kịch bản (bước chân theo nhịp 
 
 Lần đầu Claude tạo `doodle-shorts/channel.json` — sửa `handle` thành tên kênh của bạn (dùng cho watermark + lời kêu gọi theo dõi) và tuỳ chỉnh dàn nhân vật cố định. `NHAT-KY.md` ghi lại các clip đã làm để không lặp đề tài.
 
+## Hình ảnh sặc sỡ (style `vivid`, mặc định)
+
+- Bối cảnh màu rõ ràng và luôn chuyển động: mặt trời xoay tia, mây trôi, lá rơi, cỏ đung đưa, sóng biển, đèn giao thông đổi màu, khói bếp, sao nhấp nháy, rèm cửa bay, đồng hồ chạy.
+- Trang phục nổi bật, hài hước: áo màu có hoạ tiết (sọc, chấm bi, sao, hoa), quần và giày tương phản, má hồng. Mỗi preset có bộ màu riêng.
+- Biểu tượng cảm xúc tự động: gân giận + hơi nóng, giọt mồ hôi, tim bay, vạch u ám, lấp lánh, gai sốc, sao chóng mặt, vệt tốc độ + bụi khi chạy, bụi khi ngã.
+- Chuyển động: tư thế đổi có độ nảy, máy quay đẩy vào và trôi nhẹ; nền cận mới `rays`, `love`, `shock`, `gloom`.
+- Muốn kiểu tối giản cũ: `"style": "classic"` trong story.
+
 ## Bên trong
 
 - `skills/clip-hai/SKILL.md` — quy trình tự động 7 bước.

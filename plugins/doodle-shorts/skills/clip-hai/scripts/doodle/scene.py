@@ -12,6 +12,8 @@ from .draw import (EASES, INK, M, Pen, shash, clamp, composite, ease_out_back, h
 from .fonts import font
 from .props import draw_prop
 from .settings import GROUND, SETTING_BG, bg_color, draw_setting, radial_bg
+from .scenery import draw_vivid
+from . import emofx
 
 CYCLE_POSES = {"walk", "run", "panic_run", "sneak"}
 DRAMA = ("#fbeee2", "#ecc3b0")
@@ -42,6 +44,8 @@ def eval_char(ch: Character, beats, tl, gt, fps):
     st = dict(x=500.0, y=GROUND, face=1, expr="neutral", rot=0.0, scale=1.0, opacity=1.0,
               hold_f=None, hold_b=None, look=None, extras=[], z=0, shake=0.0, sq=0.0, arc=0.0)
     pose_prev, pose_cur, pose_t0, blend = "stand", "stand", -99.0, 0.12
+    expr_t0, land_t0 = -99.0, -99.0
+    no_auto_fx = False
     speed = 1.0
     talk_windows = []
     spin = 0.0
@@ -79,8 +83,11 @@ def eval_char(ch: Character, beats, tl, gt, fps):
                     b = dict(b)
                     b["pose"] = end_pose
                     bt = bt + dur
+        if "expr" in b and b["expr"] != st["expr"]:
+            expr_t0 = bt if bt > 0.01 else -99.0
         if "pose" in b and b["pose"] != pose_cur:
             pose_prev, pose_cur, pose_t0 = pose_cur, b["pose"], bt
+            land_t0 = bt if bt > 0.01 else -99.0
             blend = b.get("blend", 0.12)
         elif "pose" in b and bt > pose_t0 and b.get("pose") == pose_cur and "move_to" not in b:
             pass
@@ -94,6 +101,8 @@ def eval_char(ch: Character, beats, tl, gt, fps):
         if "hold_b" in b:
             st["hold_b"] = _hold(b["hold_b"])
         st["shake"] = b.get("shake", 0.0)
+        if "auto_fx" in b:
+            no_auto_fx = not b["auto_fx"]
         if "speed" in b:
             speed = b["speed"]
         if "rot" in b:
@@ -111,7 +120,10 @@ def eval_char(ch: Character, beats, tl, gt, fps):
     if pose_cur in ("wave", "flail", "laughing", "tremble"):
         phase = gt * 2 * math.pi * 2.2 * speed
     k = clamp((tl - pose_t0) / blend) if blend > 0 else 1.0
-    k = k * k * (3 - 2 * k)
+    if ch.s.get("style", "vivid") == "vivid" and pose_cur not in CYCLE_POSES and pose_prev not in CYCLE_POSES:
+        k = ease_out_back(k, 1.4)  # cartoon snap: slight overshoot, then settle
+    else:
+        k = k * k * (3 - 2 * k)
     st["pa"] = pose_dict(pose_prev, phase)
     st["pb"] = pose_dict(pose_cur, phase)
     st["pk"] = k
@@ -127,6 +139,10 @@ def eval_char(ch: Character, beats, tl, gt, fps):
             r = random.Random(int(gt * 12) + shash(ch.id) % 97)
             talk = max(0.0, 0.25 + 0.75 * abs(math.sin(gt * 2 * math.pi * 4.3 + shash(ch.id) % 7))) * r.uniform(0.6, 1.0)
     st["talk_open"] = talk
+    st["sq"] = st.get("sq", 0.0) + talk * 0.03  # head/body bob while speaking
+    st["expr_gt0"] = gt - (tl - expr_t0)
+    st["pose_gt0"] = gt - (tl - land_t0)
+    st["no_auto_fx"] = no_auto_fx
     no_blink = st["expr"] in ("shock", "surprised", "scream", "panic", "scared", "rage", "starstruck")
     st["blink"] = (not no_blink) and ((gt + ch.blink_offset) % 3.3) < 0.11
     st["time"] = gt
@@ -188,6 +204,36 @@ def world_points(ch, st, lay, mat):
 
 
 # ===================================================================== camera
+FANCY_BG = {"drama", "rays", "gloom", "shock", "love"}
+_FANCY = {"drama": ("#fff0e0", "#f2b8a0", "#f7c9b3"), "rays": ("#fff8c4", "#ffc94d", "#ffdc73"),
+          "gloom": ("#a9b4d6", "#4b5682", "#5d6894"), "shock": ("#f3e0ff", "#9d6bd9", "#b48ae6"),
+          "love": ("#ffe6ef", "#ff8fb1", "#ffa8c4")}
+
+
+def fancy_bg(size, kind, t):
+    """Close-up emotion backdrop: radial gradient + slowly turning sunburst rays (gloom: falling streaks)."""
+    inner, outer, ray = _FANCY[kind]
+    img = radial_bg(size, inner, outer).convert("RGB")
+    W, H = size
+    d = ImageDraw.Draw(img, "RGBA")
+    cx, cy = W / 2, H * 0.42
+    R = math.hypot(W, H)
+    if kind == "gloom":
+        for i in range(26):
+            x = (i * 97 + t * 40) % W
+            y = (i * 211 + t * 900) % (H + 300) - 300
+            d.line([(x, y), (x - 20, y + 140)], fill=(255, 255, 255, 60), width=max(2, W // 300))
+        return img
+    rc = tuple(int(ray[i:i + 2], 16) for i in (1, 3, 5))
+    n = 18
+    for i in range(n):
+        a0 = math.radians(i * 360 / n + t * 8)
+        a1 = a0 + math.radians(360 / n / 2)
+        d.polygon([(cx, cy), (cx + math.cos(a0) * R, cy + math.sin(a0) * R), (cx + math.cos(a1) * R, cy + math.sin(a1) * R)],
+                  fill=rc + (110,))
+    return img
+
+
 def camera_view(shot, cams_targets, W, H, tl):
     cam = shot.get("cam", {}) or {}
     frame = cam.get("frame", "wide")
@@ -332,7 +378,10 @@ class Renderer:
         bgname = cam.get("bg", SETTING_BG.get(setting, story.get("bg", "cream")))
         W, H, SW, SH = self.W, self.H, self.SW, self.SH
         # background
-        if bgname == "drama":
+        vivid = story.get("style", "vivid") == "vivid"
+        if bgname in FANCY_BG and vivid:
+            img = fancy_bg((SW, SH), bgname, gt)
+        elif bgname in FANCY_BG:
             img = radial_bg((SW, SH), DRAMA[0], DRAMA[1]).convert("RGB")
         elif isinstance(bgname, (list, tuple)):
             img = radial_bg((SW, SH), bgname[0], bgname[1]).convert("RGB")
@@ -345,14 +394,23 @@ class Renderer:
             tg = self.targets(idx, shot)
         cx, cy, vw = camera_view(shot, tg, SW, SH, tl)
         shx, shy = camera_shake(shot, tl, gt)
+        if vivid and cam.get("drift", True):
+            # living camera: slow push-in + gentle hand-held sway
+            if "zoom" not in cam:
+                vw /= 1 + 0.035 * clamp(tl / max(shot["dur"], 0.1))
+            shx += 3.0 * math.sin(gt * 0.9 + idx)
+            shy += 2.0 * math.sin(gt * 1.3 + idx * 2)
         s = SW / vw
         cam_m = M.T(SW / 2 + shx * self.ss, SH / 2 + shy * self.ss) @ M.S(s) @ M.T(-cx, -cy)
         pen = Pen(img, cam_m)
-        if bgname != "drama" and setting and not cam.get("no_setting"):
+        if bgname not in FANCY_BG and setting and not cam.get("no_setting"):
             dark = bgname in ("night", "dark")
             if dark and setting != "night":
                 pen.alpha = 0.18
-            draw_setting(pen, setting, gt)
+            if vivid:
+                draw_vivid(pen, setting, gt)
+            else:
+                draw_setting(pen, setting, gt)
             pen.alpha = 1.0
         # shadows
         for cid, (ch, st, lay, mat, wp) in chars.items():
@@ -381,6 +439,11 @@ class Renderer:
             else:
                 self._draw_char(pen, ch, st, lay, mat, gt)
         self._props(pen, props, tl, gt, front=True)
+        # automatic emotion / action symbols
+        if vivid and story.get("auto_fx", True) and shot.get("auto_fx", True):
+            for cid, (ch, st, lay, mat, wp) in order:
+                if st.get("opacity", 1.0) > 0.5 and not ch.s.get("ghost"):
+                    emofx.draw_char_fx(pen, ch, st, wp, gt)
         # world fx
         for i, f in enumerate(shot.get("fx") or []):
             if f["type"] in FX.SCREEN_FX:

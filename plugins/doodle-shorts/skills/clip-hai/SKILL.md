@@ -37,6 +37,7 @@ Theo khung nhịp mục 3 của playbook: 6–9 shot, tổng 10–20s, cú đả
 
 ### 3. Viết `story.json`
 - Tạo thư mục `doodle-shorts/<YYYYMMDD>-<slug>/story.json`.
+- Hình ảnh mặc định `"style": "vivid"`: bối cảnh màu có chuyển động, trang phục sặc sỡ có hoạ tiết, biểu tượng cảm xúc/hành động tự sinh theo `expr`/`pose` (không cần đặt fx tay cho mồ hôi, gân giận, tim, bụi chạy…). Cận cảm xúc chọn nền theo cảm xúc: `rays` đắc thắng, `love` mê mẩn, `shock` sốc, `gloom` thất bại, `drama` mặc định. Cho nhân vật chính bộ áo riêng (`shirt`, `pattern`, `foot`) khi muốn nhận diện kênh.
 - Đặc tả: `references/story-schema.md`. Công thức shot dán sẵn: `references/style-and-shot-recipes.md`. Âm thanh: `references/sound-and-publishing.md`.
 - Tên hợp lệ: `python3 SKILL_DIR/scripts/catalog.py`. Ảnh tham chiếu tư thế/biểu cảm/đạo cụ: `SKILL_DIR/assets/catalog/*.png` (xem khi chưa chắc).
 - Mẫu hoàn chỉnh để bắt chước cấu trúc: `SKILL_DIR/examples/*.json` (karma vỏ chuối, trả đũa gross, trúng nhầm người — gia đình ban đêm, bị bắt quả tang — công sở). **`khoe-kem.json` là mẫu chuẩn có thoại thật** (kèm thư mục `voice/`): bắt chước nhịp thoại + callback của nó.

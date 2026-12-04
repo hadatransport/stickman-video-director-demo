@@ -13,6 +13,7 @@ DEFAULTS = {
     "fps": 24,
     "size": [1080, 1920],
     "setting": "plain",
+    "style": "vivid",
     "lang": "vi",
     "brand": {"handle": "", "watermark": True},
     "music": [{"from": 0, "mood": "bouncy"}],
@@ -35,6 +36,9 @@ def load_story(path_or_dict):
         story.setdefault(k, json.loads(json.dumps(v)))
     if isinstance(story.get("brand"), str):
         story["brand"] = {"handle": story["brand"], "watermark": True}
+    for spec in (story.get("cast") or {}).values():
+        if isinstance(spec, dict):
+            spec.setdefault("style", story["style"])
     errors, warnings = validate(story)
     if errors:
         raise StoryError("Story has errors:\n- " + "\n- ".join(errors))

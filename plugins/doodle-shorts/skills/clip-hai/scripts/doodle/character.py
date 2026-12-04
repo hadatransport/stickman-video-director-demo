@@ -30,7 +30,7 @@ BASE = dict(
     shirt=None, bottom="shorts", bottom_color="#a9bba6", eye_scale=1.0,
     nose="round", nose_scale=1.0, mustache=False, beard=False, wrinkles=False,
     lashes=False, glasses=False, brows="normal", voice=1.0, lean=0.0,
-    foot=FOOT, accessory=None, line=6.0,
+    foot=FOOT, accessory=None, line=6.0, pattern="none", pattern_color="#ffffff", cheeks=False,
 )
 
 PRESETS = {
@@ -206,12 +206,47 @@ def cycle_pose(name, ph, base):
 ANCHORS = ("mouth", "eyes", "chin", "ear", "face", "belly", "hip", "head_top", "ground", "back_head")
 
 
+# "vivid" style: colourful outfits that pop on screen (default). "classic" = muted original look.
+VIVID_SKIN = "#f3d5b5"
+VIVID = {
+    "adult":   dict(shirt="#4fa3e0", pattern="none", bottom="pants", bottom_color="#3b4a6b", foot="#7a5235"),
+    "man":     dict(shirt="#2fb38a", pattern="stripes", pattern_color="#e8f7ef", bottom="pants",
+                    bottom_color="#40465c", foot="#5a4030"),
+    "kid":     dict(shirt="#ffc93c", pattern="stripes", pattern_color="#ff6b4a", bottom="shorts",
+                    bottom_color="#3f7fe0", foot="#ff4f4f", hair_color="#3a2a20"),
+    "girl":    dict(shirt="#ff8fb8", pattern="dots", pattern_color="#ffffff", bottom="skirt",
+                    bottom_color="#9b6bff", foot="#ff4f8b", hair_color="#2e211b"),
+    "baby":    dict(shirt="#9be2ff", pattern="dots", pattern_color="#ffffff", foot="#ffd9e8"),
+    "elder":   dict(shirt="#c98b4b", pattern="none", bottom="pants", bottom_color="#6b5844", foot="#4a3a2c"),
+    "grandpa": dict(shirt="#e8d9a8", pattern="stripes", pattern_color="#c9a15e", bottom="pants",
+                    bottom_color="#7a6a55", foot="#4a3a2c"),
+    "woman":   dict(shirt="#ff6f61", pattern="none", bottom="skirt", bottom_color="#ffd166", foot="#c2185b"),
+    "mom":     dict(shirt="#b06fe0", pattern="flowers", pattern_color="#ffe066", bottom="pants",
+                    bottom_color="#3c5aa6", foot="#8a3a5a"),
+    "dad":     dict(shirt="#3a86ff", pattern="stripes", pattern_color="#cfe2ff", bottom="pants",
+                    bottom_color="#5b4a3a", foot="#3a2c22"),
+    "grandma": dict(shirt="#c77dff", pattern="flowers", pattern_color="#ffffff", bottom="skirt",
+                    bottom_color="#6a4c93", foot="#5a3a4a"),
+    "teacher": dict(shirt="#ffffff", pattern="none", bottom="skirt", bottom_color="#d62839", foot="#2b2d42",
+                    accessory="tie"),
+    "chubby":  dict(shirt="#ff7f2a", pattern="stars", pattern_color="#fff3b0", bottom="shorts",
+                    bottom_color="#2d9c5a", foot="#2b6cff", hair_color="#3a2a20"),
+    "tall":    dict(shirt="#00b4a6", pattern="stripes", pattern_color="#ffffff", bottom="pants",
+                    bottom_color="#ff9f1c", foot="#5a3a2a"),
+    "boss":    dict(shirt="#2b3a67", pattern="none", bottom="pants", bottom_color="#1f2a4a", foot="#111111"),
+    "cool":    dict(shirt="#111827", pattern="none", bottom="pants", bottom_color="#4b5563", foot="#ef4444"),
+}
+
+
 def resolve_spec(spec, cid):
     s = dict(BASE)
     preset = spec.get("preset", "adult")
     if preset not in PRESETS:
         raise ValueError(f"cast '{cid}': unknown preset '{preset}'. Options: {', '.join(PRESETS)}")
     s.update(PRESETS[preset])
+    if spec.get("style", "vivid") == "vivid":
+        s.update(skin=VIVID_SKIN, cheeks=True)
+        s.update(VIVID.get(preset, {}))
     for k, v in spec.items():
         if k != "preset":
             s[k] = v
@@ -401,6 +436,40 @@ class Character:
         else:
             pen.taper(pts, w0 + lw * 1.6, w1 + lw * 1.6, INK)
             pen.taper(pts, w0, w1, col)
+        if s["shirt"] and s.get("pattern", "none") != "none":
+            self._pattern(pen, pts, w0, w1, s["pattern"], s.get("pattern_color", "#ffffff"))
+
+    def _pattern(self, pen, pts, w0, w1, kind, pc):
+        """Shirt print inside the torso band (stripes / dots / stars / flowers)."""
+        n = len(pts)
+        for i in range(1, n - 1):
+            k = i / (n - 1)
+            if kind == "stripes" and i % 2 == 1:
+                x, y = pts[i]
+                dx, dy = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
+                L = math.hypot(dx, dy) or 1
+                nx, ny = -dy / L, dx / L
+                hw = (w0 + (w1 - w0) * k) * 0.5 * 0.86
+                pen.stroke([(x - nx * hw, y - ny * hw), (x + nx * hw, y + ny * hw)], pc, max(3.0, (w0 + w1) * 0.09),
+                           caps=False)
+            elif kind in ("dots", "stars", "flowers") and i % 3 == 1:
+                x, y = pts[i]
+                hw = (w0 + (w1 - w0) * k) * 0.5
+                for j, off in enumerate((-0.45, 0.45) if hw > 14 else (0.0,)):
+                    ox = x + off * hw + (hw * 0.15 if (i // 3) % 2 else 0)
+                    r = max(2.5, hw * 0.16)
+                    if kind == "dots":
+                        pen.circle((ox, y), r, fill=pc, outline=None)
+                    elif kind == "stars":
+                        st_ = [(ox + math.cos(math.radians(a * 36 - 90)) * (r * 1.5 if a % 2 == 0 else r * 0.65),
+                                y + math.sin(math.radians(a * 36 - 90)) * (r * 1.5 if a % 2 == 0 else r * 0.65))
+                               for a in range(10)]
+                        pen.poly(st_, fill=pc, outline=None)
+                    else:
+                        for a in range(5):
+                            pen.circle((ox + math.cos(a * 1.2566) * r * 0.9, y + math.sin(a * 1.2566) * r * 0.9),
+                                       r * 0.6, fill=pc, outline=None)
+                        pen.circle((ox, y), r * 0.5, fill="#ff8a3d", outline=None)
 
     def _bottom(self, pen, lay, lw):
         s = self.s
@@ -792,6 +861,9 @@ class Character:
 
     def _extras(self, pen, extras, E, rx, ry, hw, hh, lw, st, front):
         t = st.get("time", 0.0)
+        if self.s.get("cheeks") and "blush" not in extras and st.get("expr") not in ("sad", "cry", "gross", "puke"):
+            for ex, ey, k, tag in E:
+                pen.ellipse(ex, ey + ry * 1.1, rx * 0.55, ry * 0.2, 0, fill=with_alpha(BLUSH, 0.3), outline=None)
         if "blush" in extras:
             for ex, ey, k, tag in E:
                 pen.ellipse(ex, ey + ry * 1.05, rx * 0.7, ry * 0.25, 0, fill=with_alpha(BLUSH, 0.55), outline=None)

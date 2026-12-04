@@ -2,11 +2,14 @@
 
 ## DNA hình ảnh (đã khoá trong code — không cần mô tả lại)
 
-- Nền kem `#F6F3D8`, bối cảnh nét mảnh màu be nhạt (không tranh chỗ nhân vật).
+- **Style `vivid` (mặc định):** bối cảnh màu rõ ràng — trời xanh, mặt trời xoay tia, mây trôi, đồi, cây táo, bụi hoa, cỏ đung đưa, lá rơi; phòng có tường, sàn gỗ, cửa sổ rèm bay, đồng hồ chạy, tranh, chậu cây; biển có sóng; đêm có sao nhấp nháy, đom đóm. Viền nâu `#6e5b47` mềm hơn viền nhân vật để nhân vật luôn nổi lên trước.
+- Trang phục vivid: áo màu bão hoà có hoạ tiết (sọc, chấm bi, sao, hoa), quần tương phản, giày màu, da ấm `#f3d5b5`, má hồng. Mỗi preset một bộ màu riêng — hai nhân vật cạnh nhau luôn phân biệt được.
+- Chuyển động vivid: tư thế đổi có độ nảy (overshoot), người nói nhún nhẹ, máy quay đẩy vào + trôi chậm, biểu tượng cảm xúc tự sinh.
+- Style `classic`: nền kem `#F6F3D8`, bối cảnh nét mảnh màu be nhạt, nhân vật xám — dùng khi muốn giống clip mẫu tối giản.
 - Nhân vật: đầu "hạt đậu" to (≈1/3 chiều cao), mắt bầu dục màu kem con ngươi đen có chấm sáng, mũi tròn lồi, lông mày đen dày; thân ống mảnh; tay "mì sợi" đen với bàn tay tròn đen kiểu găng; chân ống màu da, bàn chân dẹt xám to.
 - Viền đen dày, bóng nhẹ phía sau đầu, bóng mờ dưới chân.
 - Đám đông = nhân vật `ghost` mờ 42%.
-- Cận cảm xúc = nền `drama` (hồng toả tròn) + `speed_lines` khi sốc cực độ.
+- Cận cảm xúc = nền `drama` (hồng toả tròn) + `speed_lines` khi sốc cực độ. Vivid có thêm `rays` (đắc thắng), `love`, `shock`, `gloom` (thất bại).
 - Chữ: Nunito 900 (bong bóng, thẻ CTA cuối), Anton (từ tượng thanh), watermark trắng mờ dưới chân.
 
 ## Ngữ pháp máy quay
