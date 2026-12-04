@@ -1,0 +1,589 @@
+{
+  "title": "Cười người hôm trước, hôm sau vỏ chuối",
+  "slug": "qua-bao-vo-chuoi",
+  "formula": "karma",
+  "fps": 24,
+  "size": [
+    1080,
+    1920
+  ],
+  "brand": {
+    "handle": "@KenhCuaBan",
+    "watermark": true
+  },
+  "setting": "park",
+  "cast": {
+    "teo": {
+      "preset": "kid"
+    },
+    "ongba": {
+      "preset": "elder"
+    },
+    "f1": {
+      "preset": "adult",
+      "ghost": true,
+      "hair": "spiky"
+    },
+    "f2": {
+      "preset": "woman",
+      "ghost": true
+    }
+  },
+  "hook": {
+    "text": "Cười người ngã thì phải chuẩn bị tinh thần 😅",
+    "dur": 2.4
+  },
+  "music": [
+    {
+      "from": 0,
+      "mood": "bouncy"
+    },
+    {
+      "from": 4.6,
+      "mood": "sneaky"
+    },
+    {
+      "from": 6.5,
+      "mood": "none"
+    },
+    {
+      "from": 8.2,
+      "mood": "silly"
+    }
+  ],
+  "shots": [
+    {
+      "dur": 1.5,
+      "cam": {
+        "frame": "wide",
+        "shake": [
+          [
+            1.0,
+            0.3,
+            14
+          ]
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 250,
+            "face": 1,
+            "pose": "walk",
+            "expr": "happy",
+            "move_to": [
+              430,
+              null
+            ],
+            "dur": 0.7
+          },
+          {
+            "t": 0.7,
+            "pose": "slip",
+            "expr": "shock",
+            "vocal": "ow",
+            "blend": 0.06
+          },
+          {
+            "t": 1.0,
+            "pose": "lie",
+            "expr": "dizzy",
+            "blend": 0.08,
+            "bounce": 0.25
+          }
+        ],
+        "ongba": [
+          {
+            "t": 0,
+            "x": 690,
+            "face": -1,
+            "pose": "idle",
+            "expr": "neutral"
+          }
+        ],
+        "f1": [
+          {
+            "t": 0,
+            "x": 800,
+            "face": -1,
+            "pose": "stand",
+            "expr": "neutral"
+          }
+        ],
+        "f2": [
+          {
+            "t": 0,
+            "x": 880,
+            "face": -1,
+            "pose": "stand",
+            "expr": "neutral"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "banana_peel",
+          "x": 440,
+          "y": 1000,
+          "keys": [
+            {
+              "t": 0.7,
+              "x": 440,
+              "y": 1000
+            },
+            {
+              "t": 1.1,
+              "x": 360,
+              "y": 1000,
+              "rot": -160,
+              "arc": 160
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "t": 1.0,
+          "type": "impact",
+          "x": 380,
+          "y": 950,
+          "text": "BỊCH!"
+        },
+        {
+          "t": 1.05,
+          "type": "stars",
+          "on": "teo",
+          "at": "head",
+          "dur": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.7,
+          "name": "slip"
+        },
+        {
+          "t": 1.0,
+          "name": "thud"
+        }
+      ]
+    },
+    {
+      "dur": 1.3,
+      "cam": {
+        "frame": "full",
+        "on": [
+          "ongba",
+          "f1"
+        ],
+        "zoom": [
+          1.0,
+          1.06
+        ]
+      },
+      "chars": {
+        "ongba": [
+          {
+            "t": 0,
+            "x": 690,
+            "face": -1,
+            "pose": "point_laugh",
+            "expr": "laugh",
+            "vocal": "laugh"
+          },
+          {
+            "t": 0.4,
+            "pose": "laughing",
+            "expr": "laugh",
+            "say": "Há há há!"
+          }
+        ],
+        "f1": [
+          {
+            "t": 0.1,
+            "x": 800,
+            "face": -1,
+            "pose": "laughing",
+            "expr": "laugh"
+          }
+        ],
+        "f2": [
+          {
+            "t": 0,
+            "x": 880,
+            "face": -1,
+            "pose": "laugh_back",
+            "expr": "laugh"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "crowd_laugh",
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "dur": 0.9,
+      "cam": {
+        "frame": "close",
+        "on": "teo",
+        "bg": "drama",
+        "zoom": [
+          1.0,
+          1.12
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 400,
+            "face": 1,
+            "pose": "stand",
+            "expr": "angry"
+          },
+          {
+            "t": 0.35,
+            "expr": "rage",
+            "shake": 2.5,
+            "vocal": "angry"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.35,
+          "type": "anger",
+          "on": "teo",
+          "at": "head_top",
+          "dx": -40,
+          "dy": 30
+        }
+      ]
+    },
+    {
+      "dur": 1.5,
+      "cam": {
+        "frame": "medium",
+        "on": "teo"
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 400,
+            "face": 1,
+            "pose": "pick_up",
+            "expr": "evil",
+            "blend": 0.15
+          },
+          {
+            "t": 0.45,
+            "pose": "throw_windup",
+            "expr": "evil",
+            "hold": "banana_peel"
+          },
+          {
+            "t": 0.95,
+            "pose": "throw",
+            "expr": "grin",
+            "hold": null,
+            "blend": 0.06
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "banana_peel",
+          "x": 480,
+          "y": 1000,
+          "until": 0.45
+        },
+        {
+          "type": "banana_peel",
+          "from": 0.95,
+          "x": 470,
+          "y": 840,
+          "keys": [
+            {
+              "t": 0.95,
+              "x": 470,
+              "y": 840
+            },
+            {
+              "t": 1.5,
+              "x": 900,
+              "y": 1000,
+              "rot": 540,
+              "arc": 220,
+              "ease": "linear"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.95,
+          "name": "whoosh"
+        }
+      ],
+      "bubbles": [
+        {
+          "t": 0.1,
+          "dur": 0.8,
+          "on": "teo",
+          "text": "Hừm...",
+          "kind": "think"
+        }
+      ]
+    },
+    {
+      "dur": 1.6,
+      "cam": {
+        "frame": "wide",
+        "shake": [
+          [
+            1.15,
+            0.35,
+            20
+          ]
+        ]
+      },
+      "chars": {
+        "ongba": [
+          {
+            "t": 0,
+            "x": 520,
+            "face": 1,
+            "pose": "walk",
+            "expr": "smug",
+            "move_to": [
+              650,
+              null
+            ],
+            "dur": 0.6
+          },
+          {
+            "t": 0.6,
+            "pose": "slip",
+            "expr": "scream",
+            "vocal": "scream",
+            "blend": 0.05,
+            "rot": -40,
+            "rot_dur": 0.4
+          },
+          {
+            "t": 1.15,
+            "pose": "lie",
+            "expr": "dizzy",
+            "rot": 0,
+            "bounce": 0.3,
+            "blend": 0.06
+          }
+        ],
+        "teo": [
+          {
+            "t": 0,
+            "x": 160,
+            "face": 1,
+            "pose": "hands_hips",
+            "expr": "smug"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "banana_peel",
+          "x": 660,
+          "y": 1000,
+          "keys": [
+            {
+              "t": 0.6,
+              "x": 660
+            },
+            {
+              "t": 1.0,
+              "x": 560,
+              "y": 1000,
+              "rot": 200,
+              "arc": 200
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.6,
+          "type": "motion_lines",
+          "on": "ongba",
+          "at": "hip",
+          "dir": -1
+        },
+        {
+          "t": 1.15,
+          "type": "impact",
+          "x": 700,
+          "y": 950,
+          "text": "RẦM!",
+          "scale": 1.3
+        },
+        {
+          "t": 1.15,
+          "type": "dust",
+          "x": 700,
+          "y": 990
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.6,
+          "name": "slip"
+        },
+        {
+          "t": 1.15,
+          "name": "impact"
+        }
+      ]
+    },
+    {
+      "dur": 0.9,
+      "cam": {
+        "frame": "xclose",
+        "on": "ongba",
+        "bg": "drama",
+        "zoom": [
+          1.0,
+          1.1
+        ]
+      },
+      "chars": {
+        "ongba": [
+          {
+            "t": 0,
+            "x": 600,
+            "face": 0,
+            "pose": "stand",
+            "expr": "panic",
+            "shake": 3,
+            "vocal": "scream"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0,
+          "type": "speed_lines",
+          "dur": 0.9
+        },
+        {
+          "t": 0.1,
+          "type": "sweat_fly",
+          "on": "ongba",
+          "at": "head"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "record_scratch"
+        }
+      ]
+    },
+    {
+      "dur": 2.1,
+      "cam": {
+        "frame": "wide",
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 330,
+            "face": 1,
+            "pose": "point_laugh",
+            "expr": "laugh",
+            "vocal": "giggle"
+          },
+          {
+            "t": 0.5,
+            "pose": "laughing",
+            "say": "Hí hí!"
+          }
+        ],
+        "ongba": [
+          {
+            "t": 0,
+            "x": 640,
+            "face": -1,
+            "pose": "sit_ground",
+            "expr": "cry",
+            "vocal": "cry"
+          }
+        ],
+        "f1": [
+          {
+            "t": 0,
+            "x": 800,
+            "face": -1,
+            "pose": "cover_mouth",
+            "expr": "shock"
+          }
+        ],
+        "f2": [
+          {
+            "t": 0,
+            "x": 880,
+            "face": -1,
+            "pose": "facepalm",
+            "expr": "embarrassed"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.1,
+          "type": "rain_cloud",
+          "on": "ongba",
+          "at": "head_top",
+          "dy": -70,
+          "dur": 2.0
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "sad_trombone",
+          "vol": 0.6
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "text": "Theo dõi {handle} để xem tập sau!",
+    "dur": 1.6,
+    "tag": "Tập mới mỗi ngày"
+  },
+  "publish": {
+    "title": "Cười người hôm trước... hôm sau vỏ chuối 🍌😂",
+    "caption": "Ông Ba cười hơi sớm 🤣 Tag đứa bạn hay cười trên nỗi đau của bạn!",
+    "hashtags": [
+      "hoathinh",
+      "hai",
+      "cliphai",
+      "funny",
+      "animation",
+      "doodle",
+      "shorts",
+      "reels"
+    ],
+    "pinned_comment": "Bạn đứng về phe Tèo hay ông Ba? 👇"
+  }
+}

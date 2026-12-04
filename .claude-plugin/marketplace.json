@@ -1,0 +1,12 @@
+{
+  "name": "stickman-video-director-demo",
+  "owner": {"name": "hadatransport"},
+  "plugins": [
+    {
+      "name": "doodle-shorts",
+      "source": "./plugins/doodle-shorts",
+      "description": "Clip hoạt hình doodle hài ngắn tự động cho Facebook Reels, TikTok, YouTube Shorts.",
+      "version": "1.0.0"
+    }
+  ]
+}

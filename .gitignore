@@ -6,3 +6,5 @@ node_modules/
 __pycache__/
 *.pyc
 autopilot-work/
+plugins/doodle-shorts/skills/clip-hai/examples/out/
+doodle-shorts/*/out/

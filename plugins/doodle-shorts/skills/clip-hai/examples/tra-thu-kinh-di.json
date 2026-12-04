@@ -1,0 +1,590 @@
+{
+  "title": "Bắt nạt em thì nhận cái kết thối",
+  "slug": "tra-thu-kinh-di",
+  "formula": "revenge-gross",
+  "brand": {
+    "handle": "@KenhCuaBan"
+  },
+  "setting": "room",
+  "cast": {
+    "teo": {
+      "preset": "kid"
+    },
+    "anh": {
+      "preset": "man",
+      "hair": "spiky",
+      "hair_color": "#3a2e26",
+      "shirt": "#b8c9a9"
+    },
+    "b1": {
+      "preset": "adult",
+      "ghost": true
+    },
+    "b2": {
+      "preset": "woman",
+      "ghost": true
+    }
+  },
+  "hook": {
+    "text": "Đừng bao giờ bắt nạt em út...",
+    "dur": 2.2
+  },
+  "music": [
+    {
+      "from": 0,
+      "mood": "bouncy"
+    },
+    {
+      "from": 3.3,
+      "mood": "sneaky"
+    },
+    {
+      "from": 6.2,
+      "mood": "dramatic"
+    },
+    {
+      "from": 9.0,
+      "mood": "chase"
+    }
+  ],
+  "shots": [
+    {
+      "dur": 1.6,
+      "cam": {
+        "frame": "wide",
+        "shake": [
+          [
+            0.55,
+            0.25,
+            10
+          ]
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 430,
+            "face": 1,
+            "pose": "idle",
+            "expr": "happy"
+          },
+          {
+            "t": 0.5,
+            "pose": "sit_ground",
+            "expr": "shock",
+            "blend": 0.08,
+            "bounce": 0.3,
+            "vocal": "ow"
+          }
+        ],
+        "anh": [
+          {
+            "t": 0,
+            "x": 560,
+            "face": -1,
+            "pose": "stand",
+            "expr": "evil"
+          },
+          {
+            "t": 0.4,
+            "pose": "push",
+            "blend": 0.08
+          },
+          {
+            "t": 0.8,
+            "pose": "point_laugh",
+            "expr": "laugh",
+            "say": "Ha ha, lùn tịt!"
+          }
+        ],
+        "b1": [
+          {
+            "t": 0,
+            "x": 720,
+            "face": -1,
+            "pose": "laughing",
+            "expr": "laugh"
+          }
+        ],
+        "b2": [
+          {
+            "t": 0,
+            "x": 800,
+            "face": -1,
+            "pose": "laugh_back",
+            "expr": "laugh"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.5,
+          "type": "impact",
+          "x": 420,
+          "y": 960,
+          "text": "BỊCH!",
+          "scale": 0.8
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.45,
+          "name": "whoosh_short"
+        },
+        {
+          "t": 0.5,
+          "name": "thud"
+        },
+        {
+          "t": 0.9,
+          "name": "crowd_laugh",
+          "vol": 0.45
+        }
+      ]
+    },
+    {
+      "dur": 1.1,
+      "cam": {
+        "frame": "close",
+        "on": "teo",
+        "zoom": [
+          1.0,
+          1.1
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 430,
+            "face": 1,
+            "pose": "stand",
+            "expr": "cry",
+            "vocal": "whimper"
+          },
+          {
+            "t": 0.6,
+            "expr": "determined",
+            "look": "back"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.65,
+          "type": "lightbulb",
+          "on": "teo",
+          "at": "head_top",
+          "dy": -20
+        }
+      ]
+    },
+    {
+      "dur": 1.5,
+      "setting": "bathroom",
+      "cam": {
+        "frame": "full",
+        "on": "teo"
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 330,
+            "face": 1,
+            "pose": "sneak",
+            "expr": "evil",
+            "move_to": [
+              470,
+              null
+            ],
+            "dur": 0.9
+          },
+          {
+            "t": 1.0,
+            "pose": "peek",
+            "expr": "evil"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "toilet",
+          "x": 610,
+          "y": 1000
+        }
+      ],
+      "fx": [
+        {
+          "t": 1.0,
+          "type": "stink",
+          "x": 610,
+          "y": 880
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "tiptoe",
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "dur": 1.1,
+      "cam": {
+        "frame": "xclose",
+        "on": "anh",
+        "bg": "drama",
+        "zoom": [
+          1.0,
+          1.15
+        ]
+      },
+      "chars": {
+        "anh": [
+          {
+            "t": 0,
+            "x": 560,
+            "face": 0,
+            "pose": "stand",
+            "expr": "shock"
+          },
+          {
+            "t": 0.35,
+            "expr": "scared",
+            "shake": 2,
+            "say": "Ê... mày cầm cái gì đó?",
+            "bubble": "say"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.0,
+          "type": "shock_lines",
+          "on": "anh",
+          "at": "head"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "suspense",
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "dur": 1.8,
+      "cam": {
+        "frame": "wide"
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 360,
+            "face": 1,
+            "pose": "hold_out",
+            "expr": "evil",
+            "hold": {
+              "prop": "poop",
+              "scale": 0.85
+            }
+          }
+        ],
+        "anh": [
+          {
+            "t": 0,
+            "x": 580,
+            "face": 0,
+            "pose": "hands_up",
+            "expr": "panic",
+            "vocal": "scream",
+            "shake": 2.5
+          }
+        ],
+        "b1": [
+          {
+            "t": 0,
+            "x": 710,
+            "face": 0,
+            "pose": "hands_up",
+            "expr": "scared"
+          }
+        ],
+        "b2": [
+          {
+            "t": 0,
+            "x": 820,
+            "face": 0,
+            "pose": "cover_mouth",
+            "expr": "gross"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.1,
+          "type": "stink",
+          "on": "teo",
+          "at": "hand_f",
+          "dy": -60,
+          "dur": 1.7
+        },
+        {
+          "t": 0.2,
+          "type": "exclaim",
+          "on": "anh",
+          "at": "head_top",
+          "count": 2
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "crowd_scream",
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "dur": 1.4,
+      "cam": {
+        "frame": "medium",
+        "on": [
+          "teo",
+          "anh"
+        ],
+        "track": false
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 380,
+            "face": 1,
+            "pose": "throw_windup",
+            "expr": "evil",
+            "hold": {
+              "prop": "poop",
+              "scale": 0.8
+            }
+          },
+          {
+            "t": 0.5,
+            "pose": "throw",
+            "expr": "grin",
+            "hold": null,
+            "blend": 0.05
+          }
+        ],
+        "anh": [
+          {
+            "t": 0,
+            "x": 620,
+            "face": -1,
+            "pose": "hands_up",
+            "expr": "panic"
+          },
+          {
+            "t": 0.85,
+            "pose": "stunned",
+            "expr": "gross",
+            "extras": [
+              "green"
+            ],
+            "bounce": 0.2
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "poop",
+          "from": 0.5,
+          "until": 0.85,
+          "x": 430,
+          "y": 760,
+          "scale": 0.8,
+          "keys": [
+            {
+              "t": 0.5,
+              "x": 430,
+              "y": 760
+            },
+            {
+              "t": 0.85,
+              "x": 640,
+              "y": 640,
+              "rot": 360,
+              "arc": 120,
+              "ease": "linear"
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.85,
+          "type": "splash",
+          "on": "anh",
+          "at": "head",
+          "color": "#6e4126"
+        },
+        {
+          "t": 0.85,
+          "type": "text_pop",
+          "on": "anh",
+          "at": "head_top",
+          "dy": -40,
+          "text": "BẸP!"
+        },
+        {
+          "t": 0.85,
+          "type": "flash",
+          "dur": 0.2
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.5,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.85,
+          "name": "splat"
+        }
+      ]
+    },
+    {
+      "dur": 1.0,
+      "cam": {
+        "frame": "xclose",
+        "on": "anh",
+        "bg": "drama"
+      },
+      "chars": {
+        "anh": [
+          {
+            "t": 0,
+            "x": 620,
+            "face": 0,
+            "pose": "stand",
+            "expr": "puke",
+            "extras": [
+              "green"
+            ],
+            "shake": 1.5,
+            "vocal": "eww"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.0,
+          "type": "stink",
+          "on": "anh",
+          "at": "head_top",
+          "dur": 1.0
+        }
+      ]
+    },
+    {
+      "dur": 2.2,
+      "cam": {
+        "frame": "wide"
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 330,
+            "face": 1,
+            "pose": "laughing",
+            "expr": "laugh",
+            "vocal": "giggle"
+          }
+        ],
+        "anh": [
+          {
+            "t": 0,
+            "x": 600,
+            "face": 1,
+            "pose": "panic_run",
+            "expr": "scream",
+            "move_to": [
+              1150,
+              null
+            ],
+            "dur": 1.0,
+            "vocal": "scream"
+          }
+        ],
+        "b1": [
+          {
+            "t": 0.1,
+            "x": 720,
+            "face": 1,
+            "pose": "panic_run",
+            "expr": "panic",
+            "move_to": [
+              1250,
+              null
+            ],
+            "dur": 1.0
+          }
+        ],
+        "b2": [
+          {
+            "t": 0.2,
+            "x": 820,
+            "face": 1,
+            "pose": "panic_run",
+            "expr": "gross",
+            "move_to": [
+              1300,
+              null
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.0,
+          "type": "dust",
+          "x": 640,
+          "y": 990
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "cartoon_run"
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "text": "Follow {handle} để xem Tèo trả thù tiếp!",
+    "dur": 1.6,
+    "tag": "Phần 2 sắp có"
+  },
+  "publish": {
+    "title": "Bắt nạt em út và cái kết... thối 💩😂",
+    "caption": "Đừng bao giờ coi thường đứa em út 😭💩 Tag đứa anh/chị hay bắt nạt bạn!",
+    "hashtags": [
+      "hoathinh",
+      "hai",
+      "cliphai",
+      "anhem",
+      "funny",
+      "animation",
+      "shorts",
+      "reels"
+    ],
+    "pinned_comment": "Hồi nhỏ bạn là người bắt nạt hay bị bắt nạt? 😂"
+  }
+}

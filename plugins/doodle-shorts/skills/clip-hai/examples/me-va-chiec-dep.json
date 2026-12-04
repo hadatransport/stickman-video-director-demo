@@ -1,0 +1,88 @@
+{
+  "title": "Thức khuya chơi điện thoại và chiếc dép thần",
+  "slug": "me-va-chiec-dep",
+  "formula": "twist-wrong-target",
+  "brand": {"handle": "@KenhCuaBan"},
+  "setting": "bedroom",
+  "cast": {
+    "teo": {"preset": "kid"},
+    "me": {"preset": "mom"},
+    "bo": {"preset": "dad"}
+  },
+  "hook": {"text": "2 giờ sáng vẫn còn lướt điện thoại...", "dur": 2.0},
+  "music": [{"from": 0, "mood": "lofi"}, {"from": 2.0, "mood": "suspense"}, {"from": 5.2, "mood": "none"}, {"from": 5.6, "mood": "chase"}, {"from": 8.6, "mood": "silly"}],
+  "shots": [
+    {
+      "dur": 2.0,
+      "cam": {"frame": "full", "on": "teo", "bg": "night"},
+      "chars": {"teo": [{"t": 0, "x": 420, "face": 1, "pose": "sit_ground", "expr": "grin", "hold": "phone", "look": "down"},
+                        {"t": 1.2, "expr": "laugh", "vocal": "giggle"}]},
+      "props": [{"type": "bed", "x": 450, "y": 1000}],
+      "fx": [{"t": 1.2, "type": "music_notes", "on": "teo", "at": "head_top", "dur": 0.8}]
+    },
+    {
+      "dur": 1.4,
+      "cam": {"frame": "full", "on": "me", "bg": "night", "zoom": [1.0, 1.08]},
+      "chars": {"me": [{"t": 0, "x": 760, "face": -1, "pose": "peek", "expr": "angry", "opacity": 0.0},
+                       {"t": 0.3, "opacity": 1.0},
+                       {"t": 0.6, "expr": "rage", "pose": "hands_hips", "shake": 1.5}]},
+      "props": [{"type": "door", "x": 820, "y": 1000}],
+      "fx": [{"t": 0.6, "type": "anger", "on": "me", "at": "head_top", "dx": 30, "dy": 40}],
+      "sfx": [{"t": 0.2, "name": "squeak", "vol": 0.5}, {"t": 0.6, "name": "heartbeat"}]
+    },
+    {
+      "dur": 0.9,
+      "cam": {"frame": "xclose", "on": "teo", "bg": "drama", "zoom": [1.0, 1.15]},
+      "chars": {"teo": [{"t": 0, "x": 420, "face": 0, "pose": "stand", "expr": "panic", "shake": 2.5, "vocal": "gasp"}]},
+      "fx": [{"t": 0, "type": "speed_lines", "dur": 0.9}]
+    },
+    {
+      "dur": 1.0,
+      "cam": {"frame": "medium", "on": "me", "bg": "night"},
+      "chars": {"me": [{"t": 0, "x": 700, "face": -1, "pose": "throw_windup", "expr": "rage", "hold": "slipper", "vocal": "yell"},
+                       {"t": 0.55, "pose": "throw", "hold": null, "blend": 0.05}]},
+      "props": [{"type": "slipper", "from": 0.55, "x": 620, "y": 760, "keys": [{"t": 0.55, "x": 620, "y": 760}, {"t": 1.0, "x": 250, "y": 720, "rot": -720, "ease": "linear"}]}],
+      "fx": [{"t": 0.55, "type": "motion_lines", "x": 640, "y": 760, "dir": 1}],
+      "sfx": [{"t": 0.55, "name": "whoosh"}]
+    },
+    {
+      "dur": 1.2,
+      "cam": {"frame": "wide", "bg": "night"},
+      "chars": {
+        "teo": [{"t": 0, "x": 380, "face": 1, "pose": "crouch", "expr": "scared", "blend": 0.05}],
+        "bo": [{"t": 0, "x": 140, "face": 1, "pose": "walk", "expr": "sleepy", "move_to": [230, null], "dur": 0.6, "hold": "glass"},
+               {"t": 0.62, "pose": "fall_fwd", "expr": "pain", "blend": 0.05, "vocal": "ow", "bounce": 0.3, "hold": null}]
+      },
+      "props": [{"type": "slipper", "x": 760, "y": 700, "until": 0.62, "keys": [{"t": 0, "x": 760, "y": 700}, {"t": 0.62, "x": 250, "y": 640, "rot": -900, "ease": "linear"}]},
+                {"type": "slipper", "from": 0.62, "x": 250, "y": 640, "keys": [{"t": 0.62, "x": 250, "y": 640}, {"t": 1.2, "x": 180, "y": 1000, "rot": -300, "arc": 120}]}],
+      "fx": [{"t": 0.62, "type": "impact", "x": 255, "y": 640, "text": "BỐP!"}, {"t": 0.7, "type": "stars", "on": "bo", "at": "head", "dur": 0.5}],
+      "sfx": [{"t": 0.62, "name": "pan_hit", "vol": 0.7}],
+      "cam_note": "the slipper misses Teo who ducks and hits Dad"
+    },
+    {
+      "dur": 1.0,
+      "cam": {"frame": "close", "on": "me", "bg": "night", "zoom": [1.0, 1.08]},
+      "chars": {"me": [{"t": 0, "x": 700, "face": -1, "pose": "cover_mouth", "expr": "embarrassed", "say": "Ơ... anh ơi?"}]},
+      "sfx": [{"t": 0.1, "name": "crickets", "vol": 0.7}]
+    },
+    {
+      "dur": 2.2,
+      "cam": {"frame": "wide", "bg": "night"},
+      "chars": {
+        "bo": [{"t": 0, "x": 230, "face": 1, "pose": "lie_front", "expr": "dizzy"}],
+        "teo": [{"t": 0, "x": 420, "face": -1, "pose": "sneak", "expr": "worried", "move_to": [560, null], "dur": 1.0},
+                {"t": 1.05, "face": 1, "pose": "sit_ground", "expr": "smug", "hold": "phone", "look": "down"}],
+        "me": [{"t": 0, "x": 760, "face": -1, "pose": "facepalm", "expr": "embarrassed"}]
+      },
+      "fx": [{"t": 0.0, "type": "stars", "on": "bo", "at": "head", "dur": 2.2}, {"t": 1.2, "type": "sparkle", "on": "teo", "at": "hand_f"}],
+      "sfx": [{"t": 0.0, "name": "tiptoe", "vol": 0.5}, {"t": 1.1, "name": "rimshot", "vol": 0.6}]
+    }
+  ],
+  "outro": {"text": "Follow {handle} nếu bạn cũng từng như Tèo!", "dur": 1.6, "tag": "Tập mới mỗi ngày"},
+  "publish": {
+    "title": "Mẹ ném dép thần thánh... nhưng trúng ai? 🩴😂",
+    "caption": "Chiếc dép của mẹ chưa bao giờ trượt... cho đến hôm nay 🤣 Ai từng bị mẹ bắt quả tang thức khuya điểm danh!",
+    "hashtags": ["hoathinh", "hai", "giadinh", "tuoitho", "funny", "animation", "shorts", "reels"],
+    "pinned_comment": "Dép của mẹ bạn có bao giờ ném trượt không? 😂👇"
+  }
+}

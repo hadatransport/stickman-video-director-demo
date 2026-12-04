@@ -1,0 +1,21 @@
+{
+  "handle": "@TenKenhCuaBan",
+  "language": "vi",
+  "series_name": "Tèo và những người bạn",
+  "outro_text": "Follow {handle} để xem tập sau!",
+  "outro_tag": "Tập mới mỗi ngày",
+  "default_hashtags": ["hoathinh", "hai", "cliphai", "funny", "animation", "doodle"],
+  "clip_seconds": [8, 15],
+  "cast": {
+    "teo":    {"preset": "kid", "role": "nhân vật chính, nhỏ con, láu cá, hay bị bắt nạt rồi trả đũa"},
+    "na":     {"preset": "girl", "role": "em gái Tèo, mách lẻo, đáng yêu"},
+    "ongba":  {"preset": "elder", "role": "ông hàng xóm hay cười người khác, luôn dính quả báo"},
+    "me":     {"preset": "mom", "role": "mẹ Tèo, vũ khí: chiếc dép"},
+    "bo":     {"preset": "dad", "role": "bố Tèo, hay ngủ, luôn bị vạ lây"},
+    "baNoi":  {"preset": "grandma", "role": "bà nội, ép ăn, bảo vệ cháu"},
+    "coGiao": {"preset": "teacher", "role": "cô giáo nghiêm khắc, luôn xuất hiện đúng lúc"},
+    "tun":    {"preset": "chubby", "role": "bạn thân tham ăn của Tèo"},
+    "sep":    {"preset": "boss", "role": "sếp khó tính (clip công sở)"}
+  },
+  "notes": "Sửa 'handle' thành tên kênh thật. Thuộc tính 'role' chỉ để viết kịch bản; khi đưa vào story.json chỉ chép preset + ngoại hình."
+}
