@@ -492,6 +492,10 @@ SFX = {
     "clap": sfx_clap, "crickets": sfx_crickets, "snore": sfx_snore, "cartoon_run": sfx_cartoon_run,
 }
 
+from .sfxpro import UPGRADES as _UPGRADES  # noqa: E402  (layered v2 sounds)
+
+SFX.update(_UPGRADES)
+
 # ================================================================= voices
 FORMANTS = {
     "a": ((800, 1.0, 80), (1200, 0.5, 90), (2500, 0.25, 120)),
@@ -857,23 +861,30 @@ def load_audio_file(path):
     return np.frombuffer(p.stdout, dtype=np.float32).astype(np.float64)
 
 
-AUTO_FX_SFX = {
-    "impact": "punch", "text_pop": "pop", "dust": "poof", "poof": "poof", "smoke": "poof", "sparkle": "sparkle",
-    "stars": "tweet", "splash": "water_splash", "flash": "whoosh_short", "lightbulb": "ding", "confetti": "tada",
-    "fart_cloud": "fart", "exclaim": "alert", "question": "bubble", "hearts": "sparkle", "shock_lines": "alert",
-    "dollar": "cash", "anger": "bonk", "music_notes": None, "skull": "bonk", "ghost": "slide_up",
-}
+from .autosfx import FX_SFX as AUTO_FX_SFX  # noqa: E402  (kept for backwards compatibility)
+
+
+def _load_mono_wav(path):
+    import wave
+    with wave.open(path, "rb") as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float64) / 32767
+        if w.getnchannels() == 2:
+            x = x.reshape(-1, 2).mean(axis=1)
+    return x
 
 
 def build_mix(story, starts, total, base_dir=".", seed=0):
+    """Music + auto/explicit SFX + character voices -> stereo float array."""
+    from .autosfx import auto_events
     from .character import Character
+    from .sfxpro import room
     n = int((total + 0.05) * SR)
     music = np.zeros((2, n))
     fxbus = np.zeros((2, n))
     vox = np.zeros((2, n))
     rng = np.random.default_rng(seed)
     cast = {cid: Character(cid, spec) for cid, spec in story["cast"].items()}
-    auto = story.get("auto_sfx", True)
+    has_real_voice = False
     # ---- music
     segs = story.get("music") or []
     segs = sorted(segs, key=lambda s: s.get("from", 0))
@@ -885,10 +896,9 @@ def build_mix(story, starts, total, base_dir=".", seed=0):
             continue
         y = music_segment(mood, b - a, seed=seed + i * 7 + len(story.get("title", "")))
         _place(music, y * sg.get("vol", 1.0), a, gain=1.0)
-    # ---- per shot
+    # ---- explicit sfx + vocals + voices
     for si, sh in enumerate(story["shots"]):
         T0 = starts[si]
-        explicit = [(T0 + s.get("t", 0)) for s in sh.get("sfx") or []]
         for s in sh.get("sfx") or []:
             name = s["name"]
             r = np.random.default_rng(seed + si * 101 + int(s.get("t", 0) * 1000))
@@ -898,63 +908,64 @@ def build_mix(story, starts, total, base_dir=".", seed=0):
             else:
                 y = SFX[name](r)
                 _place(fxbus, y, T0 + s.get("t", 0), s.get("vol", 0.8), s.get("pan", 0.0))
-        if auto:
-            for f in sh.get("fx") or []:
-                nm = AUTO_FX_SFX.get(f["type"])
-                if f.get("sfx") is False or not nm:
-                    continue
-                if isinstance(f.get("sfx"), str):
-                    nm = f["sfx"]
-                tt = T0 + f.get("t", 0)
-                if any(abs(tt - e) < 0.08 for e in explicit):
-                    continue
-                r = np.random.default_rng(seed + int(tt * 1000))
-                _place(fxbus, SFX[nm](r), tt, 0.6)
-            cam = sh.get("cam") or {}
-            if cam.get("frame") in ("close", "xclose") and sh.get("cut_sfx", True) and si > 0:
-                if not any(abs(T0 - e) < 0.08 for e in explicit):
-                    _place(fxbus, sfx_whoosh_short(np.random.default_rng(si)), T0 - 0.05, 0.25)
-            for bb in sh.get("bubbles") or []:
-                _place(fxbus, sfx_bubble(rng), T0 + bb.get("t", 0), 0.35)
-        # characters: vocals + talk
         for cid, beats in (sh.get("chars") or {}).items():
             ch = cast[cid]
             voice = ch.s.get("voice", 1.0)
             xpos = 500.0
             for b in sorted(beats, key=lambda b: b.get("t", 0)):
                 xpos = b.get("x", xpos)
-                pan = max(-0.5, min(0.5, (xpos - 500) / 900))
+                pan = max(-0.45, min(0.45, (xpos - 500) / 900))
                 tt = T0 + b.get("t", 0)
                 r = np.random.default_rng(seed + si * 31 + int(b.get("t", 0) * 997) + len(cid))
                 if b.get("vocal"):
-                    _place(vox, vocal(b["vocal"], voice, r), tt, b.get("vocal_vol", 0.85), pan)
-                if b.get("voice_file"):
-                    pth = b["voice_file"]
-                    if not os.path.isabs(pth):
-                        pth = os.path.join(base_dir, pth)
+                    vv = b.get("vocal_vol", 0.85)
+                    if b.get("_voice_src") in ("file", "edge"):
+                        vv *= 0.6  # don't fight a real line said at the same time
+                    _place(vox, vocal(b["vocal"], voice, r), tt, vv, pan)
+                if b.get("_voice"):
+                    y = _load_mono_wav(b["_voice"])
+                    gain = b.get("voice_vol", 1.0) * (1.0 if b.get("_voice_src") != "gibberish" else 0.75)
+                    _place(vox, y, tt, gain, pan * 0.5)
+                    has_real_voice |= b.get("_voice_src") in ("file", "edge")
+                elif b.get("voice_file"):
+                    pth = b["voice_file"] if os.path.isabs(b["voice_file"]) else os.path.join(base_dir, b["voice_file"])
                     _place(vox, load_audio_file(pth), tt, b.get("voice_vol", 1.0), pan * 0.5)
-                elif "say" in b or isinstance(b.get("talk"), (int, float)):
-                    if b.get("mute"):
-                        continue
+                    has_real_voice = True
+                elif ("say" in b or isinstance(b.get("talk"), (int, float))) and not b.get("mute"):
                     text = b.get("say", "")
                     d = b.get("talk") if isinstance(b.get("talk"), (int, float)) else b.get("say_dur", max(0.5, len(text) * 0.06))
                     y = gibberish(text, d, voice, r, excited=b.get("expr") in ("rage", "scream", "panic", "angry", "laugh"))
                     _place(vox, y, tt, 0.7, pan)
-    # hook / outro dings
-    if auto and story.get("hook", {}).get("text"):
-        _place(fxbus, sfx_pop(rng), story["hook"].get("start", 0.0) + 0.02, 0.45)
-    if auto and story.get("outro", {}).get("text"):
-        _place(fxbus, sfx_ding(rng), total - story["outro"].get("dur", 1.5), 0.3)
-    # ---- ducking: music dips under voices
+    # ---- automatic sfx derived from the action
+    for e in auto_events(story, starts):
+        fn = SFX.get(e["name"])
+        if fn is None:
+            continue
+        r = np.random.default_rng(seed + int(e["t"] * 1000) + len(e["name"]))
+        kw = {k: e[k] for k in ("f", "dur") if k in e}
+        try:
+            y = fn(r, **kw)
+        except TypeError:
+            y = fn(r)
+        _place(fxbus, y, e["t"], e["vol"] * story.get("auto_sfx_vol", 1.0), e.get("pan", 0.0))
+    # ---- space: a little room on fx and voices so they sit in one world
+    fxbus = room(fxbus, wet=story.get("sfx_reverb", 0.14), decay=0.35, seed=3)
+    vox = room(vox, wet=story.get("voice_reverb", 0.06), decay=0.25, seed=5, lp=5000)
+    # ---- ducking: music dips under voices (deeper for real dialogue)
     env = np.abs(vox).max(axis=0)
-    k = int(0.08 * SR)
+    k = int(0.12 * SR)
     if k > 1 and env.size:
         env = np.convolve(env, np.ones(k) / k, mode="same")
-    duck = 1 - 0.5 * np.clip(env / 0.05, 0, 1)
-    mvol = story.get("music_vol", 0.32)
-    mix = music * mvol * duck + fxbus * story.get("sfx_vol", 0.9) + vox * story.get("voice_vol", 0.95)
+    depth = 0.72 if has_real_voice else 0.5
+    duck = 1 - depth * np.clip(env / 0.04, 0, 1)
+    fenv = np.abs(fxbus).max(axis=0)
+    if k > 1 and fenv.size:
+        fenv = np.convolve(fenv, np.ones(k // 2) / (k // 2), mode="same")
+    duck *= 1 - 0.25 * np.clip(fenv / 0.3, 0, 1)
+    mvol = story.get("music_vol", 0.26 if has_real_voice else 0.32)
+    mix = music * mvol * duck + fxbus * story.get("sfx_vol", 0.85) + vox * story.get("voice_vol", 1.0)
     # soft limiter
-    mix = np.tanh(mix * 1.2) / np.tanh(1.2)
+    mix = np.tanh(mix * 1.15) / np.tanh(1.15)
     return mix
 
 

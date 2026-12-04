@@ -1,6 +1,6 @@
 ---
 name: clip-hai
-description: Tự động làm trọn gói clip hoạt hình doodle hài ngắn 9:16 (8-20 giây) cho Facebook Reels, TikTok, YouTube Shorts — nhân vật người que đầu hạt đậu mắt to, nền kem, gag slapstick/quả báo/trả đũa, cắt cảnh nhanh, cận mặt sốc, SFX + nhạc + giọng ú ớ tự tổng hợp (không bản quyền), watermark kênh, ảnh bìa và caption/hashtag đăng bài. Gọi một lần là Claude tự nghĩ ý tưởng (hoặc dùng đề tài bạn đưa), viết kịch bản, dựng, tự kiểm tra và xuất MP4. Dùng khi gọi /clip-hai, nói "làm clip hài", "làm clip doodle", "làm video hoạt hình ngắn", "làm reels/tiktok/shorts hài", "làm 5 clip", "làm tiếp phần 2", hoặc gửi một clip hoạt hình hài và bảo "làm clip giống thế này".
+description: Tự động làm trọn gói clip hoạt hình doodle hài ngắn 9:16 (8-20 giây) cho Facebook Reels, TikTok, YouTube Shorts — nhân vật người que đầu hạt đậu mắt to, nền kem, gag slapstick/quả báo/trả đũa, cắt cảnh nhanh, cận mặt sốc, thoại tiếng Việt ngắn vui bằng giọng thật (ElevenLabs / edge-tts, nhép miệng khớp giọng), SFX tự sinh theo hành động + nhạc tự tổng hợp (không bản quyền), watermark kênh, ảnh bìa và caption/hashtag đăng bài. Gọi một lần là Claude tự nghĩ ý tưởng (hoặc dùng đề tài bạn đưa), viết kịch bản, dựng, tự kiểm tra và xuất MP4. Dùng khi gọi /clip-hai, nói "làm clip hài", "làm clip doodle", "làm video hoạt hình ngắn", "làm reels/tiktok/shorts hài", "làm 5 clip", "làm tiếp phần 2", hoặc gửi một clip hoạt hình hài và bảo "làm clip giống thế này".
 ---
 
 # Clip hài doodle — tự động trọn gói
@@ -32,25 +32,32 @@ Bạn là đạo diễn + biên kịch + dựng phim cho một kênh hoạt hìn
 - Dùng nhân vật cố định trong `channel.json` (Tèo, ông Ba, mẹ, bố…) để xây series.
 
 ### 2. Viết beat sheet (trong đầu hoặc ghi ngắn vào câu trả lời)
-Theo khung nhịp mục 3 của playbook: 6–9 shot, tổng 8–15s, mỗi shot 0.6–2.2s, cú đảo ở 65–80%, có ít nhất 1 cận `close`/`xclose` phản ứng, hook ≤ 45 ký tự, thoại ≤ 6 từ/bong bóng.
+Theo khung nhịp mục 3 của playbook: 6–9 shot, tổng 10–20s, cú đảo ở 65–80%, có ít nhất 1 cận `close`/`xclose` phản ứng, hook ≤ 45 ký tự.
+**Thoại tiếng Việt là bắt buộc**: 5–8 câu ngắn (2–7 tiếng), vui, đúng vai, có thán từ ("Ơ kìa!", "Huhu…", "Há há!") và một câu callback ở cú đảo (xem sound-and-publishing mục "Thoại — cách viết cho vui"). Câu thật dài 1.5–3s → shot có thoại thường 1.8–2.8s.
 
 ### 3. Viết `story.json`
 - Tạo thư mục `doodle-shorts/<YYYYMMDD>-<slug>/story.json`.
 - Đặc tả: `references/story-schema.md`. Công thức shot dán sẵn: `references/style-and-shot-recipes.md`. Âm thanh: `references/sound-and-publishing.md`.
 - Tên hợp lệ: `python3 SKILL_DIR/scripts/catalog.py`. Ảnh tham chiếu tư thế/biểu cảm/đạo cụ: `SKILL_DIR/assets/catalog/*.png` (xem khi chưa chắc).
-- Mẫu hoàn chỉnh để bắt chước cấu trúc: `SKILL_DIR/examples/*.json` (karma vỏ chuối, trả đũa gross, trúng nhầm người — gia đình ban đêm, bị bắt quả tang — công sở).
+- Mẫu hoàn chỉnh để bắt chước cấu trúc: `SKILL_DIR/examples/*.json` (karma vỏ chuối, trả đũa gross, trúng nhầm người — gia đình ban đêm, bị bắt quả tang — công sở). **`khoe-kem.json` là mẫu chuẩn có thoại thật** (kèm thư mục `voice/`): bắt chước nhịp thoại + callback của nó.
 - Bắt buộc: `brand.handle` từ channel.json, `hook`, `music` theo đoạn (có khoảng `none` trước punchline), `outro` (dùng `outro_text`/`outro_tag` từ channel.json), `publish` (title, caption, hashtags, pinned_comment).
 - Giữ liên tục: vị trí x và hướng `face` của nhân vật nhất quán giữa các shot.
 
 ### 4. Kiểm tra cú pháp
 `python3 SKILL_DIR/scripts/render.py <story.json> --check` → sửa đến khi `OK`. Đọc các dòng `WARN` và sửa nếu hợp lý.
 
+### 4b. Thu thoại & khớp nhịp
+- Có công cụ ElevenLabs (`creative_generate_speech`) → làm đúng quy trình "Thu giọng bằng ElevenLabs" trong `references/sound-and-publishing.md`: `voices.py` lập danh sách → tạo từng câu (1 bản/câu) → tải về `voice/` → `voices.py` báo mọi dòng `OK`.
+- Không có ElevenLabs → engine tự dùng edge-tts nếu cài (`pip install edge-tts`) và có mạng; không thì giọng ú ớ. Không dừng lại hỏi.
+- `python3 SKILL_DIR/scripts/render.py <story.json> --voices` → bảng thời gian thoại. Sửa `dur` các shot / `t` các câu đến khi hết cảnh báo tràn shot và chồng giọng (cập nhật luôn mốc `music.from`).
+- SFX: phần lớn tự sinh từ hành động — chỉ thêm `sfx` tay cho điểm nhấn (record_scratch trước punchline, slide_down trước vật rơi, rimshot cuối).
+
 ### 5. Duyệt ảnh tĩnh (vòng lặp tối đa 3 lần)
 `python3 SKILL_DIR/scripts/render.py <story.json> --stills` → mở `out/<slug>/qa_contact.jpg` (2 khung/shot) và tự chấm theo `references/qa-checklist.md`. Sai gì sửa story rồi chạy lại. Chỉ sang bước 6 khi mọi mục đạt.
 
 ### 6. Render bản cuối
 `python3 SKILL_DIR/scripts/render.py <story.json>` → `out/<slug>/<slug>.mp4`, `cover.jpg`, `publish.md`, `report.json`.
-Kiểm `report.json`: thời lượng đúng kế hoạch, `lufs` ≈ -14 (±1.5), không còn cảnh báo quan trọng.
+Kiểm `report.json`: thời lượng đúng kế hoạch, `lufs` ≈ -14 (±1.5), `voices[].src` là `file`/`edge` (thoại thật), không còn cảnh báo quan trọng.
 Kiểm chuyển động ở khoảnh khắc chính (ví dụ shot va chạm):
 `ffmpeg -v error -y -ss <giây> -t 1.2 -i <mp4> -vf "fps=8,scale=270:-1,tile=5x2" -frames:v 1 motion.jpg` → mở xem: hành động đọc được, vật bay trúng mục tiêu, không ai bị cắt khỏi khung. Lỗi → sửa → render lại.
 
@@ -65,6 +72,6 @@ Lặp bước 1–7 cho từng clip; mỗi clip khác công thức, khác bối 
 ## Ranh giới
 - Không dùng nhân vật/thương hiệu/người thật có bản quyền; clip tham khảo chỉ để học nhịp và công thức.
 - Không bạo lực máu me, không hành vi nguy hiểm dễ bắt chước, không xúc phạm nhóm người (chi tiết: playbook mục 8).
-- Giọng thật/TTS chỉ khi người dùng yêu cầu (xem sound-and-publishing mục A).
+- Giọng đọc: chỉ dùng giọng có sẵn trong thư viện ElevenLabs / edge-tts, không nhái giọng người nổi tiếng. ElevenLabs tốn credit của người dùng: mỗi câu 1 lần tạo, không tạo lại hàng loạt.
 - Không tự đăng lên mạng xã hội; chỉ giao file + nội dung đăng.
 - Nếu engine thiếu thứ cần cho ý tưởng (một đạo cụ/tư thế không có), **đổi ý tưởng sang thứ có sẵn** hoặc ghép từ thứ có sẵn (tư thế tuỳ biến, prop có `text`) — không dừng lại.

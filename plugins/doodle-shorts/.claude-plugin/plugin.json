@@ -1,7 +1,7 @@
 {
   "name": "doodle-shorts",
-  "version": "1.0.0",
-  "description": "Tự động làm clip hoạt hình doodle hài 9:16 (Reels/TikTok/Shorts): kịch bản gag, dựng hình, nhạc + SFX + giọng ú ớ tự tổng hợp, ảnh bìa và caption đăng bài.",
+  "version": "1.1.0",
+  "description": "Tự động làm clip hoạt hình doodle hài 9:16 (Reels/TikTok/Shorts): kịch bản gag, dựng hình, thoại tiếng Việt giọng thật có nhép miệng, nhạc + SFX tự sinh theo hành động, ảnh bìa và caption đăng bài.",
   "author": {"name": "hadatransport"},
   "keywords": ["video", "animation", "shorts", "reels", "tiktok", "doodle", "comedy", "vietnamese"]
 }

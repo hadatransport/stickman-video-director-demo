@@ -51,8 +51,8 @@ def eval_char(ch: Character, beats, tl, gt, fps):
         bt = b.get("t", 0.0)
         # talk windows are collected even for future beats (needed for mouth)
         if "say" in b or "talk" in b:
-            d = b.get("talk") if isinstance(b.get("talk"), (int, float)) else b.get("say_dur", max(0.5, len(str(b.get("say", ""))) * 0.06))
-            talk_windows.append((bt, bt + d))
+            d = b["say_dur"] if "_mouth" in b else b.get("talk") if isinstance(b.get("talk"), (int, float)) else b.get("say_dur", max(0.5, len(str(b.get("say", ""))) * 0.06))
+            talk_windows.append((bt, bt + d, b.get("_mouth")))
         if bt > tl + 1e-9:
             continue
         if "x" in b:
@@ -118,8 +118,12 @@ def eval_char(ch: Character, beats, tl, gt, fps):
     st["pose_name"] = pose_cur
     # mouth flap
     talk = 0.0
-    for a, b_ in talk_windows:
-        if a <= tl <= b_:
+    for a, b_, env in talk_windows:
+        if a <= tl <= b_ and env:
+            i = int((tl - a) * 50)
+            if 0 <= i < len(env):
+                talk = max(talk, env[i])
+        elif a <= tl <= b_:
             r = random.Random(int(gt * 12) + shash(ch.id) % 97)
             talk = max(0.0, 0.25 + 0.75 * abs(math.sin(gt * 2 * math.pi * 4.3 + shash(ch.id) % 7))) * r.uniform(0.6, 1.0)
     st["talk_open"] = talk
@@ -470,7 +474,7 @@ class Renderer:
         for cid, beats in (shot.get("chars") or {}).items():
             for b in beats:
                 if "say" in b:
-                    items.append({"t": b.get("t", 0), "dur": b.get("say_dur", max(0.9, len(b["say"]) * 0.07)),
+                    items.append({"t": b.get("t", 0), "dur": max(0.9, b["say_dur"] + 0.3) if "say_dur" in b else max(0.9, len(b["say"]) * 0.07),
                                   "on": cid, "text": b["say"], "kind": b.get("bubble", "say")})
         for bb in items:
             t0, d = bb.get("t", 0), bb.get("dur", 1.2)
@@ -479,8 +483,16 @@ class Renderer:
             wp = chars[bb["on"]][4]
             ax, ay = to_screen(wp["head_top"])
             hx, hy = to_screen(wp["head"])
+            avoid = []
+            for oc, ov in chars.items():
+                if oc == bb["on"]:
+                    continue
+                ox, oy = to_screen(ov[4]["head"])
+                otx, oty = to_screen(ov[4]["head_top"])
+                r = max(abs(oy - oty), 10)
+                avoid.append((ox - r * 1.05, oty - r * 0.45, ox + r * 1.05, oy + r * 0.9))
             draw_bubble(img, bb["text"], (ax, ay), (tl - t0), bb.get("kind", "say"), self.W, self.H,
-                        side=bb.get("side"), size=bb.get("size", 1.0), head_x=hx, top=top, head_y=hy)
+                        side=bb.get("side"), size=bb.get("size", 1.0), head_x=hx, top=top, head_y=hy, avoid=avoid)
 
     def _texts(self, img, shot, tl, gt):
         story = self.story
@@ -578,7 +590,8 @@ def draw_caption(img, text, pos, t, W, H, style="box", size=1.0, color=None, pop
                    stroke_width=max(4, px // 9), stroke_fill=(25, 22, 20, 255))
 
 
-def draw_bubble(img, text, anchor, t, kind, W, H, side=None, size=1.0, head_x=None, top=0.08, head_y=None):
+def draw_bubble(img, text, anchor, t, kind, W, H, side=None, size=1.0, head_x=None, top=0.08, head_y=None,
+                avoid=None):
     d = ImageDraw.Draw(img, "RGBA")
     sc = ease_out_back(clamp(t / 0.16))
     if sc <= 0.05:
@@ -608,6 +621,27 @@ def draw_bubble(img, text, anchor, t, kind, W, H, side=None, size=1.0, head_x=No
         if bx < W * 0.03 or bx + bw > W * 0.97:
             bx = max(W * 0.03, min(W * 0.97 - bw, bx))
     by = max(H * top + pad_top, min(H * 0.8 - bh, by))
+    if avoid:
+        # keep other characters' faces visible: move the bubble to the nearest free spot
+        def hits(x, y):
+            return any(x < o[2] and x + bw > o[0] and y < o[3] and y + bh > o[1] for o in avoid)
+        if hits(bx, by):
+            xs = [bx] + [o[2] + W * 0.012 for o in avoid] + [o[0] - bw - W * 0.012 for o in avoid]
+            ys = [by] + [o[1] - bh - H * 0.012 for o in avoid] + [o[3] + H * 0.012 for o in avoid]
+            ylo, yhi = H * top + pad_top, H * 0.8 - bh
+            best = None
+            for x in xs:
+                for y in ys:
+                    if not (W * 0.03 <= x <= W * 0.97 - bw and ylo <= y <= yhi) or hits(x, y):
+                        continue
+                    if head_x is not None and head_y is not None and \
+                            x < head_x + 1 and x + bw > head_x - 1 and y < head_y and y + bh > ay:
+                        continue  # don't cover the speaker's own face either
+                    dist = abs(x - bx) + abs(y - by) * 1.2
+                    if best is None or dist < best[0]:
+                        best = (dist, x, y)
+            if best:
+                bx, by = best[1], best[2]
     box = (bx, by, bx + bw, by + bh)
     ink = (30, 28, 25, 255)
     lw = max(3, int(W * 0.005))

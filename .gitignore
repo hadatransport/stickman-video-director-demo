@@ -8,3 +8,5 @@ __pycache__/
 autopilot-work/
 plugins/doodle-shorts/skills/clip-hai/examples/out/
 doodle-shorts/*/out/
+dist/
+*/_voice_cache/

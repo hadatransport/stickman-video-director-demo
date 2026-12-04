@@ -29,6 +29,12 @@ check("ffmpeg on PATH", bool(ff), "macOS: brew install ffmpeg | Windows: winget 
 if ff:
     enc = subprocess.run([ff, "-hide_banner", "-encoders"], capture_output=True, text=True).stdout
     check("ffmpeg has libx264", "libx264" in enc, "install a full ffmpeg build (with libx264)")
+# voices (optional): real Vietnamese dialogue
+try:
+    import edge_tts  # noqa: F401
+    print("OK   edge-tts (free Vietnamese neural voices, needs internet)")
+except ImportError:
+    print("INFO edge-tts not installed -> optional: pip install edge-tts  (else ElevenLabs files or cartoon voices)")
 if ok:
     import os
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

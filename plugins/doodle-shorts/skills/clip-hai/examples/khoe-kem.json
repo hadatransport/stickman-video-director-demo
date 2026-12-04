@@ -1,0 +1,609 @@
+{
+  "title": "Khoe kem trước mặt bạn thân và cái kết",
+  "slug": "khoe-kem",
+  "formula": "karma",
+  "brand": {
+    "handle": "@KenhCuaBan"
+  },
+  "setting": "park",
+  "cast": {
+    "teo": {
+      "preset": "kid",
+      "tts": {
+        "eleven": "vYnMuinClqfOOpN98jlU",
+        "file_pitch": 1.0,
+        "file_speed": 1.12
+      }
+    },
+    "tun": {
+      "preset": "chubby",
+      "tts": {
+        "eleven": "wTJvwlFAK7sKSnLggHpF",
+        "file_speed": 1.12
+      }
+    }
+  },
+  "hook": {
+    "text": "Khi bạn khoe đồ ăn trước mặt bạn thân...",
+    "dur": 1.6
+  },
+  "music": [
+    {
+      "from": 0,
+      "mood": "happy"
+    },
+    {
+      "from": 5.8,
+      "mood": "chase"
+    },
+    {
+      "from": 7.4,
+      "mood": "none"
+    },
+    {
+      "from": 7.8,
+      "mood": "sad"
+    },
+    {
+      "from": 10.0,
+      "mood": "silly"
+    },
+    {
+      "from": 13.9,
+      "mood": "none"
+    },
+    {
+      "from": 14.35,
+      "mood": "silly"
+    }
+  ],
+  "shots": [
+    {
+      "dur": 2.0,
+      "cam": {
+        "frame": "full",
+        "on": [
+          "teo",
+          "tun"
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 600,
+            "face": -1,
+            "pose": "eat",
+            "expr": "smug",
+            "hold": "ice_cream"
+          },
+          {
+            "t": 0.15,
+            "say": "Kem sầu riêng nè! Thơm chưa?"
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 380,
+            "face": 1,
+            "pose": "stand",
+            "expr": "starstruck"
+          },
+          {
+            "t": 1.1,
+            "pose": "hands_up",
+            "expr": "love"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 1.1,
+          "type": "hearts",
+          "on": "tun",
+          "at": "head_top",
+          "dur": 0.8
+        }
+      ],
+      "sfx": [
+        {
+          "t": 1.15,
+          "name": "gulp",
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "dur": 1.9,
+      "cam": {
+        "frame": "close",
+        "on": "tun",
+        "bg": "drama",
+        "zoom": [
+          1.0,
+          1.1
+        ]
+      },
+      "chars": {
+        "tun": [
+          {
+            "t": 0,
+            "x": 380,
+            "face": 1,
+            "pose": "stand",
+            "expr": "cry"
+          },
+          {
+            "t": 0.05,
+            "say": "Cho tớ liếm một miếng thôi mà!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 1.9,
+      "cam": {
+        "frame": "medium",
+        "on": "teo"
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 600,
+            "face": -1,
+            "pose": "hold_out",
+            "expr": "grin",
+            "hold": "ice_cream"
+          },
+          {
+            "t": 0.1,
+            "say": "Còn lâu nhé! Hehe!",
+            "expr": "evil"
+          },
+          {
+            "t": 0.75,
+            "pose": "eat",
+            "blend": 0.08
+          }
+        ]
+      }
+    },
+    {
+      "dur": 1.6,
+      "cam": {
+        "frame": "wide"
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 600,
+            "face": -1,
+            "pose": "hold_out",
+            "expr": "smug",
+            "hold": "ice_cream"
+          },
+          {
+            "t": 0.75,
+            "pose": "hands_up",
+            "expr": "shock",
+            "hold": null,
+            "blend": 0.05
+          },
+          {
+            "t": 0.8,
+            "say": "Ơ kìa!"
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 380,
+            "face": 1,
+            "pose": "stand",
+            "expr": "sad"
+          },
+          {
+            "t": 0.75,
+            "expr": "surprised"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "dog",
+          "front": true,
+          "x": -150,
+          "y": 1000,
+          "keys": [
+            {
+              "t": 0.5,
+              "x": 300,
+              "y": 1000,
+              "ease": "linear"
+            },
+            {
+              "t": 0.75,
+              "x": 440,
+              "y": 940,
+              "ease": "out"
+            },
+            {
+              "t": 1.5,
+              "x": 1250,
+              "y": 1000,
+              "arc": 80,
+              "ease": "linear"
+            }
+          ],
+          "call_at": 0.85
+        },
+        {
+          "type": "ice_cream",
+          "front": true,
+          "from": 0.75,
+          "x": 516,
+          "y": 885,
+          "rot": 90,
+          "keys": [
+            {
+              "t": 0.75,
+              "x": 516,
+              "y": 885
+            },
+            {
+              "t": 1.5,
+              "x": 1326,
+              "y": 945,
+              "arc": 80,
+              "ease": "linear"
+            }
+          ],
+          "sfx": false
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.75,
+          "type": "motion_lines",
+          "x": 400,
+          "y": 930,
+          "dir": -1
+        },
+        {
+          "t": 0.8,
+          "type": "exclaim",
+          "on": "teo",
+          "at": "head_top",
+          "count": 2
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.75,
+          "name": "chomp",
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "dur": 2.6,
+      "cam": {
+        "frame": "xclose",
+        "on": "teo",
+        "bg": "drama",
+        "zoom": [
+          1.0,
+          1.12
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 600,
+            "face": 0,
+            "pose": "stand",
+            "expr": "cry",
+            "shake": 1.5
+          },
+          {
+            "t": 0.05,
+            "say": "Huhu... kem của tớ!",
+            "voice_fx": {
+              "speed": 1.22
+            }
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.05,
+          "type": "tear_fountain",
+          "on": "teo",
+          "at": "head",
+          "dur": 2.5
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "record_scratch",
+          "vol": 0.7
+        }
+      ]
+    },
+    {
+      "dur": 2.8,
+      "cam": {
+        "frame": "full",
+        "on": [
+          "teo",
+          "tun"
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 600,
+            "face": -1,
+            "pose": "sit_ground",
+            "expr": "cry"
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 380,
+            "face": 1,
+            "pose": "point_laugh",
+            "expr": "laugh"
+          },
+          {
+            "t": 0.3,
+            "say": "Há há! Cho chừa cái tội khoe!"
+          },
+          {
+            "t": 1.4,
+            "pose": "laughing"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.1,
+          "type": "rain_cloud",
+          "on": "teo",
+          "at": "head_top",
+          "dy": -60,
+          "dur": 2.7
+        }
+      ]
+    },
+    {
+      "dur": 3.0,
+      "cam": {
+        "frame": "wide"
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 600,
+            "face": -1,
+            "pose": "sit_ground",
+            "expr": "sad"
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 380,
+            "face": 1,
+            "pose": "laughing",
+            "expr": "laugh"
+          },
+          {
+            "t": 1.5,
+            "pose": "stunned",
+            "expr": "blank",
+            "bounce": 0.3
+          },
+          {
+            "t": 1.55,
+            "say": "Ơ... Ẹẹẹ!",
+            "voice_fx": {
+              "speed": 1.25
+            }
+          },
+          {
+            "t": 1.9,
+            "expr": "gross",
+            "extras": [
+              "green"
+            ]
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "bird",
+          "x": 1100,
+          "y": 380,
+          "flip": -1,
+          "scale": 1.3,
+          "call_at": 0.25,
+          "keys": [
+            {
+              "t": 2.4,
+              "x": -200,
+              "y": 330,
+              "ease": "linear"
+            }
+          ]
+        },
+        {
+          "type": "poop",
+          "from": 1.25,
+          "until": 1.5,
+          "x": 420,
+          "y": 400,
+          "scale": 0.35,
+          "sfx": false,
+          "keys": [
+            {
+              "t": 1.25,
+              "x": 420,
+              "y": 400
+            },
+            {
+              "t": 1.5,
+              "x": 388,
+              "y": 588,
+              "ease": "in"
+            }
+          ]
+        },
+        {
+          "type": "poop",
+          "front": true,
+          "from": 1.5,
+          "x": 388,
+          "y": 600,
+          "scale": 0.42
+        }
+      ],
+      "fx": [
+        {
+          "t": 1.5,
+          "type": "splash",
+          "x": 385,
+          "y": 590,
+          "color": "#6e4126",
+          "scale": 0.7,
+          "sfx": "splat"
+        },
+        {
+          "t": 1.5,
+          "type": "text_pop",
+          "x": 470,
+          "y": 520,
+          "text": "BẸP!"
+        },
+        {
+          "t": 2.0,
+          "type": "stink",
+          "x": 388,
+          "y": 560,
+          "dur": 0.9
+        }
+      ],
+      "sfx": [
+        {
+          "t": 1.25,
+          "name": "slide_down",
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "dur": 3.4,
+      "cam": {
+        "frame": "full",
+        "on": [
+          "teo",
+          "tun"
+        ],
+        "zoom": [
+          1.0,
+          1.06
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 600,
+            "face": -1,
+            "pose": "point_laugh",
+            "expr": "laugh"
+          },
+          {
+            "t": 0.15,
+            "say": "Há há! Cho chừa cái tội cười!"
+          },
+          {
+            "t": 1.5,
+            "pose": "laughing"
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 380,
+            "face": 1,
+            "pose": "stand",
+            "expr": "gross",
+            "extras": [
+              "green"
+            ]
+          },
+          {
+            "t": 1.2,
+            "pose": "facepalm",
+            "expr": "embarrassed"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "poop",
+          "front": true,
+          "x": 388,
+          "y": 600,
+          "scale": 0.42
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.3,
+          "type": "stink",
+          "x": 388,
+          "y": 560,
+          "dur": 3.0,
+          "sfx": false
+        }
+      ],
+      "sfx": [
+        {
+          "t": 3.05,
+          "name": "rimshot",
+          "vol": 0.5
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "text": "Follow {handle} để xem tập sau!",
+    "dur": 1.6,
+    "tag": "Tập mới mỗi ngày"
+  },
+  "publish": {
+    "title": "Khoe kem trước mặt bạn thân… và cái kết từ trên trời rơi xuống 🍦🐦💩",
+    "caption": "Khoe kem thì bị chó giật, cười bạn thì bị chim… 🤣 Cho chừa! Tag ngay đứa bạn hay ăn một mình!",
+    "hashtags": [
+      "hoathinh",
+      "hai",
+      "banthan",
+      "quabao",
+      "funny",
+      "animation",
+      "shorts",
+      "reels"
+    ],
+    "pinned_comment": "Ai đáng thương hơn: Tèo hay Tũn? 😂👇"
+  }
+}

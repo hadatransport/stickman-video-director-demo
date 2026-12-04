@@ -1,12 +1,21 @@
 # doodle-shorts — Clip hoạt hình doodle hài tự động (Reels · TikTok · Shorts)
 
-Plugin cho Claude Code. Gọi một lần, Claude tự **nghĩ gag → viết kịch bản → vẽ & dựng → lồng nhạc/SFX/giọng → tự kiểm tra → xuất MP4 9:16** kèm ảnh bìa và caption/hashtag cho 3 nền tảng.
+Plugin cho Claude Code. Gọi một lần, Claude tự **nghĩ gag → viết kịch bản + thoại tiếng Việt → thu giọng → vẽ & dựng → nhạc + SFX tự sinh theo hành động → tự kiểm tra → xuất MP4 9:16** kèm ảnh bìa và caption/hashtag cho 3 nền tảng.
 
-![demo](demo/qua-bao-vo-chuoi-cover.jpg)
+![demo](demo/khoe-kem-cover.jpg)
 
-Video mẫu: [`demo/qua-bao-vo-chuoi.mp4`](demo/qua-bao-vo-chuoi.mp4)
+Video mẫu: [`demo/khoe-kem.mp4`](demo/khoe-kem.mp4) (có thoại thật) · [`demo/qua-bao-vo-chuoi.mp4`](demo/qua-bao-vo-chuoi.mp4)
 
 ## Cài đặt
+
+**Cách 1 — từ file zip tải về** (xem `CAI-DAT.txt` trong gói zip): giải nén, rồi trong Claude Code:
+
+```text
+/plugin marketplace add <đường-dẫn-thư-mục-đã-giải-nén>
+/plugin install doodle-shorts@doodle-shorts-local
+```
+
+**Cách 2 — từ GitHub:**
 
 ```text
 /plugin marketplace add hadatransport/stickman-video-director-demo
@@ -40,19 +49,31 @@ Kết quả nằm trong `doodle-shorts/<ngày>-<slug>/out/<slug>/`:
 | `qa_contact.jpg` | tờ duyệt hình (2 khung mỗi cảnh) |
 | `report.json` | thời lượng, loudness, cảnh báo |
 
+## Thoại tiếng Việt (giọng thật)
+
+Mỗi câu `say` trong kịch bản được đọc bằng giọng thật, miệng nhân vật nhép theo âm lượng giọng:
+
+1. **ElevenLabs** (đẹp nhất): nếu Claude của bạn có connector ElevenLabs, Claude tự tạo từng câu (≈ 30–50 credit/câu; gói miễn phí ~25 clip/tháng). Giọng gán cho từng nhân vật ở `channel.json > voices`.
+2. **edge-tts** (miễn phí, cần internet): `pip install edge-tts` — giọng Microsoft HoaiMy / NamMinh.
+3. Không có cả hai → giọng "ú ớ" hoạt hình theo thanh điệu tiếng Việt.
+
+SFX: tự sinh từ hành động trong kịch bản (bước chân theo nhịp chân, trượt, ngã, nhảy, ném, vật bay/chạm, chó sủa, chim vỗ cánh, cắt cận, rung máy…), có reverb và ducking nhạc dưới thoại.
+
 Lần đầu Claude tạo `doodle-shorts/channel.json` — sửa `handle` thành tên kênh của bạn (dùng cho watermark + lời kêu gọi theo dõi) và tuỳ chỉnh dàn nhân vật cố định. `NHAT-KY.md` ghi lại các clip đã làm để không lặp đề tài.
 
 ## Bên trong
 
 - `skills/clip-hai/SKILL.md` — quy trình tự động 7 bước.
 - `references/` — sổ tay gag (16 công thức, 100 ý tưởng Việt, mẫu hook/tiêu đề), đặc tả story JSON, công thức dựng shot, âm thanh & đăng bài, checklist QA.
-- `scripts/doodle/` — engine vẽ thuần Pillow (16 kiểu nhân vật, 51 tư thế, 31 biểu cảm, 51 đạo cụ, 29 hiệu ứng, 11 bối cảnh, camera cận/rộng/rung) và engine âm thanh thuần numpy (44 SFX, 23 tiếng người, giọng "ú ớ" theo thanh điệu tiếng Việt, 10 mood nhạc). **Không dùng tài nguyên có bản quyền** → kiếm tiền an toàn.
-- `examples/` — 4 kịch bản mẫu hoàn chỉnh.
+- `scripts/doodle/` — engine vẽ thuần Pillow (16 kiểu nhân vật, 51 tư thế, 31 biểu cảm, 51 đạo cụ, 29 hiệu ứng, 11 bối cảnh, camera cận/rộng/rung) và engine âm thanh thuần numpy (58 SFX nhiều lớp + SFX tự động theo hành động, 23 tiếng người, thoại thật ElevenLabs/edge-tts có nhép miệng, giọng "ú ớ" dự phòng, 10 mood nhạc). **Không dùng tài nguyên có bản quyền** → kiếm tiền an toàn.
+- `examples/` — 5 kịch bản mẫu hoàn chỉnh (`khoe-kem.json` có sẵn thoại thật trong `examples/voice/`).
 
 Render trực tiếp một kịch bản:
 
 ```bash
 python3 skills/clip-hai/scripts/render.py story.json            # bản cuối
 python3 skills/clip-hai/scripts/render.py story.json --stills   # chỉ tờ duyệt hình
+python3 skills/clip-hai/scripts/render.py story.json --voices   # bảng thời gian thoại
+python3 skills/clip-hai/scripts/voices.py story.json            # danh sách câu cần thu (ElevenLabs)
 python3 skills/clip-hai/scripts/catalog.py                      # danh sách tên hợp lệ
 ```

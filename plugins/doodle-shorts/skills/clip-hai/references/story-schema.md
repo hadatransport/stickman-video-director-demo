@@ -29,7 +29,9 @@ Tên hợp lệ (pose, expr, prop, fx, sfx, mood…) luôn lấy từ `python3 s
   "hook": {"text": "...", "dur": 2.2, "pos": "top", "style": "box"},
   "music": [ {"from": 0, "mood": "bouncy"}, ... ],
   "music_vol": 0.32, "sfx_vol": 0.9, "voice_vol": 0.95,   // tuỳ chọn
-  "auto_sfx": true,                       // tự thêm tiếng cho fx/bong bóng/cắt cận (mặc định bật)
+  "auto_sfx": true,                       // SFX tự sinh theo hành động (tư thế, bước chân, đạo cụ bay/rơi, con vật, cắt cảnh, fx) — mặc định bật
+  "auto_sfx_vol": 1.0, "sfx_reverb": 0.14, "voice_reverb": 0.06,   // tuỳ chọn
+  "voice": {"engine": "auto"},            // auto: file voice/ (ElevenLabs) -> edge-tts -> ú ớ | "gibberish": luôn ú ớ
   "captions": [ {"t0": 0.5, "t1": 2.0, "text": "phụ đề toàn cục"} ],  // tuỳ chọn (dùng khi có giọng đọc thật)
   "shots": [ ... ],
   "outro": {"text": "Follow {handle} để xem tập sau!", "dur": 1.6, "tag": "Tập mới mỗi ngày"},
@@ -50,6 +52,7 @@ Tên hợp lệ (pose, expr, prop, fx, sfx, mood…) luôn lấy từ `python3 s
 ```
 
 - `preset`: adult, man, kid, girl, baby, elder, grandpa, woman, mom, dad, grandma, teacher, chubby, tall, boss, cool.
+- `tts` (giọng đọc): `{"eleven": "<voice_id>", "file_speed": 1.12, "file_pitch": 1.0, "edge": "vi-VN-HoaiMyNeural", "edge_rate": "+10%", "edge_pitch": "+20Hz", "speed": 1.08, "pitch": 2}`. Bỏ trống → lấy từ `channel.json > voices.<id>` rồi mặc định theo preset.
 - Ghi đè bất kỳ thuộc tính: `hair` (none, tuft, spiky, sidepart, bowl, long, bun, pigtails, curly, cap, bald_ring, wrap, mohawk), `hair_color`, `skin`, `shirt` (màu áo, null = cởi trần kiểu doodle), `bottom` (shorts, pants, skirt, dress, diaper, none), `bottom_color`, `mustache`, `glasses`, `wrinkles`, `lashes`, `accessory` (tie, sunglasses), `cap_color`, `voice` (cao độ giọng: 0.75 trầm … 2.2 em bé), `eye_scale`, `nose_scale`.
 - `ghost: true` → nhân vật nền mờ 42% (đám đông kiểu clip mẫu). `ghost_opacity` để chỉnh.
 - Giữ **id tiếng Việt không dấu, ngắn** (teo, me, bo, ongba, coGiao).
@@ -110,7 +113,10 @@ Beat đầu tiên của mỗi nhân vật **bắt buộc có `x`**. Các beat sa
 | `expr` | biểu cảm (xem catalog) |
 | `extras` | thêm hiệu ứng mặt: `sweat`, `tears`, `stream_tears`, `blush`, `vein`, `pale`, `green` (buồn nôn), `red` (giận đỏ mặt) |
 | `look` | hướng con ngươi `[x, y]` (-1..1), hoặc `"camera"`, `"back"`, `"up"`, `"down"` |
-| `say` | câu thoại → bong bóng + nhép miệng + giọng ú ớ theo thanh điệu tiếng Việt. `say_dur` để chỉnh thời lượng; `bubble`: `say` / `shout` (răng cưa) / `think` (mây) |
+| `say` | câu thoại tiếng Việt → bong bóng + **giọng đọc thật** + nhép miệng khớp âm lượng giọng. Thời lượng bong bóng/miệng = độ dài file giọng (tự đo). Nguồn giọng: `voice/<file>.mp3` (ElevenLabs, xem `voices.py`) → edge-tts → ú ớ. `bubble`: `say` / `shout` (răng cưa) / `think` (mây) |
+| `tone` | gợi ý cảm xúc khi thu giọng (mặc định suy từ `expr`: smug→"smug, teasing", cry→"crying"…) |
+| `voice_text` | câu đọc khác chữ trên bong bóng (vd. bong bóng "Hả?!", đọc "Hảaa?!") |
+| `voice_fx` | `{"speed": 1.2, "pitch": 1.5}` chỉnh riêng câu này (tốc độ ×, cao độ nửa cung) |
 | `talk` | số giây nhép miệng (không bong bóng) |
 | `vocal` | tiếng người: scream, gasp, laugh, giggle, cry, eww, huh, hmm, yay, ugh, ow, oh_no, wow, angry, yell, burp, sneeze, whimper, crowd_* |
 | `voice_file` | đường dẫn file giọng thật (wav/mp3, tương đối với story.json) thay cho giọng ú ớ |
@@ -159,6 +165,9 @@ Tư thế tuỳ biến: `"pose": {"base": "stand", "hf": ["mouth", 0.2, 0], "lea
 {"t": 0.7, "name": "slip", "vol": 0.8, "pan": 0.0, "voice": 1.0}
 ```
 `name` là SFX (catalog) hoặc vocal (crowd_laugh…). `voice` chỉ áp dụng cho vocal.
+
+**SFX tự động** (khỏi phải đặt tay): vào tư thế `slip/fall_fwd/lie/sit_ground/jump/throw/kick/slap/eat/stomp…` → slip/thud/boing/whoosh/slap/chomp; `walk/run/sneak` → bước chân đúng nhịp chân; `run` xa → zip; đổi sang `expr` sốc → "bwip"; đạo cụ bay nhanh → whoosh, chạm đích → tiếng theo loại (poop/egg/cake → splat, pan → pan_hit, rock → thud, shoe → bonk, ball → boing…); `dog` sủa + tiếng chân, `bird` vỗ cánh + hót, `cat` meo, `chicken` cục tác (đặt thời điểm kêu bằng `"call_at"` trên prop); cắt sang cận → swish, `xclose` → boom trầm; rung máy → thud; bong bóng thoại → blip; fx → tiếng tương ứng.
+SFX đặt tay luôn thắng: tiếng tự động gần nó (< 0.07s) bị bỏ để không chồng. Tắt: `"sfx": false` trên beat/prop/fx, `"auto_sfx": false` trên shot hoặc story; chọn tiếng khác: `"sfx": "name"` trên prop/fx.
 
 ### bubbles — bong bóng thoại đặt tay (ngoài `say`)
 

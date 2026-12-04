@@ -5,6 +5,7 @@
     python3 render.py story.json --quality draft  # fast half-res preview
     python3 render.py story.json --stills         # only the QA contact sheet (no video)
     python3 render.py story.json --check          # validate the story only
+    python3 render.py story.json --voices         # make/collect the voice lines, print their timing
 
 Outputs go to --out (default: <story folder>/out/<story name>/).
 Needs: python3 with Pillow + numpy, and ffmpeg on PATH.
@@ -122,6 +123,8 @@ def main():
     ap.add_argument("--stills", action="store_true", help="only render the QA contact sheet + cover")
     ap.add_argument("--check", action="store_true", help="validate only")
     ap.add_argument("--no-audio", action="store_true")
+    ap.add_argument("--voices", action="store_true", help="prepare voice lines and print the timing table only")
+    ap.add_argument("--voice-engine", choices=["auto", "edge", "gibberish"], help="override story.voice.engine")
     ap.add_argument("--frame", type=float, action="append", help="also save a PNG still at time T (repeatable)")
     a = ap.parse_args()
 
@@ -142,10 +145,21 @@ def main():
         return
 
     from doodle.scene import Renderer
+    from doodle.voice import prepare_voices, print_table
     base_dir = os.path.dirname(os.path.abspath(a.story))
     name = slugify(story.get("slug") or story.get("title") or os.path.splitext(os.path.basename(a.story))[0])
     out = a.out or os.path.join(base_dir, "out", name)
     os.makedirs(out, exist_ok=True)
+    # voices first: their real length drives bubbles and lip-sync
+    tv0 = time.time()
+    vtable, vwarn = prepare_voices(story, base_dir, os.path.join(out, "_voice_cache"),
+                                   engine=a.voice_engine or ("gibberish" if a.no_audio else None))
+    if a.voices or vwarn:
+        print_table(vtable, vwarn)
+    warnings += vwarn
+    if a.voices:
+        print(f"Voices ready in {time.time() - tv0:.1f}s")
+        return
     R = Renderer(story, a.quality)
     total = R.total
     nfr = int(round(total * R.fps))
@@ -202,7 +216,8 @@ def main():
     write_publish(story, os.path.join(out, "publish.md"), os.path.basename(mp4), total)
     report = {"video": mp4, "cover": cover, "qa_contact": contact, "duration": round(total, 2),
               "shots": len(story["shots"]), "size": [R.W, R.H], "fps": R.fps, "lufs": lufs,
-              "warnings": warnings, "render_seconds": round(time.time() - t0, 1)}
+              "warnings": warnings, "voices": [{k: v[k] for k in ("char", "text", "src", "start", "dur")} for v in vtable],
+              "render_seconds": round(time.time() - t0, 1)}
     with open(os.path.join(out, "report.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     print(json.dumps(report, ensure_ascii=False, indent=2))

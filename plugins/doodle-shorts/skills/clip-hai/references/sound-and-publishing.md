@@ -5,9 +5,24 @@
 Toàn bộ âm thanh được tổng hợp bằng code → **không vi phạm bản quyền**, đăng kiếm tiền được.
 
 ### Ba lớp
-1. **Nhạc nền** (`music`): đổi mood theo nhịp truyện. Âm lượng tự giảm khi có tiếng nói.
-2. **SFX**: chấm câu mọi hành động. Nhiều fx đã tự có tiếng (`auto_sfx`).
-3. **Giọng nhân vật**: `say` (ú ớ theo thanh điệu tiếng Việt của câu), `vocal` (hét, cười, khóc…), hoặc `voice_file` (giọng thật).
+1. **Nhạc nền** (`music`): đổi mood theo nhịp truyện. Tự hạ sâu (≈ -11 dB) khi có thoại thật.
+2. **SFX**: phần lớn **tự sinh từ hành động** (xem story-schema mục SFX tự động) — chỉ đặt tay cho khoảnh khắc đặc biệt (record_scratch, rimshot, slide_down trước cú rơi…).
+3. **Thoại tiếng Việt thật** (`say`): ưu tiên giọng ElevenLabs → edge-tts → giọng ú ớ. Miệng nhép theo âm lượng giọng, bong bóng hiện đúng độ dài câu.
+
+### Thoại — cách viết cho vui
+- Ngắn: 2–7 tiếng/câu, ≤ 2 câu liên tiếp của cùng một người. Có thán từ đời thường: "Ơ kìa!", "Huhu…", "Há há!", "Ủa?", "Thôi xong!", "Ẹẹẹ!".
+- Nhân vật nói đúng vai: trẻ con khoe/nhõng nhẽo, người lớn quát, bạn thân cà khịa.
+- **Callback**: câu đắc thắng của kẻ cười trước được nạn nhân nói lại ở cuối, đổi 1 chữ ("Cho chừa cái tội khoe!" → "Cho chừa cái tội cười!").
+- Câu cảm xúc mạnh (khóc, la) dùng `voice_fx.speed` 1.15–1.25 cho gọn.
+- Mỗi câu thật dài 1.5–3s: shot chứa câu đó phải ≥ độ dài câu + 0.1s. `render.py --voices` in bảng thời gian và cảnh báo tràn/chồng — sửa `dur` theo bảng.
+
+### Thu giọng bằng ElevenLabs (khi phiên có connector ElevenLabs)
+1. `python3 SKILL_DIR/scripts/voices.py <story.json>` → mỗi câu: `voice_id`, `prompt` (có thẻ cảm xúc `[crying]`…), tên file cần lưu.
+2. `creative_create_flow` (1 lần) → với mỗi câu `creative_generate_speech` (`model_id: eleven_v4`, `generations_count: 1`, `voice_id`, `prompt` đúng như bảng, cùng `flow_id`). Gọi song song được; KHÔNG gọi lại để "thử lại" (tốn credit).
+3. `creative_get_flow_run_status` đến khi xong → tải từng `media[].url` bằng `curl -o <story folder>/<file>` (host `elevenlabsusercontent.com` phải được phép trong mạng; nếu bị chặn, xin mở đúng host đó).
+4. `voices.py` lại → mọi dòng `OK`. Render tự dùng file.
+Chi phí ≈ 1 credit/ký tự (≈ 30–50 credit/câu); gói miễn phí 10.000 credit/tháng ≈ 25 clip.
+Không có ElevenLabs: `pip install edge-tts` (miễn phí, cần mạng) — giọng `vi-VN-HoaiMyNeural` (nữ) / `vi-VN-NamMinhNeural` (nam), engine tự chỉnh cao độ cho trẻ con. Không mạng → giọng ú ớ hoạt hình.
 
 ### Bản đồ khoảnh khắc → âm thanh
 | Khoảnh khắc | SFX / vocal |
@@ -36,8 +51,8 @@ Toàn bộ âm thanh được tổng hợp bằng code → **không vi phạm b�
 - Sau punchline → `silly` / `chase` / `sad` (nếu nạn nhân đáng thương giả tạo).
 - Mốc `from` tính bằng giây toàn clip = tổng `dur` các shot trước.
 
-### Giọng thật (tuỳ chọn)
-Nếu người dùng muốn giọng thật tiếng Việt: tạo file bằng công cụ TTS có sẵn trong phiên (ví dụ ElevenLabs connector — `creative_generate_speech`), tải về thư mục clip, rồi đặt `"voice_file": "lines/teo-01.mp3"` trong beat (giữ `say` để có bong bóng, renderer sẽ không phát giọng ú ớ). Chỉ làm khi người dùng yêu cầu — mặc định giọng ú ớ hợp format và xem được toàn cầu.
+### voice_file
+Vẫn dùng được: `"voice_file": "lines/teo-01.mp3"` trên beat để chỉ định file cụ thể (ưu tiên cao nhất).
 
 ## B. Thông số kỹ thuật đầu ra (renderer đã tự đáp ứng)
 

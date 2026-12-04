@@ -24,7 +24,9 @@ Chấm từng mục trên `qa_contact.jpg` (và ảnh chuyển động ở bư�
 ## Tiếng (đọc từ story + report)
 - [ ] Mỗi va chạm/cắt cận có SFX.
 - [ ] Có khoảng nhạc `none` trước punchline; nhạc không im quá 1.2s liên tục mà không có SFX/giọng.
-- [ ] Nhân vật kêu/la đúng lúc (`vocal`), thoại có `say`.
+- [ ] Có thoại tiếng Việt ngắn, vui (`say`) ở ít nhất 3 beat; có câu đắc thắng/callback ở cú đảo.
+- [ ] `render.py --voices`: mọi câu `src` = file/edge (không phải gibberish) nếu có ElevenLabs/mạng; không cảnh báo tràn shot/chồng giọng.
+- [ ] Bong bóng thoại không che mặt nhân vật khác (engine tự né — kiểm lại khi 3+ nhân vật).
 - [ ] `report.json` → `lufs` trong khoảng -15.5 … -12.5.
 
 ## Gói đăng
