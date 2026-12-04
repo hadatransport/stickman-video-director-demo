@@ -62,6 +62,11 @@ Vẫn dùng được: `"voice_file": "lines/teo-01.mp3"` trên beat để chỉ 
 
 ## C. Đăng bài
 
+Mỗi video có sẵn `publish.md`: với **YouTube Shorts, Facebook Reels, TikTok** — Tiêu đề, Mô tả (đã kèm hashtag + CTA), Hashtag, Thẻ tags. Cách viết từng nền tảng:
+- **YouTube Shorts**: tiêu đề = câu mồi + emoji + tên series (≤ 100 ký tự, #shorts tự thêm). Mô tả kể lại 1–2 câu + câu hỏi. Tags: 10–15 từ khoá có dấu (bản không dấu tự thêm), dán vào YouTube Studio → Thẻ.
+- **Facebook Reels**: tiêu đề ngắn có emoji; mô tả = câu đùa + "👉 Tag ngay đứa bạn…". Tags dán ở Meta Business Suite.
+- **TikTok**: tiêu đề là câu mồi ≤ 90 ký tự; mô tả ≤ 150 ký tự trước hashtag; 4–6 hashtag gồm #xuhuong #fyp; từ khoá đưa vào tiêu đề/mô tả để lên tìm kiếm.
+
 | Nền tảng | Thời lượng tốt | Ghi chú |
 |---|---|---|
 | TikTok | 8–20s | Caption ngắn + 3–5 hashtag; trả lời bình luận bằng video phần 2 |

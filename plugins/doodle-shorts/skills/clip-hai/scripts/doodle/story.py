@@ -126,6 +126,6 @@ def validate(story):
         W.append(f"total {total:.1f}s is very short; 8-20s performs best for gag shorts")
     if total > 60:
         W.append(f"total {total:.1f}s exceeds 60s; YouTube Shorts/Reels gag format works best under 30s")
-    if shots and shots[0].get("dur", 0) > 2.0 and not story.get("hook"):
-        W.append("first shot is long and there is no hook text: viewers swipe away in the first 1-2s")
+    if story.pop("hook", None):
+        W.append("'hook' (title text on the video) is no longer used: put the hook line in publish.*.title instead")
     return E, W

@@ -5,6 +5,7 @@
     python3 render.py story.json --quality draft  # fast half-res preview
     python3 render.py story.json --stills         # only the QA contact sheet (no video)
     python3 render.py story.json --check          # validate the story only
+    python3 render.py story.json --publish        # only the posting kit (titles, descriptions, hashtags, tags)
     python3 render.py story.json --voices         # make/collect the voice lines, print their timing
 
 Outputs go to --out (default: <story folder>/out/<story name>/).
@@ -85,28 +86,6 @@ def pick_cover_time(story, starts):
     return best[1]
 
 
-def write_publish(story, path, video_name, duration):
-    pub = story.get("publish") or {}
-    title = pub.get("title") or story.get("title", "")
-    tags = pub.get("hashtags") or []
-    tagline = " ".join(t if t.startswith("#") else "#" + t for t in tags)
-    lines = [f"# {title}", "", f"- File: `{video_name}` ({duration:.1f}s, 1080x1920, H.264/AAC, -14 LUFS)", ""]
-    plats = pub.get("platforms") or {}
-    caption = pub.get("caption", "")
-    for name, key in (("TikTok", "tiktok"), ("Facebook Reels", "facebook"), ("YouTube Shorts", "youtube")):
-        p = plats.get(key, {})
-        lines += [f"## {name}", ""]
-        if key == "youtube":
-            lines += ["**Tiêu đề:**", "", "```", (p.get("title") or title)[:95] + (" #shorts" if "#shorts" not in (p.get("title") or title) else ""), "```", ""]
-        lines += ["**Caption:**", "", "```", (p.get("caption") or caption) + ("\n\n" + tagline if tagline else ""), "```", ""]
-    if pub.get("pinned_comment"):
-        lines += ["## Bình luận ghim (cả 3 nền tảng)", "", "```", pub["pinned_comment"], "```", ""]
-    if pub.get("notes"):
-        lines += ["## Ghi chú đăng", "", pub["notes"], ""]
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
-
-
 def loudness(path):
     p = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True)
@@ -123,6 +102,7 @@ def main():
     ap.add_argument("--stills", action="store_true", help="only render the QA contact sheet + cover")
     ap.add_argument("--check", action="store_true", help="validate only")
     ap.add_argument("--no-audio", action="store_true")
+    ap.add_argument("--publish", action="store_true", help="only (re)write publish.md/publish.json")
     ap.add_argument("--voices", action="store_true", help="prepare voice lines and print the timing table only")
     ap.add_argument("--voice-engine", choices=["auto", "edge", "gibberish"], help="override story.voice.engine")
     ap.add_argument("--frame", type=float, action="append", help="also save a PNG still at time T (repeatable)")
@@ -150,6 +130,11 @@ def main():
     name = slugify(story.get("slug") or story.get("title") or os.path.splitext(os.path.basename(a.story))[0])
     out = a.out or os.path.join(base_dir, "out", name)
     os.makedirs(out, exist_ok=True)
+    if a.publish:
+        from doodle.publish import render_md, write as write_publish
+        kit = write_publish(story, out, f"{name}.mp4", sum(sh["dur"] for sh in story["shots"]), base_dir)
+        print(render_md(kit, f"{name}.mp4"))
+        return
     # voices first: their real length drives bubbles and lip-sync
     tv0 = time.time()
     vtable, vwarn = prepare_voices(story, base_dir, os.path.join(out, "_voice_cache"),
@@ -213,8 +198,10 @@ def main():
         os.remove(tmp)
         os.remove(wav)
     lufs = loudness(mp4) if not a.no_audio else None
-    write_publish(story, os.path.join(out, "publish.md"), os.path.basename(mp4), total)
-    report = {"video": mp4, "cover": cover, "qa_contact": contact, "duration": round(total, 2),
+    from doodle.publish import write as write_publish
+    kit = write_publish(story, out, os.path.basename(mp4), total, base_dir)
+    warnings += kit["warnings"]
+    report = {"video": mp4, "cover": cover, "qa_contact": contact, "publish": os.path.join(out, "publish.md"), "duration": round(total, 2),
               "shots": len(story["shots"]), "size": [R.W, R.H], "fps": R.fps, "lufs": lufs,
               "warnings": warnings, "voices": [{k: v[k] for k in ("char", "text", "src", "start", "dur")} for v in vtable],
               "render_seconds": round(time.time() - t0, 1)}

@@ -7,7 +7,7 @@
 - Viền đen dày, bóng nhẹ phía sau đầu, bóng mờ dưới chân.
 - Đám đông = nhân vật `ghost` mờ 42%.
 - Cận cảm xúc = nền `drama` (hồng toả tròn) + `speed_lines` khi sốc cực độ.
-- Chữ: Nunito 900 (hook, bong bóng), Anton (từ tượng thanh), watermark trắng mờ dưới chân.
+- Chữ: Nunito 900 (bong bóng, thẻ CTA cuối), Anton (từ tượng thanh), watermark trắng mờ dưới chân.
 
 ## Ngữ pháp máy quay
 
@@ -114,7 +114,6 @@ Shot cuối 1.8–2.4s: kẻ thắng `laughing`/`smug`, kẻ thua `sit_ground` +
 ## Kiểm soát chất lượng hình
 
 - Nhân vật không chồng mặt lên nhau (trừ ghost). Khoảng cách tối thiểu 90.
-- Đầu nhân vật không nằm sau hook text (hook chiếm 12–22% chiều cao trên cùng).
 - Bong bóng thoại ≤ 6 từ. Nhiều hơn → tách beat.
 - Cận `xclose` dùng `face: 0` (chính diện) để thấy cả hai mắt.
 - Nền tối (`night`) tự làm mờ bối cảnh; nhân vật vẫn sáng.

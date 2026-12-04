@@ -3,7 +3,7 @@
 Reads every shot and produces timed SFX events for: pose changes (slip, fall,
 jump, throw, sit...), footsteps synced to walk/run cycles, props flying and
 landing, animals entering, camera cuts to close-ups, camera shakes, speech
-bubbles, visual fx, hook and outro. Explicit ``sfx`` in the story always win:
+bubbles, visual fx and outro. Explicit ``sfx`` in the story always win:
 auto events too close to a stronger event are dropped so nothing stacks.
 
 Turn it off per story with ``"auto_sfx": false``, per shot with
@@ -209,8 +209,6 @@ def auto_events(story, starts):
             add(T0 + bb.get("t", 0), "blip", 0.2, kind="foley")
     # ---- hook / outro
     total = sum(s["dur"] for s in shots)
-    if story.get("hook", {}).get("text"):
-        add(story["hook"].get("start", 0.0) + 0.02, "pop", 0.4, kind="fx")
     if story.get("outro", {}).get("text"):
         add(total - story["outro"].get("dur", 3.0), "ding", 0.28, kind="fx")
     return dedupe(ev)

@@ -10,7 +10,6 @@ Tên hợp lệ (pose, expr, prop, fx, sfx, mood…) luôn lấy từ `python3 s
 - Một người lớn cao ~420 đơn vị, trẻ con ~290. Đứng trên đất thì không cần ghi `y`.
 - Cảnh `wide` thấy khoảng x = 70…930. Đặt nhân vật trong **x 150…850** để không bị cắt.
 - Khoảng cách giữa hai người đứng nói chuyện: **≥160 (người lớn) / ≥130 (trẻ con)**, 200+ nếu có `chubby`, tư thế `bow`/`push`/`point` (tay vươn xa). Nhân vật chính không được chồng đầu nhau. Đám đông ghost: cách nhau 70–90 (cho phép chồng một phần).
-- Shot `full`/`medium` có hook đang hiện: đầu nhân vật nằm ở nửa dưới khung là tốt nhất; bong bóng tự né vùng hook.
 - Ra/vào khung: dùng x < 0 hoặc x > 1100.
 
 ## Cấp cao nhất
@@ -26,7 +25,6 @@ Tên hợp lệ (pose, expr, prop, fx, sfx, mood…) luôn lấy từ `python3 s
   "setting": "park",                      // bối cảnh mặc định cho mọi shot
   "bg": "cream",                          // nền mặc định: cream | drama | night | dark | blue | pink | green | "#hex"
   "cast": { ... },
-  "hook": {"text": "...", "dur": 2.2, "pos": "top", "style": "box"},
   "music": [ {"from": 0, "mood": "bouncy"}, ... ],
   "music_vol": 0.32, "sfx_vol": 0.9, "voice_vol": 0.95,   // tuỳ chọn
   "auto_sfx": true,                       // SFX tự sinh theo hành động (tư thế, bước chân, đạo cụ bay/rơi, con vật, cắt cảnh, fx) — mặc định bật
@@ -189,18 +187,24 @@ SFX đặt tay luôn thắng: tiếng tự động gần nó (< 0.07s) bị bỏ
 ```
 `from`/`to` là giây **toàn clip**. Mood: bouncy, happy, silly, sneaky, dramatic, suspense, sad, chase, epic, lofi, none. `vol` để chỉnh từng đoạn. Tính mốc giây = cộng dồn `dur` các shot trước.
 
-### publish — gói đăng bài
+### publish — gói đăng bài (YouTube Shorts · Facebook Reels · TikTok)
+
+Mỗi lần render tạo `publish.md` (khối copy-dán) + `publish.json`, mỗi nền tảng có **Tiêu đề · Mô tả · Hashtag · Thẻ tags**.
 
 ```json
 "publish": {
-  "title": "Tiêu đề chung có emoji 😂",
-  "caption": "Caption 1-2 câu + câu hỏi kéo bình luận",
-  "hashtags": ["hoathinh", "hai", "funny", "shorts"],
-  "pinned_comment": "Câu hỏi ghim để kéo tương tác",
-  "platforms": {"tiktok": {"caption": "..."}, "facebook": {"caption": "..."}, "youtube": {"title": "...", "caption": "..."}},
-  "notes": "Ghi chú tuỳ ý"
+  "title": "Tiêu đề chung (dùng khi nền tảng không có title riêng)",
+  "description": "Mô tả chung 1-2 câu + câu kêu gọi tag/bình luận",
+  "hashtags": ["hoathinh", "hai", "banthan"],          // không dấu, không cách; engine tự chuẩn hoá
+  "tags": ["hoạt hình hài", "clip hài", "bạn thân"],     // từ khoá tìm kiếm, CÓ dấu; engine tự thêm bản không dấu (YT/FB)
+  "youtube":  {"title": "≤ 100 ký tự, engine tự thêm #shorts", "description": "kể 2 câu + câu hỏi", "hashtags": [...3-5], "tags": [...]},
+  "facebook": {"title": "ngắn, có emoji", "description": "câu hài + 👉 tag bạn bè", "hashtags": [...3-5], "tags": [...]},
+  "tiktok":   {"title": "≤ 90 ký tự (câu mồi)", "description": "≤ 150 ký tự trước hashtag", "hashtags": [...4-6], "tags": [...]},
+  "pinned_comment": "Câu hỏi 2 lựa chọn"
 }
 ```
+
+Engine tự: thêm hashtag bắt buộc (#shorts · #reels · #xuhuong #fyp), câu CTA theo dõi `{handle}`, dòng series (YouTube), cắt theo giới hạn (YouTube tags ≤ 500 ký tự, title ≤ 100…) và in cảnh báo. Thiếu trường nào → lấy trường chung. Chạy riêng: `render.py story.json --publish`.
 
 ## Lỗi thường gặp
 
@@ -208,5 +212,4 @@ SFX đặt tay luôn thắng: tiếng tự động gần nó (< 0.07s) bị bỏ
 - `cam.on` trỏ tới nhân vật không có trong shot → lỗi.
 - `t` của beat > `dur` shot → không bao giờ chạy (cảnh báo).
 - Emoji trên màn hình tự bị lọc (font không có emoji) — emoji chỉ để trong `publish`.
-- Chữ dài > 2 dòng ở hook là quá dài: hook tối đa ~45 ký tự.
 - Nhân vật `face: -1` thì tay trước (`hf`) chỉ về bên trái.

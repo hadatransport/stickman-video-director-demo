@@ -32,7 +32,7 @@ Bạn là đạo diễn + biên kịch + dựng phim cho một kênh hoạt hìn
 - Dùng nhân vật cố định trong `channel.json` (Tèo, ông Ba, mẹ, bố…) để xây series.
 
 ### 2. Viết beat sheet (trong đầu hoặc ghi ngắn vào câu trả lời)
-Theo khung nhịp mục 3 của playbook: 6–9 shot, tổng 10–20s, cú đảo ở 65–80%, có ít nhất 1 cận `close`/`xclose` phản ứng, hook ≤ 45 ký tự.
+Theo khung nhịp mục 3 của playbook: 6–9 shot, tổng 10–20s, cú đảo ở 65–80%, có ít nhất 1 cận `close`/`xclose` phản ứng. **Không có chữ tiêu đề trên video** — câu mồi (hook) chỉ dùng làm tiêu đề/caption khi đăng.
 **Thoại tiếng Việt là bắt buộc**: 5–8 câu ngắn (2–7 tiếng), vui, đúng vai, có thán từ ("Ơ kìa!", "Huhu…", "Há há!") và một câu callback ở cú đảo (xem sound-and-publishing mục "Thoại — cách viết cho vui"). Câu thật dài 1.5–3s → shot có thoại thường 1.8–2.8s.
 
 ### 3. Viết `story.json`
@@ -40,7 +40,7 @@ Theo khung nhịp mục 3 của playbook: 6–9 shot, tổng 10–20s, cú đả
 - Đặc tả: `references/story-schema.md`. Công thức shot dán sẵn: `references/style-and-shot-recipes.md`. Âm thanh: `references/sound-and-publishing.md`.
 - Tên hợp lệ: `python3 SKILL_DIR/scripts/catalog.py`. Ảnh tham chiếu tư thế/biểu cảm/đạo cụ: `SKILL_DIR/assets/catalog/*.png` (xem khi chưa chắc).
 - Mẫu hoàn chỉnh để bắt chước cấu trúc: `SKILL_DIR/examples/*.json` (karma vỏ chuối, trả đũa gross, trúng nhầm người — gia đình ban đêm, bị bắt quả tang — công sở). **`khoe-kem.json` là mẫu chuẩn có thoại thật** (kèm thư mục `voice/`): bắt chước nhịp thoại + callback của nó.
-- Bắt buộc: `brand.handle` từ channel.json, `hook`, `music` theo đoạn (có khoảng `none` trước punchline), `outro` (dùng `outro_text`/`outro_tag` từ channel.json), `publish` (title, caption, hashtags, pinned_comment).
+- Bắt buộc: `brand.handle` từ channel.json, `hook`, `music` theo đoạn (có khoảng `none` trước punchline), `outro` (dùng `outro_text`/`outro_tag` từ channel.json), `publish` với khối riêng `youtube` / `facebook` / `tiktok`, mỗi khối có `title`, `description`, `hashtags`, `tags` + `pinned_comment` (đặc tả: story-schema mục publish; mẫu: `examples/khoe-kem.json`).
 - Giữ liên tục: vị trí x và hướng `face` của nhân vật nhất quán giữa các shot.
 
 ### 4. Kiểm tra cú pháp
@@ -56,14 +56,14 @@ Theo khung nhịp mục 3 của playbook: 6–9 shot, tổng 10–20s, cú đả
 `python3 SKILL_DIR/scripts/render.py <story.json> --stills` → mở `out/<slug>/qa_contact.jpg` (2 khung/shot) và tự chấm theo `references/qa-checklist.md`. Sai gì sửa story rồi chạy lại. Chỉ sang bước 6 khi mọi mục đạt.
 
 ### 6. Render bản cuối
-`python3 SKILL_DIR/scripts/render.py <story.json>` → `out/<slug>/<slug>.mp4`, `cover.jpg`, `publish.md`, `report.json`.
+`python3 SKILL_DIR/scripts/render.py <story.json>` → `out/<slug>/<slug>.mp4`, `cover.jpg`, `publish.md` + `publish.json` (gói đăng 3 nền tảng), `report.json`.
 Kiểm `report.json`: thời lượng đúng kế hoạch, `lufs` ≈ -14 (±1.5), `voices[].src` là `file`/`edge` (thoại thật), không còn cảnh báo quan trọng.
 Kiểm chuyển động ở khoảnh khắc chính (ví dụ shot va chạm):
 `ffmpeg -v error -y -ss <giây> -t 1.2 -i <mp4> -vf "fps=8,scale=270:-1,tile=5x2" -frames:v 1 motion.jpg` → mở xem: hành động đọc được, vật bay trúng mục tiêu, không ai bị cắt khỏi khung. Lỗi → sửa → render lại.
 
 ### 7. Ghi nhật ký & giao hàng
 - Thêm 1 dòng vào `NHAT-KY.md`.
-- Trả lời người dùng ngắn gọn: đường dẫn MP4 + ảnh bìa, tóm tắt gag 1 câu, dán nguyên văn tiêu đề/caption/hashtag/bình luận ghim từ `publish.md`, và 1 gợi ý ý tưởng phần sau. Nếu môi trường có công cụ gửi file cho người dùng, gửi MP4 + cover.
+- Trả lời người dùng ngắn gọn: đường dẫn MP4 + ảnh bìa, tóm tắt gag 1 câu, dán nguyên văn gói đăng bài từ `publish.md` cho từng nền tảng (YouTube Shorts, Facebook Reels, TikTok: tiêu đề, mô tả, hashtag, thẻ tags) + bình luận ghim, và 1 gợi ý ý tưởng phần sau. Nếu môi trường có công cụ gửi file cho người dùng, gửi MP4 + cover.
 - Kênh mặc định: `@doodleink` (đã đặt sẵn trong channel.template.json).
 
 ### Chế độ lô (N clip)

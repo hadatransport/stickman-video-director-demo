@@ -22,7 +22,7 @@ Bài học rút ra:
 
 ## 2. Nguyên tắc vàng
 
-1. **Khung 0 phải có chuyện**: nhân vật đang làm gì đó/đang có xung đột. Không fade-in, không đi bộ vô định. Hook text chỉ hỗ trợ.
+1. **Khung 0 phải có chuyện**: nhân vật đang làm gì đó/đang có xung đột. Không fade-in, không đi bộ vô định. Video không có chữ tiêu đề đè lên — hình và thoại phải tự kéo người xem.
 2. **Một clip = một ý buồn cười.** Nếu cần giải thích thì gag hỏng.
 3. **Quy tắc 3**: thiết lập → lặp lại → phá vỡ. (Lần 1 thành công, lần 2 thành công, lần 3 thảm hoạ.)
 4. **Cú đảo ở 65–80% thời lượng.** Sau cú đảo chỉ còn 1.5–3s cho phản ứng + nút kết.
@@ -36,7 +36,7 @@ Bài học rút ra:
 ## 3. Khung nhịp chuẩn (10–12s, 7–8 shot)
 
 ```
-Shot 1  0.0–1.5  WIDE    Thiết lập + vấn đề đã xảy ra (hook text đè 2s)
+Shot 1  0.0–1.5  WIDE    Thiết lập + vấn đề đã xảy ra + câu thoại đầu tiên
 Shot 2  1.5–2.7  FULL    Nhân vật B phản ứng (cười / khoe / bắt nạt) + bong bóng 2-4 chữ
 Shot 3  2.7–3.6  CLOSE   Nhân vật A nảy ý / tức giận (drama bg, lightbulb/anger)
 Shot 4  3.6–5.0  MEDIUM  A hành động (lén, nhặt, chuẩn bị) — nhạc sneaky
@@ -64,7 +64,7 @@ Shot 7  7.5–9.7  WIDE    Hậu quả + A ăn mừng / twist cuối + outro CTA
 15. **tiny-big — Nhỏ mà có võ**: nhân vật bé/yếu (baby, cat) hạ gục kẻ to lớn bằng mẹo đơn giản.
 16. **loop-trap — Vòng lặp**: kết thúc đưa nhân vật về đúng tình huống mở đầu (người xem xem lại không dứt).
 
-## 5. Mẫu hook (chữ trên đầu, ≤45 ký tự, 2–2.5s)
+## 5. Mẫu câu mồi cho TIÊU ĐỀ / CAPTION đăng bài (không vẽ lên video)
 
 - "Khi bạn [hành động quen thuộc]…" — *Khi bạn cười người khác ngã…*
 - "POV: [tình huống]" — *POV: Mẹ phát hiện bạn thức khuya*
@@ -74,7 +74,7 @@ Shot 7  7.5–9.7  WIDE    Hậu quả + A ăn mừng / twist cuối + outro CTA
 - "Ai cũng từng như thế này" / "Tag đứa bạn như vậy"
 - "Chờ đến cuối…" (chỉ dùng khi cú đảo thực sự bất ngờ)
 
-Hook không kể kết thúc. Không dùng hook cho clip < 7s.
+Câu mồi không kể kết thúc; dùng nó mở đầu tiêu đề YouTube và dòng đầu caption TikTok/Facebook.
 
 ## 6. Ngân hàng 100 ý tưởng (Việt, dễ đồng cảm) — đánh dấu vào NHAT-KY khi đã dùng
 

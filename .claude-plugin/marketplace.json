@@ -6,7 +6,7 @@
       "name": "doodle-shorts",
       "source": "./plugins/doodle-shorts",
       "description": "Clip hoạt hình doodle hài ngắn tự động cho Facebook Reels, TikTok, YouTube Shorts.",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ]
 }

@@ -408,9 +408,7 @@ class Renderer:
                 FX.draw_screen_fx(od, (W, H), f, (tl - f["t"]) / d, gt, rng_seed=i)
         # overlays
         to_screen = lambda p: ((cam_m.apply(p)[0]) / self.ss, (cam_m.apply(p)[1]) / self.ss)
-        hook = self.story.get("hook") or {}
-        hook_on = bool(hook.get("text")) and hook.get("start", 0) <= gt <= hook.get("start", 0) + hook.get("dur", 2.5)
-        self._bubbles(out, shot, chars, tl, to_screen, top=0.25 if hook_on else 0.08)
+        self._bubbles(out, shot, chars, tl, to_screen, top=0.08)
         self._texts(out, shot, tl, gt)
         return out.convert("RGB")
 
@@ -497,12 +495,6 @@ class Renderer:
     def _texts(self, img, shot, tl, gt):
         story = self.story
         W, H = self.W, self.H
-        hook = story.get("hook")
-        if hook and hook.get("text"):
-            h0, hd = hook.get("start", 0.0), hook.get("dur", 2.5)
-            if h0 <= gt <= h0 + hd:
-                draw_caption(img, hook["text"], hook.get("pos", "top"), gt - h0, W, H,
-                             style=hook.get("style", "box"), size=hook.get("size", 1.0))
         for tx in shot.get("text") or []:
             t0, d = tx.get("t", 0), tx.get("dur", shot["dur"])
             if t0 <= tl <= t0 + d:

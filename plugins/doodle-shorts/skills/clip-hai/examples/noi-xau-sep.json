@@ -24,10 +24,6 @@
       "preset": "boss"
     }
   },
-  "hook": {
-    "text": "Khi bạn nói xấu sếp quá nhiệt tình...",
-    "dur": 2.2
-  },
   "music": [
     {
       "from": 0,
@@ -369,17 +365,30 @@
   },
   "publish": {
     "title": "Nói xấu sếp và cái kết… 😭🐻",
-    "caption": "Ai đi làm cũng từng một lần như thế này 🤣 Tag đồng nghiệp hay nói xấu sếp!",
     "hashtags": [
       "hoathinh",
       "hai",
       "congso",
       "dilam",
       "funny",
-      "animation",
-      "shorts",
-      "reels"
+      "animation"
     ],
-    "pinned_comment": "Bạn là Tèo hay là Tũn? 😂👇"
+    "pinned_comment": "Bạn là Tèo hay là Tũn? 😂👇",
+    "description": "Ai đi làm cũng từng một lần như thế này 🤣 Tag đồng nghiệp hay nói xấu sếp!",
+    "tags": [
+      "hoạt hình hài",
+      "clip hài",
+      "công sở",
+      "nói xấu sếp",
+      "đi làm",
+      "dân văn phòng",
+      "hoạt hình doodle",
+      "hài hước",
+      "cái kết",
+      "funny animation"
+    ],
+    "tiktok": {
+      "description": "Ai đi làm cũng từng một lần như thế này 🤣 Tag đồng nghiệp hay nói xấu sếp!"
+    }
   }
 }

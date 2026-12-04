@@ -25,10 +25,6 @@
       "ghost": true
     }
   },
-  "hook": {
-    "text": "Đừng bao giờ bắt nạt em út...",
-    "dur": 2.2
-  },
   "music": [
     {
       "from": 0,
@@ -574,17 +570,31 @@
   },
   "publish": {
     "title": "Bắt nạt em út và cái kết... thối 💩😂",
-    "caption": "Đừng bao giờ coi thường đứa em út 😭💩 Tag đứa anh/chị hay bắt nạt bạn!",
     "hashtags": [
       "hoathinh",
       "hai",
       "cliphai",
       "anhem",
       "funny",
-      "animation",
-      "shorts",
-      "reels"
+      "animation"
     ],
-    "pinned_comment": "Hồi nhỏ bạn là người bắt nạt hay bị bắt nạt? 😂"
+    "pinned_comment": "Hồi nhỏ bạn là người bắt nạt hay bị bắt nạt? 😂",
+    "description": "Đừng bao giờ coi thường đứa em út 😭💩 Tag đứa anh/chị hay bắt nạt bạn!",
+    "tags": [
+      "hoạt hình hài",
+      "clip hài",
+      "anh em",
+      "em út",
+      "trả thù",
+      "bắt nạt",
+      "hoạt hình doodle",
+      "hài hước",
+      "cái kết",
+      "funny animation",
+      "stickman"
+    ],
+    "tiktok": {
+      "description": "Đừng bao giờ coi thường đứa em út 😭💩 Tag đứa anh/chị hay bắt nạt bạn!"
+    }
   }
 }

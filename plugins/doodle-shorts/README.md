@@ -45,7 +45,7 @@ Kết quả nằm trong `doodle-shorts/<ngày>-<slug>/out/<slug>/`:
 |---|---|
 | `<slug>.mp4` | 1080×1920, 24fps, H.264 + AAC, -14 LUFS — đăng thẳng |
 | `cover.jpg` | ảnh bìa (khoảnh khắc biểu cảm mạnh nhất) |
-| `publish.md` | tiêu đề, caption, hashtag, bình luận ghim cho TikTok / Facebook / YouTube |
+| `publish.md` / `publish.json` | gói đăng riêng cho **YouTube Shorts, Facebook Reels, TikTok**: tiêu đề, mô tả, hashtag, thẻ tags + bình luận ghim |
 | `qa_contact.jpg` | tờ duyệt hình (2 khung mỗi cảnh) |
 | `report.json` | thời lượng, loudness, cảnh báo |
 
@@ -64,7 +64,7 @@ Lần đầu Claude tạo `doodle-shorts/channel.json` — sửa `handle` thành
 ## Bên trong
 
 - `skills/clip-hai/SKILL.md` — quy trình tự động 7 bước.
-- `references/` — sổ tay gag (16 công thức, 100 ý tưởng Việt, mẫu hook/tiêu đề), đặc tả story JSON, công thức dựng shot, âm thanh & đăng bài, checklist QA.
+- `references/` — sổ tay gag (16 công thức, 100 ý tưởng Việt, mẫu tiêu đề/caption), đặc tả story JSON, công thức dựng shot, âm thanh & đăng bài, checklist QA.
 - `scripts/doodle/` — engine vẽ thuần Pillow (16 kiểu nhân vật, 51 tư thế, 31 biểu cảm, 51 đạo cụ, 29 hiệu ứng, 11 bối cảnh, camera cận/rộng/rung) và engine âm thanh thuần numpy (58 SFX nhiều lớp + SFX tự động theo hành động, 23 tiếng người, thoại thật ElevenLabs/edge-tts có nhép miệng, giọng "ú ớ" dự phòng, 10 mood nhạc). **Không dùng tài nguyên có bản quyền** → kiếm tiền an toàn.
 - `examples/` — 5 kịch bản mẫu hoàn chỉnh (`khoe-kem.json` có sẵn thoại thật trong `examples/voice/`).
 

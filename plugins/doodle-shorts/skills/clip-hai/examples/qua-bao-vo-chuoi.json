@@ -29,10 +29,6 @@
       "ghost": true
     }
   },
-  "hook": {
-    "text": "Cười người ngã thì phải chuẩn bị tinh thần 😅",
-    "dur": 2.4
-  },
   "music": [
     {
       "from": 0,
@@ -573,17 +569,31 @@
   },
   "publish": {
     "title": "Cười người hôm trước... hôm sau vỏ chuối 🍌😂",
-    "caption": "Ông Ba cười hơi sớm 🤣 Tag đứa bạn hay cười trên nỗi đau của bạn!",
     "hashtags": [
       "hoathinh",
       "hai",
       "cliphai",
       "funny",
       "animation",
-      "doodle",
-      "shorts",
-      "reels"
+      "doodle"
     ],
-    "pinned_comment": "Bạn đứng về phe Tèo hay ông Ba? 👇"
+    "pinned_comment": "Bạn đứng về phe Tèo hay ông Ba? 👇",
+    "description": "Ông Ba cười hơi sớm 🤣 Tag đứa bạn hay cười trên nỗi đau của bạn!",
+    "tags": [
+      "hoạt hình hài",
+      "clip hài",
+      "quả báo",
+      "vỏ chuối",
+      "cười người hôm trước",
+      "hoạt hình doodle",
+      "hài hước",
+      "người que",
+      "cái kết",
+      "funny animation",
+      "stickman"
+    ],
+    "tiktok": {
+      "description": "Ông Ba cười hơi sớm 🤣 Tag đứa bạn hay cười trên nỗi đau của bạn!"
+    }
   }
 }

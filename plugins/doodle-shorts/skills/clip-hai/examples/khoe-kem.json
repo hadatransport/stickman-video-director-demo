@@ -23,10 +23,6 @@
       }
     }
   },
-  "hook": {
-    "text": "Khi bạn khoe đồ ăn trước mặt bạn thân...",
-    "dur": 1.6
-  },
   "music": [
     {
       "from": 0,
@@ -593,17 +589,74 @@
   },
   "publish": {
     "title": "Khoe kem trước mặt bạn thân… và cái kết từ trên trời rơi xuống 🍦🐦💩",
-    "caption": "Khoe kem thì bị chó giật, cười bạn thì bị chim… 🤣 Cho chừa! Tag ngay đứa bạn hay ăn một mình!",
+    "description": "Khoe đồ ăn thì bị chó giật, cười bạn thì bị chim… 🤣 Cho chừa! Tag ngay đứa bạn hay ăn một mình!",
     "hashtags": [
       "hoathinh",
       "hai",
       "banthan",
       "quabao",
+      "cliphai",
       "funny",
-      "animation",
-      "shorts",
-      "reels"
+      "animation"
     ],
+    "tags": [
+      "hoạt hình hài",
+      "clip hài",
+      "hoạt hình doodle",
+      "bạn thân",
+      "khoe đồ ăn",
+      "quả báo",
+      "cái kết",
+      "hài hước",
+      "người que",
+      "Tèo và Tũn",
+      "funny animation",
+      "doodle animation",
+      "stickman"
+    ],
+    "youtube": {
+      "title": "Khoe kem trước mặt bạn thân và cái kết 🍦💩 | Tèo và Tũn",
+      "description": "Tèo khoe cây kem sầu riêng nhưng nhất quyết không cho Tũn liếm một miếng. Một chú chó xuất hiện… rồi đến lượt một chú chim! 😂\nAi đáng thương hơn: Tèo hay Tũn? Bình luận cho mình biết nhé!",
+      "hashtags": [
+        "shorts",
+        "hoathinh",
+        "hai",
+        "quabao",
+        "banthan"
+      ]
+    },
+    "facebook": {
+      "title": "Khoe kem với bạn thân và cái kết 🍦🐦",
+      "description": "Khoe đồ ăn thì bị chó giật, cười bạn thì bị chim… 🤣 Cho chừa!\n👉 Tag ngay đứa bạn hay ăn một mình vào xem!",
+      "hashtags": [
+        "reels",
+        "hoathinh",
+        "cliphai",
+        "banthan",
+        "quabao"
+      ]
+    },
+    "tiktok": {
+      "title": "Cái kết cho đứa hay khoe đồ ăn 🍦",
+      "description": "Khoe kem bị chó giật, cười bạn bị chim ỉa 🤣 Tag đứa bạn hay ăn một mình!",
+      "hashtags": [
+        "xuhuong",
+        "fyp",
+        "hoathinh",
+        "hai",
+        "banthan",
+        "quabao"
+      ],
+      "tags": [
+        "hoạt hình hài",
+        "clip hài",
+        "bạn thân",
+        "khoe đồ ăn",
+        "quả báo",
+        "hoạt hình doodle",
+        "hài hước"
+      ]
+    },
     "pinned_comment": "Ai đáng thương hơn: Tèo hay Tũn? 😂👇"
   }
 }
