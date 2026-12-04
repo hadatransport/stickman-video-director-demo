@@ -4,7 +4,7 @@ Plugin cho Claude Code. Gọi một lần, Claude tự **nghĩ gag → viết k�
 
 ![demo](demo/khoe-kem-cover.jpg)
 
-Video mẫu: [`demo/khoe-kem.mp4`](demo/khoe-kem.mp4) (có thoại thật) · [`demo/qua-bao-vo-chuoi.mp4`](demo/qua-bao-vo-chuoi.mp4)
+Video mẫu: [`demo/khoe-kem.mp4`](demo/khoe-kem.mp4) (công viên, có thoại thật) · [`demo/an-vung-banh.mp4`](demo/an-vung-banh.mp4) (nhà bếp, có thoại thật) · [`demo/qua-bao-vo-chuoi.mp4`](demo/qua-bao-vo-chuoi.mp4)
 
 ## Cài đặt
 
@@ -74,7 +74,7 @@ Lần đầu Claude tạo `doodle-shorts/channel.json` — sửa `handle` thành
 - `skills/clip-hai/SKILL.md` — quy trình tự động 7 bước.
 - `references/` — sổ tay gag (16 công thức, 100 ý tưởng Việt, mẫu tiêu đề/caption), đặc tả story JSON, công thức dựng shot, âm thanh & đăng bài, checklist QA.
 - `scripts/doodle/` — engine vẽ thuần Pillow (16 kiểu nhân vật, 51 tư thế, 31 biểu cảm, 51 đạo cụ, 29 hiệu ứng, 11 bối cảnh, camera cận/rộng/rung) và engine âm thanh thuần numpy (58 SFX nhiều lớp + SFX tự động theo hành động, 23 tiếng người, thoại thật ElevenLabs/edge-tts có nhép miệng, giọng "ú ớ" dự phòng, 10 mood nhạc). **Không dùng tài nguyên có bản quyền** → kiếm tiền an toàn.
-- `examples/` — 5 kịch bản mẫu hoàn chỉnh (`khoe-kem.json` có sẵn thoại thật trong `examples/voice/`).
+- `examples/` — 6 kịch bản mẫu hoàn chỉnh (`khoe-kem.json` và `an-vung-banh.json` có sẵn thoại thật trong `examples/voice/`).
 
 Render trực tiếp một kịch bản:
 

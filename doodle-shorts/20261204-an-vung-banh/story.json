@@ -1,0 +1,786 @@
+{
+  "title": "Ăn vụng bánh rồi đổ cho mèo và cái kết",
+  "slug": "an-vung-banh",
+  "formula": "lie-exposed (nói dối bị lộ) + callback mèo",
+  "brand": {
+    "handle": "@doodleink"
+  },
+  "setting": "kitchen",
+  "cast": {
+    "teo": {
+      "preset": "kid",
+      "tts": {
+        "eleven": "vYnMuinClqfOOpN98jlU",
+        "file_pitch": 1.0,
+        "file_speed": 1.12
+      }
+    },
+    "me": {
+      "preset": "mom",
+      "tts": {
+        "eleven": "pJN0JrgGn3lXPoDMQTIR",
+        "file_speed": 1.1
+      }
+    }
+  },
+  "music": [
+    {
+      "from": 0,
+      "mood": "sneaky"
+    },
+    {
+      "from": 2.2,
+      "mood": "happy"
+    },
+    {
+      "from": 4.0,
+      "mood": "none"
+    },
+    {
+      "from": 4.5,
+      "mood": "suspense"
+    },
+    {
+      "from": 8.2,
+      "mood": "silly"
+    },
+    {
+      "from": 10.6,
+      "mood": "dramatic"
+    },
+    {
+      "from": 12.4,
+      "mood": "chase"
+    },
+    {
+      "from": 15.0,
+      "mood": "sad"
+    },
+    {
+      "from": 18.0,
+      "mood": "silly"
+    }
+  ],
+  "shots": [
+    {
+      "dur": 2.2,
+      "cam": {
+        "frame": "full",
+        "on": "teo",
+        "track": true,
+        "w": 760
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 170,
+            "face": 1,
+            "pose": "sneak",
+            "expr": "cheeky",
+            "move_to": [
+              360,
+              null
+            ],
+            "dur": 1.5,
+            "ease": "linear"
+          },
+          {
+            "t": 0.2,
+            "say": "Mẹ đi chợ rồi... hehe!"
+          },
+          {
+            "t": 1.6,
+            "pose": "hold_out",
+            "expr": "starstruck"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "cat",
+          "x": 70,
+          "y": 1000,
+          "flip": 1,
+          "sfx": false
+        },
+        {
+          "type": "table",
+          "x": 480,
+          "y": 1000
+        },
+        {
+          "type": "cake",
+          "x": 480,
+          "y": 880
+        }
+      ],
+      "fx": [
+        {
+          "t": 1.7,
+          "type": "sparkle",
+          "x": 480,
+          "y": 790,
+          "sfx": "sparkle"
+        }
+      ]
+    },
+    {
+      "dur": 1.8,
+      "cam": {
+        "frame": "close",
+        "on": "teo",
+        "bg": "love",
+        "zoom": [
+          1.0,
+          1.1
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 360,
+            "face": 1,
+            "pose": "eat",
+            "expr": "love",
+            "hold": {
+              "prop": "cake",
+              "scale": 0.55
+            }
+          },
+          {
+            "t": 0.1,
+            "say": "Ngon quá trời luôn!"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "t": 0.05,
+          "name": "crunch",
+          "vol": 0.6
+        },
+        {
+          "t": 1.2,
+          "name": "chomp",
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "dur": 2.4,
+      "cam": {
+        "frame": "full",
+        "on": [
+          450,
+          880
+        ],
+        "w": 780
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 360,
+            "face": 1,
+            "pose": "eat",
+            "expr": "happy",
+            "hold": {
+              "prop": "cake",
+              "scale": 0.55
+            }
+          },
+          {
+            "t": 0.5,
+            "pose": "hands_up",
+            "expr": "shock",
+            "hold": null,
+            "blend": 0.05,
+            "bounce": 0.3
+          }
+        ],
+        "me": [
+          {
+            "t": 0,
+            "x": 1150,
+            "face": -1,
+            "pose": "walk",
+            "expr": "angry",
+            "move_to": [
+              720,
+              null
+            ],
+            "dur": 0.55,
+            "ease": "out"
+          },
+          {
+            "t": 0.55,
+            "pose": "hands_hips"
+          },
+          {
+            "t": 0.5,
+            "say": "Tèo! Ai ăn bánh của mẹ?",
+            "bubble": "shout"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "cat",
+          "x": 200,
+          "y": 1000,
+          "flip": 1,
+          "sfx": false
+        },
+        {
+          "type": "table",
+          "x": 480,
+          "y": 1000
+        },
+        {
+          "type": "cake",
+          "x": 480,
+          "y": 880
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.5,
+          "type": "exclaim",
+          "on": "teo",
+          "at": "head_top",
+          "count": 2
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "knock",
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "dur": 1.8,
+      "cam": {
+        "frame": "xclose",
+        "on": "teo",
+        "bg": "shock",
+        "zoom": [
+          1.0,
+          1.1
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 360,
+            "face": 0,
+            "pose": "stand",
+            "expr": "panic",
+            "shake": 2,
+            "extras": [
+              "sweat"
+            ]
+          },
+          {
+            "t": 0.05,
+            "say": "Dạ... con mèo ăn đó mẹ!",
+            "voice_fx": {
+              "speed": 1.13
+            }
+          }
+        ]
+      }
+    },
+    {
+      "dur": 2.4,
+      "cam": {
+        "frame": "full",
+        "on": [
+          450,
+          880
+        ],
+        "w": 780
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 360,
+            "face": -1,
+            "pose": "point",
+            "expr": "cheeky"
+          },
+          {
+            "t": 1.1,
+            "pose": "cover_mouth",
+            "expr": "embarrassed",
+            "vocal": "burp",
+            "bounce": 0.3
+          }
+        ],
+        "me": [
+          {
+            "t": 0,
+            "x": 720,
+            "face": -1,
+            "pose": "hands_hips",
+            "expr": "confused",
+            "look": [
+              -1,
+              0.2
+            ]
+          },
+          {
+            "t": 1.15,
+            "expr": "angry",
+            "look": [
+              -1,
+              0
+            ]
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "cat",
+          "x": 200,
+          "y": 1000,
+          "flip": 1,
+          "call_at": 0.35
+        },
+        {
+          "type": "table",
+          "x": 480,
+          "y": 1000
+        },
+        {
+          "type": "cake",
+          "x": 480,
+          "y": 880
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.35,
+          "type": "question",
+          "x": 240,
+          "y": 860,
+          "sfx": false
+        },
+        {
+          "t": 1.1,
+          "type": "text_pop",
+          "x": 300,
+          "y": 700,
+          "text": "Ợ!"
+        }
+      ]
+    },
+    {
+      "dur": 1.8,
+      "cam": {
+        "frame": "close",
+        "on": "me",
+        "bg": "shock",
+        "punch": 0.05
+      },
+      "chars": {
+        "me": [
+          {
+            "t": 0,
+            "x": 720,
+            "face": -1,
+            "pose": "hands_hips",
+            "expr": "rage",
+            "extras": [
+              "red"
+            ]
+          },
+          {
+            "t": 0.05,
+            "say": "Ăn vụng còn đổ cho mèo hả?!",
+            "bubble": "shout",
+            "voice_fx": {
+              "speed": 1.08
+            }
+          },
+          {
+            "t": 1.1,
+            "pose": "throw_windup",
+            "hold": "slipper"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 2.6,
+      "cam": {
+        "frame": "full",
+        "on": [
+          450,
+          880
+        ],
+        "w": 800,
+        "shake": [
+          [
+            0.9,
+            0.3,
+            18
+          ]
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 360,
+            "face": -1,
+            "pose": "panic_run",
+            "expr": "scream",
+            "move_to": [
+              290,
+              null
+            ],
+            "dur": 0.6,
+            "ease": "linear"
+          },
+          {
+            "t": 0.9,
+            "pose": "fall_fwd",
+            "expr": "pain",
+            "blend": 0.05
+          },
+          {
+            "t": 1.4,
+            "expr": "dizzy"
+          }
+        ],
+        "me": [
+          {
+            "t": 0,
+            "x": 720,
+            "face": -1,
+            "pose": "throw_windup",
+            "expr": "rage",
+            "hold": "slipper"
+          },
+          {
+            "t": 0.3,
+            "pose": "throw",
+            "hold": null,
+            "blend": 0.05
+          },
+          {
+            "t": 1.2,
+            "pose": "hands_hips",
+            "expr": "smug"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "cat",
+          "x": 200,
+          "y": 1000,
+          "flip": 1,
+          "sfx": false,
+          "keys": [
+            {
+              "t": 0.2,
+              "x": 200
+            },
+            {
+              "t": 0.5,
+              "x": 480,
+              "y": 880,
+              "arc": 120
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "x": 480,
+          "y": 1000
+        },
+        {
+          "type": "cake",
+          "x": 560,
+          "y": 880
+        },
+        {
+          "type": "slipper",
+          "front": true,
+          "from": 0.3,
+          "x": 690,
+          "y": 760,
+          "sfx": false,
+          "keys": [
+            {
+              "t": 0.3,
+              "x": 690,
+              "y": 760
+            },
+            {
+              "t": 0.9,
+              "x": 300,
+              "y": 800,
+              "rot": -720,
+              "arc": 120,
+              "ease": "linear"
+            },
+            {
+              "t": 1.3,
+              "x": 400,
+              "y": 1000,
+              "rot": -800,
+              "arc": 80,
+              "ease": "in"
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.3,
+          "type": "motion_lines",
+          "x": 650,
+          "y": 760,
+          "dir": 1,
+          "sfx": false
+        },
+        {
+          "t": 0.9,
+          "type": "impact",
+          "x": 300,
+          "y": 800,
+          "text": "BỐP!",
+          "sfx": "slap"
+        },
+        {
+          "t": 1.4,
+          "type": "stars",
+          "on": "teo",
+          "at": "head",
+          "dur": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh",
+          "vol": 0.7
+        }
+      ]
+    },
+    {
+      "dur": 3.0,
+      "cam": {
+        "frame": "close",
+        "on": "teo",
+        "bg": "gloom",
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 260,
+            "face": 1,
+            "pose": "sit_ground",
+            "expr": "dizzy"
+          },
+          {
+            "t": 0.15,
+            "say": "Lần sau... con chia mèo một nửa!"
+          }
+        ]
+      },
+      "fx": [
+        {
+          "t": 0.0,
+          "type": "stars",
+          "on": "teo",
+          "at": "head",
+          "dur": 3.0,
+          "sfx": false
+        }
+      ]
+    },
+    {
+      "dur": 3.2,
+      "cam": {
+        "frame": "full",
+        "on": [
+          "teo",
+          "me"
+        ],
+        "w": 680,
+        "dy": 170,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 260,
+            "face": 1,
+            "pose": "sit_ground",
+            "expr": "dizzy"
+          }
+        ],
+        "me": [
+          {
+            "t": 0,
+            "x": 720,
+            "face": -1,
+            "pose": "hands_hips",
+            "expr": "smug"
+          },
+          {
+            "t": 0.7,
+            "pose": "facepalm",
+            "expr": "embarrassed"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "table",
+          "x": 480,
+          "y": 1000
+        },
+        {
+          "type": "cat",
+          "x": 440,
+          "y": 880,
+          "flip": 1,
+          "call_at": 0.6
+        },
+        {
+          "type": "cake",
+          "x": 545,
+          "y": 880
+        },
+        {
+          "type": "slipper",
+          "front": true,
+          "x": 380,
+          "y": 1000,
+          "rot": -80
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.0,
+          "type": "stars",
+          "on": "teo",
+          "at": "head",
+          "dur": 3.2,
+          "sfx": false
+        },
+        {
+          "t": 0.6,
+          "type": "hearts",
+          "x": 500,
+          "y": 760,
+          "dur": 1.0,
+          "sfx": false
+        }
+      ],
+      "sfx": [
+        {
+          "t": 2.0,
+          "name": "rimshot",
+          "vol": 0.5
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "text": "Follow {handle} để xem tập sau!",
+    "dur": 3.2,
+    "tag": "Tập mới mỗi ngày"
+  },
+  "publish": {
+    "title": "Ăn vụng bánh rồi đổ cho mèo… và cái kết 🎂🐱🩴",
+    "description": "Ăn vụng thì phải chùi miệng, đổ cho mèo thì đừng có ợ 🤣 Tag ngay đứa hay ăn vụng trong nhà!",
+    "hashtags": [
+      "hoathinh",
+      "hai",
+      "anvung",
+      "chiecdep",
+      "cliphai",
+      "funny",
+      "animation"
+    ],
+    "tags": [
+      "hoạt hình hài",
+      "clip hài",
+      "hoạt hình doodle",
+      "ăn vụng",
+      "đổ cho mèo",
+      "chiếc dép của mẹ",
+      "tuổi thơ",
+      "hài hước",
+      "người que",
+      "Tèo và mẹ",
+      "funny animation",
+      "doodle animation",
+      "stickman"
+    ],
+    "youtube": {
+      "title": "Ăn vụng bánh rồi đổ cho mèo và cái kết 🎂🩴 | Tèo và mẹ",
+      "description": "Mẹ vừa đi chợ, Tèo lén ăn vụng bánh kem. Bị bắt quả tang, Tèo đổ cho con mèo… nhưng một tiếng ợ đã tố cáo tất cả! 😂\nTuổi thơ bạn đã ăn bao nhiêu chiếc dép của mẹ? Bình luận nhé!",
+      "hashtags": [
+        "shorts",
+        "hoathinh",
+        "hai",
+        "anvung",
+        "tuoitho"
+      ]
+    },
+    "facebook": {
+      "title": "Ăn vụng rồi đổ cho mèo và cái kết 🎂🐱",
+      "description": "Ăn vụng thì phải chùi miệng, đổ cho mèo thì đừng có ợ 🤣\n👉 Tag ngay đứa hay ăn vụng trong nhà vào xem!",
+      "hashtags": [
+        "reels",
+        "hoathinh",
+        "cliphai",
+        "anvung",
+        "tuoitho"
+      ]
+    },
+    "tiktok": {
+      "title": "Đổ cho mèo mà quên chùi miệng 🎂",
+      "description": "Ăn vụng đổ cho mèo, ai ngờ ợ một cái là lộ 🤣 Tag đứa hay ăn vụng!",
+      "hashtags": [
+        "xuhuong",
+        "fyp",
+        "hoathinh",
+        "hai",
+        "anvung",
+        "tuoitho"
+      ],
+      "tags": [
+        "hoạt hình hài",
+        "clip hài",
+        "ăn vụng",
+        "chiếc dép của mẹ",
+        "tuổi thơ",
+        "hoạt hình doodle",
+        "hài hước"
+      ]
+    },
+    "pinned_comment": "Tuổi thơ bạn đã bị dép của mẹ \"bay\" trúng bao nhiêu lần? 🩴👇"
+  }
+}
