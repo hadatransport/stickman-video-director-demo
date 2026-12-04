@@ -64,7 +64,7 @@ Kiểm chuyển động ở khoảnh khắc chính (ví dụ shot va chạm):
 ### 7. Ghi nhật ký & giao hàng
 - Thêm 1 dòng vào `NHAT-KY.md`.
 - Trả lời người dùng ngắn gọn: đường dẫn MP4 + ảnh bìa, tóm tắt gag 1 câu, dán nguyên văn tiêu đề/caption/hashtag/bình luận ghim từ `publish.md`, và 1 gợi ý ý tưởng phần sau. Nếu môi trường có công cụ gửi file cho người dùng, gửi MP4 + cover.
-- Lần đầu: nhắc sửa `handle` trong `doodle-shorts/channel.json` nếu vẫn là mặc định.
+- Kênh mặc định: `@doodleink` (đã đặt sẵn trong channel.template.json).
 
 ### Chế độ lô (N clip)
 Lặp bước 1–7 cho từng clip; mỗi clip khác công thức, khác bối cảnh, xoay vòng nhân vật chính. Có thể render song song tối đa 2 clip. Cuối cùng trả một bảng tổng hợp.
