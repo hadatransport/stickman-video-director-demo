@@ -8,12 +8,12 @@ Video mẫu: [`demo/khoe-kem.mp4`](demo/khoe-kem.mp4) (công viên, có thoại 
 
 ## Cài đặt
 
-**Cách 1 — từ file zip tải về** (xem `CAI-DAT.txt` trong gói zip): giải nén, rồi trong Claude Code:
+**Cách 1 — tải file zip lên (Claude Desktop / claude.ai):**
 
-```text
-/plugin marketplace add <đường-dẫn-thư-mục-đã-giải-nén>
-/plugin install doodle-shorts@doodle-shorts-local
-```
+- `doodle-shorts.zip` → mục tải plugin lên (Customize / Plugins → Upload). File có `.claude-plugin/plugin.json` ở gốc.
+- Hoặc chỉ skill: `clip-hai.zip` → mục tải skill lên (Settings → Capabilities → Skills → Upload). File có `SKILL.md` ở gốc.
+
+**Cách 1b — Claude Code từ thư mục giải nén:** giải nén `doodle-shorts.zip` vào một thư mục, rồi chạy `claude --plugin-dir <thư-mục>`.
 
 **Cách 2 — từ GitHub:**
 
