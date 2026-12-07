@@ -40,6 +40,11 @@ def pose_dict(name, phase):
 
 
 # ============================================================ character state
+def pose_key(p):
+    """Name of a pose for lookups: custom dict poses use their 'base' name."""
+    return p.get("base", "custom") if isinstance(p, dict) else p
+
+
 def eval_char(ch: Character, beats, tl, gt, fps):
     st = dict(x=500.0, y=GROUND, face=1, expr="neutral", rot=0.0, scale=1.0, opacity=1.0,
               hold_f=None, hold_b=None, look=None, extras=[], z=0, shake=0.0, sq=0.0, arc=0.0)
@@ -70,7 +75,7 @@ def eval_char(ch: Character, beats, tl, gt, fps):
             dur = float(b.get("dur", 0.6))
             k = (tl - bt) / dur if dur > 0 else 1.0
             if k < 1.0:
-                e = ease(b.get("ease", "linear" if b.get("pose") in CYCLE_POSES else "inout"))(k)
+                e = ease(b.get("ease", "linear" if pose_key(b.get("pose")) in CYCLE_POSES else "inout"))(k)
                 st["arc"] = b.get("arc", 0.0) * 4 * k * (1 - k)
                 st["x"], st["y"] = lerp(st["x"], tx, e), lerp(st["y"], ty, e)
                 if tx != st["x"] and "face" not in b and b.get("auto_face", True):
@@ -78,7 +83,7 @@ def eval_char(ch: Character, beats, tl, gt, fps):
             else:
                 st["x"], st["y"] = tx, ty
                 st["arc"] = 0.0
-                end_pose = b.get("end_pose", "stand" if b.get("pose") in CYCLE_POSES else None)
+                end_pose = b.get("end_pose", "stand" if pose_key(b.get("pose")) in CYCLE_POSES else None)
                 if end_pose:
                     b = dict(b)
                     b["pose"] = end_pose
@@ -114,20 +119,22 @@ def eval_char(ch: Character, beats, tl, gt, fps):
             dt = tl - bt
             st["sq"] = float(b["bounce"]) * math.exp(-7 * dt) * math.cos(22 * dt)
     st["rot"] = _cur_rot(rot_from, rot_to, rot_t0, rot_dur, tl) + spin * max(0.0, tl - spin_t0)
-    phase = gt * 2 * math.pi * {"run": 2.6, "panic_run": 3.0, "walk": 1.6, "sneak": 1.1}.get(pose_cur, 1.6) * speed
-    if pose_cur in ("dance",):
+    pkey = pose_key(pose_cur)
+    pkey_prev = pose_key(pose_prev)
+    phase = gt * 2 * math.pi * {"run": 2.6, "panic_run": 3.0, "walk": 1.6, "sneak": 1.1}.get(pkey, 1.6) * speed
+    if pkey in ("dance",):
         phase = gt * 2 * math.pi * 1.0 * speed
-    if pose_cur in ("wave", "flail", "laughing", "tremble"):
+    if pkey in ("wave", "flail", "laughing", "tremble"):
         phase = gt * 2 * math.pi * 2.2 * speed
     k = clamp((tl - pose_t0) / blend) if blend > 0 else 1.0
-    if ch.s.get("style", "vivid") == "vivid" and pose_cur not in CYCLE_POSES and pose_prev not in CYCLE_POSES:
+    if ch.s.get("style", "vivid") == "vivid" and pkey not in CYCLE_POSES and pkey_prev not in CYCLE_POSES:
         k = ease_out_back(k, 1.4)  # cartoon snap: slight overshoot, then settle
     else:
         k = k * k * (3 - 2 * k)
     st["pa"] = pose_dict(pose_prev, phase)
     st["pb"] = pose_dict(pose_cur, phase)
     st["pk"] = k
-    st["pose_name"] = pose_cur
+    st["pose_name"] = pkey
     # mouth flap
     talk = 0.0
     for a, b_, env in talk_windows:
@@ -146,7 +153,7 @@ def eval_char(ch: Character, beats, tl, gt, fps):
     no_blink = st["expr"] in ("shock", "surprised", "scream", "panic", "scared", "rage", "starstruck")
     st["blink"] = (not no_blink) and ((gt + ch.blink_offset) % 3.3) < 0.11
     st["time"] = gt
-    if pose_cur == "tremble" and not st["shake"]:
+    if pkey == "tremble" and not st["shake"]:
         st["shake"] = 3.0
     return st
 

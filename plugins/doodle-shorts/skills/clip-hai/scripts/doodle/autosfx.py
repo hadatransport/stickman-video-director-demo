@@ -50,6 +50,11 @@ FX_VOL = {"text_pop": 0.4, "stars": 0.35, "sparkle": 0.4, "hearts": 0.35, "excla
 PRIO = {"explicit": 4, "fx": 3, "hit": 3, "pose": 2, "cam": 1, "foley": 0}
 
 
+def _pk(p):
+    """Custom dict poses get a name that matches no table (no auto sound, no footsteps)."""
+    return "custom:" + str(p.get("base", "")) if isinstance(p, dict) else p
+
+
 def _pan(x):
     return max(-0.6, min(0.6, (x - 500) / 800))
 
@@ -99,17 +104,17 @@ def auto_events(story, starts):
             # carry previous shot state so a held pose at t=0 is not re-triggered
             if si > 0:
                 for b in (shots[si - 1].get("chars") or {}).get(cid, []):
-                    pose = b.get("pose", pose)
+                    pose = _pk(b.get("pose")) or pose
                     expr = b.get("expr", expr)
             bs = sorted(beats, key=lambda b: b.get("t", 0))
             for bi, b in enumerate(bs):
                 t = b.get("t", 0.0)
                 x = b.get("x", x)
                 if b.get("sfx") is False:
-                    pose = b.get("pose", pose)
+                    pose = _pk(b.get("pose")) or pose
                     expr = b.get("expr", expr)
                     continue
-                np_ = b.get("pose")
+                np_ = _pk(b.get("pose"))
                 if np_ and np_ != pose and np_ in POSE_SFX and not (t == 0 and si == 0 and np_ in ("eat", "point")):
                     nm, v, dl = POSE_SFX[np_]
                     if not (t == 0 and np_ in ("hands_up", "swish", "point", "point_laugh", "bow", "dance", "eat")):
@@ -124,7 +129,7 @@ def auto_events(story, starts):
                 if cyc in STRIDE_HZ:
                     t_end = D
                     for nb in bs[bi + 1:]:
-                        if nb.get("pose") and nb["pose"] != cyc:
+                        if nb.get("pose") and _pk(nb["pose"]) != cyc:
                             t_end = nb.get("t", D)
                             break
                     if "move_to" in b:

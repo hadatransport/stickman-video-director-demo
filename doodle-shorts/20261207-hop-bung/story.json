@@ -1,0 +1,561 @@
+{
+  "title": "Hóp bụng khi gặp gái xinh và cái kết",
+  "slug": "hop-bung",
+  "formula": "escalation (nín thở leo thang) + twist ngược kỳ vọng",
+  "brand": {
+    "handle": "@doodleink"
+  },
+  "setting": "beach",
+  "cast": {
+    "hung": {
+      "preset": "man",
+      "hair": "tuft",
+      "shirt": "#4dabf7",
+      "pattern": "dots",
+      "pattern_color": "#ffffff",
+      "tts": {
+        "eleven": "3c7vdZwyTrmajUa4VdAA",
+        "file_speed": 1.1
+      }
+    },
+    "tun": {
+      "preset": "chubby",
+      "shirt": null,
+      "bottom_color": "#ff6b6b",
+      "pattern": "none",
+      "tts": {
+        "eleven": "wTJvwlFAK7sKSnLggHpF",
+        "file_speed": 1.1
+      }
+    },
+    "ngoc": {
+      "preset": "woman",
+      "shirt": "#ff8fab",
+      "pattern": "flowers",
+      "pattern_color": "#fff3b0",
+      "tts": {
+        "eleven": "4Da3f5bM6ljtHx4eGQao",
+        "file_speed": 1.08
+      }
+    }
+  },
+  "music": [
+    {
+      "from": 0,
+      "mood": "happy"
+    },
+    {
+      "from": 2.0,
+      "mood": "suspense"
+    },
+    {
+      "from": 6.4,
+      "mood": "none"
+    },
+    {
+      "from": 6.6,
+      "mood": "suspense"
+    },
+    {
+      "from": 9.2,
+      "mood": "silly"
+    },
+    {
+      "from": 12.0,
+      "mood": "happy"
+    }
+  ],
+  "shots": [
+    {
+      "dur": 2.0,
+      "cam": {
+        "frame": "full",
+        "on": [
+          500,
+          870
+        ],
+        "w": 860
+      },
+      "chars": {
+        "hung": [
+          {
+            "t": 0,
+            "x": 320,
+            "face": 1,
+            "pose": "point",
+            "expr": "starstruck"
+          },
+          {
+            "t": 0.1,
+            "say": "Gái xinh kìa!"
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 500,
+            "face": 1,
+            "pose": "stand",
+            "expr": "happy"
+          },
+          {
+            "t": 0.9,
+            "expr": "surprised",
+            "look": [
+              1,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "dur": 1.8,
+      "cam": {
+        "frame": "close",
+        "on": "tun",
+        "bg": "drama",
+        "punch": 0.05
+      },
+      "chars": {
+        "tun": [
+          {
+            "t": 0,
+            "x": 500,
+            "face": 1,
+            "pose": "flex",
+            "expr": "determined",
+            "extras": [
+              "red"
+            ],
+            "shake": 1
+          },
+          {
+            "t": 0.1,
+            "say": "Hóp bụng!"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "slide_up",
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "dur": 2.6,
+      "cam": {
+        "frame": "full",
+        "on": [
+          500,
+          870
+        ],
+        "w": 860
+      },
+      "chars": {
+        "hung": [
+          {
+            "t": 0,
+            "x": 320,
+            "face": 1,
+            "pose": "wave",
+            "expr": "grin"
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 500,
+            "face": 1,
+            "pose": "flex",
+            "expr": "determined",
+            "extras": [
+              "red"
+            ],
+            "shake": 2
+          }
+        ],
+        "ngoc": [
+          {
+            "t": 0,
+            "x": 1150,
+            "face": -1,
+            "pose": "walk",
+            "expr": "happy",
+            "move_to": [
+              740,
+              null
+            ],
+            "dur": 1.1
+          },
+          {
+            "t": 1.1,
+            "pose": "wave"
+          },
+          {
+            "t": 1.15,
+            "say": "Chào hai anh!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 1.4,
+      "cam": {
+        "frame": "xclose",
+        "on": "tun",
+        "bg": "shock",
+        "zoom": [
+          1.0,
+          1.12
+        ]
+      },
+      "chars": {
+        "tun": [
+          {
+            "t": 0,
+            "x": 500,
+            "face": 0,
+            "pose": "stand",
+            "expr": "panic",
+            "extras": [
+              "pale"
+            ],
+            "shake": 3
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "heartbeat",
+          "vol": 0.7
+        }
+      ]
+    },
+    {
+      "dur": 2.6,
+      "cam": {
+        "frame": "full",
+        "on": [
+          500,
+          870
+        ],
+        "w": 860
+      },
+      "chars": {
+        "hung": [
+          {
+            "t": 0,
+            "x": 320,
+            "face": 1,
+            "pose": "stand",
+            "expr": "worried"
+          },
+          {
+            "t": 0.1,
+            "say": "Thở đi mày!"
+          },
+          {
+            "t": 1.7,
+            "pose": "stunned",
+            "expr": "dizzy",
+            "bounce": 0.3
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 500,
+            "face": -1,
+            "pose": "flex",
+            "expr": "pain",
+            "extras": [
+              "pale"
+            ],
+            "shake": 3
+          },
+          {
+            "t": 1.4,
+            "pose": "hands_up",
+            "expr": "happy",
+            "extras": [],
+            "shake": 0,
+            "bounce": 0.5,
+            "scale": 1.06
+          }
+        ],
+        "ngoc": [
+          {
+            "t": 0,
+            "x": 740,
+            "face": -1,
+            "pose": "stand",
+            "expr": "confused"
+          },
+          {
+            "t": 1.5,
+            "expr": "surprised"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "coin",
+          "front": true,
+          "from": 1.4,
+          "until": 2.6,
+          "x": 500,
+          "y": 900,
+          "scale": 0.5,
+          "sfx": false,
+          "keys": [
+            {
+              "t": 1.4,
+              "x": 500,
+              "y": 900
+            },
+            {
+              "t": 1.7,
+              "x": 330,
+              "y": 690,
+              "arc": 60,
+              "ease": "linear"
+            },
+            {
+              "t": 2.2,
+              "x": 260,
+              "y": 1000,
+              "arc": 50,
+              "ease": "in"
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "t": 1.4,
+          "type": "text_pop",
+          "x": 640,
+          "y": 600,
+          "text": "PHÙ!"
+        },
+        {
+          "t": 1.7,
+          "type": "impact",
+          "x": 330,
+          "y": 690,
+          "text": "BỐP!",
+          "scale": 0.8,
+          "sfx": "bonk"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 1.4,
+          "name": "boing",
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "dur": 2.8,
+      "cam": {
+        "frame": "close",
+        "on": "ngoc",
+        "bg": "love",
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "chars": {
+        "ngoc": [
+          {
+            "t": 0,
+            "x": 740,
+            "face": -1,
+            "pose": "cover_mouth",
+            "expr": "love"
+          },
+          {
+            "t": 0.1,
+            "say": "Ui, anh mũm mĩm dễ thương ghê!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 2.0,
+      "cam": {
+        "frame": "close",
+        "on": "tun",
+        "bg": "rays",
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "chars": {
+        "tun": [
+          {
+            "t": 0,
+            "x": 500,
+            "face": 1,
+            "pose": "shrug",
+            "expr": "cheeky"
+          },
+          {
+            "t": 0.1,
+            "say": "Biết vậy... khỏi hóp!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 3.2,
+      "cam": {
+        "frame": "full",
+        "on": [
+          520,
+          870
+        ],
+        "w": 820,
+        "dy": 150
+      },
+      "chars": {
+        "hung": [
+          {
+            "t": 0,
+            "x": 340,
+            "face": 1,
+            "pose": "lie",
+            "expr": "dizzy"
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 520,
+            "face": 1,
+            "pose": "dance",
+            "expr": "proud"
+          }
+        ],
+        "ngoc": [
+          {
+            "t": 0,
+            "x": 720,
+            "face": -1,
+            "pose": "hug",
+            "expr": "love"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "coin",
+          "front": true,
+          "x": 400,
+          "y": 1000,
+          "scale": 0.5
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.1,
+          "type": "stars",
+          "on": "hung",
+          "at": "head",
+          "dur": 3.0,
+          "sfx": false
+        },
+        {
+          "t": 0.3,
+          "type": "hearts",
+          "x": 620,
+          "y": 640,
+          "dur": 1.4
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "text": "Follow {handle} để xem tập sau!",
+    "dur": 3.2,
+    "tag": "Tập mới mỗi ngày"
+  },
+  "publish": {
+    "title": "Hóp bụng khi gặp gái xinh và cái kết 😤💨",
+    "description": "Nín thở cả buổi để làm gì khi người ta lại thích mũm mĩm 🤣 Tag ngay thằng bạn hay hóp bụng!",
+    "hashtags": [
+      "hoathinh",
+      "hai",
+      "hopbung",
+      "banthan",
+      "cliphai",
+      "funny"
+    ],
+    "tags": [
+      "hoạt hình hài",
+      "clip hài",
+      "hoạt hình doodle",
+      "hài hước",
+      "người que",
+      "funny animation",
+      "doodle animation",
+      "stickman",
+      "hóp bụng",
+      "gái xinh",
+      "đi biển",
+      "bạn thân",
+      "người mập",
+      "body"
+    ],
+    "youtube": {
+      "title": "Hóp bụng khi gặp gái xinh và cái kết 😤💨 | Hài đi biển",
+      "description": "Đi biển gặp gái xinh, Tũn hóp bụng đến tím tái… rồi một tiếng PHÙ làm bay cả cúc quần 😂\nAi trong nhóm bạn của bạn hay làm vậy nhất?",
+      "hashtags": [
+        "shorts",
+        "hoathinh",
+        "hai",
+        "hopbung",
+        "dibien"
+      ]
+    },
+    "facebook": {
+      "title": "Hóp bụng khi gặp gái xinh và cái kết 😤",
+      "description": "Nín thở cả buổi để làm gì khi người ta lại thích mũm mĩm 🤣\n👉 Tag thằng bạn hay hóp bụng vào xem!",
+      "hashtags": [
+        "reels",
+        "hoathinh",
+        "hai",
+        "hopbung",
+        "banthan"
+      ]
+    },
+    "tiktok": {
+      "title": "Hóp bụng gặp gái xinh 😤💨",
+      "description": "Hóp bụng tím mặt, ai ngờ người ta thích mũm mĩm 🤣 Tag thằng bạn!",
+      "hashtags": [
+        "xuhuong",
+        "fyp",
+        "hoathinh",
+        "hai",
+        "hopbung",
+        "banthan"
+      ],
+      "tags": [
+        "hóp bụng",
+        "gái xinh",
+        "đi biển",
+        "bạn thân",
+        "hoạt hình hài",
+        "clip hài"
+      ]
+    },
+    "pinned_comment": "Thật lòng đi: bạn có hay hóp bụng khi chụp ảnh không? 😂👇"
+  }
+}

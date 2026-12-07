@@ -1,0 +1,603 @@
+{
+  "title": "Sếp hỏi ai muốn tăng lương và cái kết",
+  "slug": "tang-ca",
+  "formula": "rule-of-three reversal (cả phòng lùi lại, một người bị bỏ rơi)",
+  "brand": {
+    "handle": "@doodleink"
+  },
+  "setting": "office",
+  "cast": {
+    "hung": {
+      "preset": "man",
+      "hair": "tuft",
+      "tts": {
+        "eleven": "3c7vdZwyTrmajUa4VdAA",
+        "file_speed": 1.1
+      }
+    },
+    "sep": {
+      "preset": "boss",
+      "tts": {
+        "eleven": "GrpZiUMVP66bPJQ7ms0Y",
+        "file_speed": 1.08
+      }
+    },
+    "lan": {
+      "preset": "woman"
+    },
+    "minh": {
+      "preset": "adult",
+      "hair": "spiky"
+    }
+  },
+  "music": [
+    {
+      "from": 0,
+      "mood": "bouncy"
+    },
+    {
+      "from": 4.2,
+      "mood": "happy"
+    },
+    {
+      "from": 7.0,
+      "mood": "none"
+    },
+    {
+      "from": 7.3,
+      "mood": "suspense"
+    },
+    {
+      "from": 9.3,
+      "mood": "silly"
+    },
+    {
+      "from": 12.2,
+      "mood": "sad"
+    }
+  ],
+  "shots": [
+    {
+      "dur": 2.6,
+      "cam": {
+        "frame": "full",
+        "on": [
+          490,
+          880
+        ],
+        "w": 900
+      },
+      "chars": {
+        "sep": [
+          {
+            "t": 0,
+            "x": 820,
+            "face": -1,
+            "pose": "hands_hips",
+            "expr": "smug"
+          },
+          {
+            "t": 0.15,
+            "say": "Ai muốn tăng lương, bước lên!"
+          }
+        ],
+        "lan": [
+          {
+            "t": 0,
+            "x": 160,
+            "face": 1,
+            "pose": "stand",
+            "expr": "neutral"
+          },
+          {
+            "t": 1.7,
+            "pose": "walk",
+            "expr": "starstruck",
+            "move_to": [
+              270,
+              null
+            ],
+            "dur": 0.4,
+            "vocal": "yay"
+          }
+        ],
+        "hung": [
+          {
+            "t": 0,
+            "x": 340,
+            "face": 1,
+            "pose": "stand",
+            "expr": "neutral"
+          },
+          {
+            "t": 1.75,
+            "pose": "walk",
+            "expr": "starstruck",
+            "move_to": [
+              450,
+              null
+            ],
+            "dur": 0.4
+          }
+        ],
+        "minh": [
+          {
+            "t": 0,
+            "x": 520,
+            "face": 1,
+            "pose": "stand",
+            "expr": "neutral"
+          },
+          {
+            "t": 1.8,
+            "pose": "walk",
+            "expr": "happy",
+            "move_to": [
+              630,
+              null
+            ],
+            "dur": 0.4
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "desk",
+          "x": 150,
+          "y": 1000
+        },
+        {
+          "type": "laptop",
+          "x": 150,
+          "y": 890
+        }
+      ]
+    },
+    {
+      "dur": 1.6,
+      "cam": {
+        "frame": "medium",
+        "on": "hung",
+        "bg": "rays",
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "chars": {
+        "hung": [
+          {
+            "t": 0,
+            "x": 450,
+            "face": 1,
+            "pose": "point_up",
+            "expr": "starstruck"
+          },
+          {
+            "t": 0.1,
+            "say": "Em! Em! Em!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 2.8,
+      "cam": {
+        "frame": "full",
+        "on": [
+          490,
+          880
+        ],
+        "w": 900
+      },
+      "chars": {
+        "sep": [
+          {
+            "t": 0,
+            "x": 820,
+            "face": -1,
+            "pose": "point",
+            "expr": "evil"
+          },
+          {
+            "t": 0.1,
+            "say": "Tốt! Ai muốn tăng ca tối nay?"
+          }
+        ],
+        "lan": [
+          {
+            "t": 0,
+            "x": 270,
+            "face": 1,
+            "pose": "stand",
+            "expr": "happy"
+          },
+          {
+            "t": 1.9,
+            "expr": "shock",
+            "pose": "panic_run",
+            "face": -1,
+            "move_to": [
+              -250,
+              null
+            ],
+            "dur": 0.3
+          }
+        ],
+        "hung": [
+          {
+            "t": 0,
+            "x": 450,
+            "face": 1,
+            "pose": "stand",
+            "expr": "happy"
+          }
+        ],
+        "minh": [
+          {
+            "t": 0,
+            "x": 630,
+            "face": 1,
+            "pose": "stand",
+            "expr": "happy"
+          },
+          {
+            "t": 1.95,
+            "expr": "shock",
+            "pose": "panic_run",
+            "face": -1,
+            "move_to": [
+              -200,
+              null
+            ],
+            "dur": 0.35
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "desk",
+          "x": 150,
+          "y": 1000
+        },
+        {
+          "type": "laptop",
+          "x": 150,
+          "y": 890
+        }
+      ],
+      "fx": [
+        {
+          "t": 1.9,
+          "type": "poof",
+          "x": 270,
+          "y": 900,
+          "scale": 1.2
+        },
+        {
+          "t": 1.95,
+          "type": "poof",
+          "x": 630,
+          "y": 900,
+          "scale": 1.2
+        },
+        {
+          "t": 2.0,
+          "type": "motion_lines",
+          "x": 200,
+          "y": 800,
+          "dir": -1,
+          "sfx": false
+        }
+      ]
+    },
+    {
+      "dur": 2.3,
+      "cam": {
+        "frame": "xclose",
+        "on": "hung",
+        "bg": "shock",
+        "zoom": [
+          1.0,
+          1.1
+        ]
+      },
+      "chars": {
+        "hung": [
+          {
+            "t": 0,
+            "x": 450,
+            "face": 0,
+            "pose": "stand",
+            "expr": "blank"
+          },
+          {
+            "t": 0.1,
+            "say": "Ơ... mọi người đâu?",
+            "expr": "shock"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "record_scratch",
+          "vol": 0.6
+        },
+        {
+          "t": 0.9,
+          "name": "crickets",
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "dur": 2.9,
+      "cam": {
+        "frame": "full",
+        "on": [
+          490,
+          880
+        ],
+        "w": 900
+      },
+      "chars": {
+        "sep": [
+          {
+            "t": 0,
+            "x": 820,
+            "face": -1,
+            "pose": "point_laugh",
+            "expr": "grin"
+          },
+          {
+            "t": 0.1,
+            "say": "Hùng tăng ca! Giỏi lắm!"
+          }
+        ],
+        "hung": [
+          {
+            "t": 0,
+            "x": 450,
+            "face": 1,
+            "pose": "stand",
+            "expr": "shock",
+            "shake": 1.5
+          },
+          {
+            "t": 1.2,
+            "pose": "tremble",
+            "expr": "panic"
+          }
+        ],
+        "lan": [
+          {
+            "t": 0,
+            "x": 60,
+            "face": 1,
+            "pose": "peek",
+            "expr": "cheeky"
+          }
+        ],
+        "minh": [
+          {
+            "t": 0,
+            "x": 170,
+            "face": 1,
+            "pose": "peek",
+            "expr": "grin"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "desk",
+          "x": 150,
+          "y": 1000
+        },
+        {
+          "type": "laptop",
+          "x": 150,
+          "y": 890
+        }
+      ]
+    },
+    {
+      "dur": 2.8,
+      "cam": {
+        "frame": "close",
+        "on": "hung",
+        "bg": "gloom",
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "chars": {
+        "hung": [
+          {
+            "t": 0,
+            "x": 450,
+            "face": 1,
+            "pose": "shrug",
+            "expr": "cry"
+          },
+          {
+            "t": 0.1,
+            "say": "Em... em đứng yên mà!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 3.2,
+      "cam": {
+        "frame": "full",
+        "on": [
+          480,
+          880
+        ],
+        "w": 860,
+        "dy": 150
+      },
+      "chars": {
+        "hung": [
+          {
+            "t": 0,
+            "x": 300,
+            "face": 1,
+            "pose": "sit_chair",
+            "expr": "cry"
+          }
+        ],
+        "lan": [
+          {
+            "t": 0,
+            "x": 760,
+            "face": 1,
+            "pose": "wave",
+            "expr": "cheeky"
+          },
+          {
+            "t": 0.4,
+            "pose": "run",
+            "move_to": [
+              1200,
+              null
+            ],
+            "dur": 1.6
+          }
+        ],
+        "minh": [
+          {
+            "t": 0,
+            "x": 900,
+            "face": 1,
+            "pose": "wave",
+            "expr": "grin"
+          },
+          {
+            "t": 0.3,
+            "pose": "run",
+            "move_to": [
+              1300,
+              null
+            ],
+            "dur": 1.4
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "chair",
+          "x": 300,
+          "y": 1000
+        },
+        {
+          "type": "desk",
+          "x": 420,
+          "y": 1000,
+          "front": true
+        },
+        {
+          "type": "laptop",
+          "x": 420,
+          "y": 890,
+          "front": true
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.1,
+          "type": "rain_cloud",
+          "on": "hung",
+          "at": "head_top",
+          "dy": -60,
+          "dur": 3.0
+        }
+      ],
+      "sfx": [
+        {
+          "t": 2.2,
+          "name": "sad_trombone",
+          "vol": 0.5
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "text": "Follow {handle} để xem tập sau!",
+    "dur": 3.2,
+    "tag": "Tập mới mỗi ngày"
+  },
+  "publish": {
+    "title": "Sếp hỏi “Ai muốn tăng lương?” và cái kết 💸😭",
+    "description": "Cả phòng lùi lại, chỉ mình bạn đứng yên 🤣 Tag ngay đồng nghiệp hay bị “ở lại” nhất phòng!",
+    "hashtags": [
+      "hoathinh",
+      "congso",
+      "tangca",
+      "dilam",
+      "cliphai",
+      "funny"
+    ],
+    "tags": [
+      "hoạt hình hài",
+      "clip hài",
+      "hoạt hình doodle",
+      "hài hước",
+      "người que",
+      "funny animation",
+      "doodle animation",
+      "stickman",
+      "công sở",
+      "tăng ca",
+      "tăng lương",
+      "sếp và nhân viên",
+      "dân văn phòng"
+    ],
+    "youtube": {
+      "title": "Ai muốn tăng lương? Ai muốn tăng ca? 😭 | Hài công sở",
+      "description": "Sếp hỏi ai muốn tăng lương, cả phòng bước lên. Câu hỏi thứ hai thì… cả phòng lùi lại, trừ Hùng 😂\nBạn đã bao giờ bị “dính” như Hùng chưa? Bình luận nhé!",
+      "hashtags": [
+        "shorts",
+        "hoathinh",
+        "congso",
+        "tangca",
+        "dilam"
+      ]
+    },
+    "facebook": {
+      "title": "Sếp hỏi ai muốn tăng lương và cái kết 😭",
+      "description": "Cả phòng lùi lại, chỉ mình bạn đứng yên 🤣\n👉 Tag ngay đồng nghiệp hay bị ở lại tăng ca nhất!",
+      "hashtags": [
+        "reels",
+        "hoathinh",
+        "congso",
+        "tangca",
+        "cliphai"
+      ]
+    },
+    "tiktok": {
+      "title": "Đứng yên một giây và cái kết 😭",
+      "description": "Tăng lương thì bước lên, tăng ca thì biến mất 🤣 Tag đồng nghiệp!",
+      "hashtags": [
+        "xuhuong",
+        "fyp",
+        "hoathinh",
+        "congso",
+        "tangca",
+        "dilam"
+      ],
+      "tags": [
+        "hài công sở",
+        "tăng ca",
+        "tăng lương",
+        "dân văn phòng",
+        "hoạt hình hài",
+        "sếp"
+      ]
+    },
+    "pinned_comment": "Phòng bạn ai hay bị “ở lại” nhất? Tag người đó vào đây 👇😂"
+  }
+}

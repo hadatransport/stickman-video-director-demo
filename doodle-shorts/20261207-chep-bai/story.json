@@ -1,0 +1,577 @@
+{
+  "title": "Chép bài của bạn và cái kết",
+  "slug": "chep-bai",
+  "formula": "copycat-fail (chép y chang, chép cả tên)",
+  "brand": {
+    "handle": "@doodleink"
+  },
+  "setting": "classroom",
+  "cast": {
+    "teo": {
+      "preset": "kid",
+      "tts": {
+        "eleven": "vYnMuinClqfOOpN98jlU",
+        "file_pitch": 1.0,
+        "file_speed": 1.12
+      }
+    },
+    "tun": {
+      "preset": "chubby",
+      "tts": {
+        "eleven": "wTJvwlFAK7sKSnLggHpF",
+        "file_speed": 1.1
+      }
+    },
+    "coGiao": {
+      "preset": "teacher",
+      "tts": {
+        "eleven": "H36PJihufFkyZAtx2qdv",
+        "file_speed": 1.08
+      }
+    }
+  },
+  "music": [
+    {
+      "from": 0,
+      "mood": "sneaky"
+    },
+    {
+      "from": 4.3,
+      "mood": "bouncy"
+    },
+    {
+      "from": 6.7,
+      "mood": "suspense"
+    },
+    {
+      "from": 12.9,
+      "mood": "none"
+    },
+    {
+      "from": 13.1,
+      "mood": "silly"
+    }
+  ],
+  "shots": [
+    {
+      "dur": 2.2,
+      "cam": {
+        "frame": "full",
+        "on": [
+          450,
+          880
+        ],
+        "w": 720
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 300,
+            "face": 1,
+            "pose": "think",
+            "expr": "proud",
+            "y": 1000
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 560,
+            "face": -1,
+            "pose": "peek",
+            "expr": "cheeky",
+            "look": [
+              -1,
+              0.3
+            ]
+          },
+          {
+            "t": 0.1,
+            "say": "Tèo ơi, cho chép với!"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "desk",
+          "x": 300,
+          "y": 1000,
+          "front": true
+        },
+        {
+          "type": "desk",
+          "x": 560,
+          "y": 1000,
+          "front": true
+        },
+        {
+          "type": "report",
+          "x": 340,
+          "y": 892,
+          "scale": 0.6,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "dur": 2.1,
+      "cam": {
+        "frame": "close",
+        "on": "teo",
+        "bg": "rays",
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 300,
+            "face": 1,
+            "pose": "hands_hips",
+            "expr": "smug"
+          },
+          {
+            "t": 0.1,
+            "say": "Chép đi, tui học giỏi mà!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 2.4,
+      "cam": {
+        "frame": "full",
+        "on": [
+          450,
+          880
+        ],
+        "w": 720
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 300,
+            "face": 1,
+            "pose": "hold_up",
+            "expr": "proud",
+            "hold": {
+              "prop": "report",
+              "scale": 0.7,
+              "text": ""
+            }
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 560,
+            "face": -1,
+            "pose": "peek",
+            "expr": "evil",
+            "look": [
+              -1,
+              -0.2
+            ]
+          },
+          {
+            "t": 0.6,
+            "face": 1,
+            "pose": "think",
+            "expr": "determined",
+            "shake": 1.2
+          },
+          {
+            "t": 1.3,
+            "face": -1,
+            "pose": "peek",
+            "expr": "evil"
+          },
+          {
+            "t": 1.8,
+            "face": 1,
+            "pose": "think",
+            "expr": "grin",
+            "vocal": "giggle"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "desk",
+          "x": 300,
+          "y": 1000,
+          "front": true
+        },
+        {
+          "type": "desk",
+          "x": 560,
+          "y": 1000,
+          "front": true
+        },
+        {
+          "type": "report",
+          "x": 600,
+          "y": 892,
+          "scale": 0.6,
+          "text": ""
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.7,
+          "type": "motion_lines",
+          "x": 640,
+          "y": 860,
+          "dir": 1,
+          "sfx": false
+        },
+        {
+          "t": 1.9,
+          "type": "motion_lines",
+          "x": 640,
+          "y": 860,
+          "dir": 1,
+          "sfx": false
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.7,
+          "name": "swish",
+          "vol": 0.4
+        },
+        {
+          "t": 1.9,
+          "name": "swish",
+          "vol": 0.4
+        }
+      ]
+    },
+    {
+      "dur": 2.4,
+      "cam": {
+        "frame": "full",
+        "on": [
+          600,
+          880
+        ],
+        "w": 820
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 300,
+            "face": 1,
+            "pose": "stand",
+            "expr": "happy"
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 560,
+            "face": 1,
+            "pose": "stand",
+            "expr": "happy"
+          }
+        ],
+        "coGiao": [
+          {
+            "t": 0,
+            "x": 1150,
+            "face": -1,
+            "pose": "walk",
+            "expr": "neutral",
+            "move_to": [
+              860,
+              null
+            ],
+            "dur": 0.7
+          },
+          {
+            "t": 0.7,
+            "pose": "hold_out",
+            "expr": "confused",
+            "hold": {
+              "prop": "report",
+              "scale": 0.8,
+              "text": ""
+            },
+            "hold_b": {
+              "prop": "report",
+              "scale": 0.8,
+              "text": ""
+            }
+          },
+          {
+            "t": 0.75,
+            "say": "Sao hai bài giống y chang?"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "desk",
+          "x": 300,
+          "y": 1000,
+          "front": true
+        },
+        {
+          "type": "desk",
+          "x": 560,
+          "y": 1000,
+          "front": true
+        }
+      ]
+    },
+    {
+      "dur": 1.8,
+      "cam": {
+        "frame": "close",
+        "on": "tun",
+        "bg": "shock",
+        "zoom": [
+          1.0,
+          1.1
+        ]
+      },
+      "chars": {
+        "tun": [
+          {
+            "t": 0,
+            "x": 560,
+            "face": 1,
+            "pose": "hands_up",
+            "expr": "panic",
+            "shake": 1.5
+          },
+          {
+            "t": 0.05,
+            "say": "Dạ... trùng hợp thôi cô!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 2.4,
+      "cam": {
+        "frame": "close",
+        "on": "coGiao",
+        "bg": "drama",
+        "zoom": [
+          1.0,
+          1.06
+        ],
+        "dx": -110
+      },
+      "chars": {
+        "coGiao": [
+          {
+            "t": 0,
+            "x": 860,
+            "face": -1,
+            "pose": "hold_out",
+            "expr": "confused",
+            "hold": {
+              "prop": "report",
+              "scale": 0.9,
+              "text": "Tèo"
+            }
+          },
+          {
+            "t": 0.1,
+            "say": "Bài em... sao tên là Tèo?!"
+          },
+          {
+            "t": 1.4,
+            "expr": "angry"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 1.8,
+      "cam": {
+        "frame": "xclose",
+        "on": "tun",
+        "bg": "shock",
+        "zoom": [
+          1.0,
+          1.12
+        ]
+      },
+      "chars": {
+        "tun": [
+          {
+            "t": 0,
+            "x": 560,
+            "face": 0,
+            "pose": "stand",
+            "expr": "blank"
+          },
+          {
+            "t": 0.1,
+            "say": "Dạ... em là Tèo hai!",
+            "expr": "grin"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "record_scratch",
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "dur": 3.2,
+      "cam": {
+        "frame": "full",
+        "on": [
+          560,
+          880
+        ],
+        "w": 860,
+        "dy": 150
+      },
+      "chars": {
+        "teo": [
+          {
+            "t": 0,
+            "x": 300,
+            "face": 1,
+            "pose": "facepalm",
+            "expr": "embarrassed"
+          }
+        ],
+        "tun": [
+          {
+            "t": 0,
+            "x": 560,
+            "face": 1,
+            "pose": "cry",
+            "expr": "cry"
+          }
+        ],
+        "coGiao": [
+          {
+            "t": 0,
+            "x": 860,
+            "face": -1,
+            "pose": "hold_out",
+            "expr": "rage",
+            "hold": {
+              "prop": "report",
+              "scale": 0.9,
+              "text": "0"
+            }
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "desk",
+          "x": 300,
+          "y": 1000,
+          "front": true
+        },
+        {
+          "type": "desk",
+          "x": 560,
+          "y": 1000,
+          "front": true
+        }
+      ],
+      "sfx": [
+        {
+          "t": 1.8,
+          "name": "rimshot",
+          "vol": 0.5
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "text": "Follow {handle} để xem tập sau!",
+    "dur": 3.2,
+    "tag": "Tập mới mỗi ngày"
+  },
+  "publish": {
+    "title": "Chép bài của bạn và cái kết 📝😱",
+    "description": "Chép thì chép, ai bảo chép luôn cả tên 🤣 Tag ngay đứa bạn hay xin chép bài!",
+    "hashtags": [
+      "hoathinh",
+      "hai",
+      "chepbai",
+      "hocsinh",
+      "cliphai",
+      "funny"
+    ],
+    "tags": [
+      "hoạt hình hài",
+      "clip hài",
+      "hoạt hình doodle",
+      "hài hước",
+      "người que",
+      "funny animation",
+      "doodle animation",
+      "stickman",
+      "chép bài",
+      "học sinh",
+      "đi học",
+      "cô giáo",
+      "tuổi học trò",
+      "kiểm tra"
+    ],
+    "youtube": {
+      "title": "Chép bài của bạn và cái kết 📝😱 | Tuổi học trò",
+      "description": "Tũn xin chép bài của Tèo, chép nhanh, chép kỹ… chép luôn cả tên! 😂\nHồi đi học bạn là người cho chép hay người đi chép?",
+      "hashtags": [
+        "shorts",
+        "hoathinh",
+        "hai",
+        "chepbai",
+        "hocsinh"
+      ]
+    },
+    "facebook": {
+      "title": "Chép bài của bạn và cái kết 📝",
+      "description": "Chép thì chép, ai bảo chép luôn cả tên 🤣\n👉 Tag ngay đứa bạn hay xin chép bài hồi đi học!",
+      "hashtags": [
+        "reels",
+        "hoathinh",
+        "hai",
+        "chepbai",
+        "hocsinh"
+      ]
+    },
+    "tiktok": {
+      "title": "Chép bài chép luôn cả tên 📝😱",
+      "description": "Chép y chang bài bạn, chép luôn cả tên 🤣 Tag đứa hay xin chép!",
+      "hashtags": [
+        "xuhuong",
+        "fyp",
+        "hoathinh",
+        "hai",
+        "chepbai",
+        "hocsinh"
+      ],
+      "tags": [
+        "chép bài",
+        "học sinh",
+        "tuổi học trò",
+        "cô giáo",
+        "hoạt hình hài",
+        "clip hài"
+      ]
+    },
+    "pinned_comment": "Hồi đi học bạn là người cho chép hay người đi chép? 😂👇"
+  }
+}

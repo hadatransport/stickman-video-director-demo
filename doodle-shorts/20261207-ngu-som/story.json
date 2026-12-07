@@ -1,0 +1,485 @@
+{
+  "title": "Quyết tâm ngủ sớm và cái kết",
+  "slug": "ngu-som",
+  "formula": "loop-trap (vòng lặp) + slapstick điện thoại rơi",
+  "brand": {
+    "handle": "@doodleink"
+  },
+  "setting": "bedroom",
+  "cast": {
+    "bo": {
+      "preset": "dad",
+      "tts": {
+        "eleven": "SdmGnkViMeeyj8437zXa",
+        "file_speed": 1.1
+      }
+    }
+  },
+  "music": [
+    {
+      "from": 0,
+      "mood": "bouncy"
+    },
+    {
+      "from": 2.4,
+      "mood": "lofi"
+    },
+    {
+      "from": 6.4,
+      "mood": "none"
+    },
+    {
+      "from": 6.6,
+      "mood": "sneaky"
+    },
+    {
+      "from": 8.8,
+      "mood": "dramatic"
+    },
+    {
+      "from": 11.1,
+      "mood": "silly"
+    },
+    {
+      "from": 13.3,
+      "mood": "sad"
+    },
+    {
+      "from": 15.5,
+      "mood": "lofi"
+    }
+  ],
+  "shots": [
+    {
+      "dur": 2.4,
+      "cam": {
+        "frame": "full",
+        "on": [
+          470,
+          880
+        ],
+        "w": 640,
+        "bg": "night"
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 560,
+            "face": -1,
+            "pose": "flex",
+            "expr": "determined"
+          },
+          {
+            "t": 0.1,
+            "say": "Hôm nay ngủ sớm! Quyết tâm!"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "bed",
+          "x": 380,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "dur": 1.6,
+      "cam": {
+        "frame": "close",
+        "on": "bo",
+        "bg": "night",
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 420,
+            "face": 1,
+            "pose": "sit_ground",
+            "expr": "cheeky",
+            "hold": "phone",
+            "look": "down"
+          },
+          {
+            "t": 0.1,
+            "say": "Xem một clip thôi..."
+          }
+        ]
+      }
+    },
+    {
+      "dur": 2.4,
+      "cam": {
+        "frame": "full",
+        "on": [
+          470,
+          880
+        ],
+        "w": 760,
+        "bg": "night"
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 420,
+            "face": 1,
+            "pose": "sit_ground",
+            "expr": "laugh",
+            "hold": "phone",
+            "look": "down",
+            "vocal": "laugh"
+          },
+          {
+            "t": 1.4,
+            "expr": "sleepy"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "bed",
+          "x": 380,
+          "y": 1000
+        }
+      ],
+      "text": [
+        {
+          "t": 0,
+          "dur": 1.3,
+          "text": "3 TIẾNG SAU...",
+          "pos": "upper",
+          "style": "outline",
+          "size": 1.1
+        }
+      ]
+    },
+    {
+      "dur": 2.2,
+      "cam": {
+        "frame": "full",
+        "on": [
+          400,
+          880
+        ],
+        "w": 640,
+        "bg": "night",
+        "shake": [
+          [
+            1.0,
+            0.25,
+            14
+          ]
+        ]
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 400,
+            "face": 1,
+            "pose": "lie",
+            "y": 935,
+            "expr": "sleepy"
+          },
+          {
+            "t": 1.0,
+            "expr": "pain",
+            "shake": 1.5
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "bed",
+          "x": 380,
+          "y": 1000
+        },
+        {
+          "type": "phone",
+          "front": true,
+          "x": 335,
+          "y": 560,
+          "rot": 90,
+          "sfx": false,
+          "keys": [
+            {
+              "t": 0.6,
+              "x": 335,
+              "y": 560
+            },
+            {
+              "t": 1.0,
+              "x": 335,
+              "y": 870,
+              "ease": "in"
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "t": 1.0,
+          "type": "impact",
+          "x": 335,
+          "y": 860,
+          "text": "BỘP!",
+          "sfx": "slap"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.6,
+          "name": "slide_down",
+          "vol": 0.5
+        }
+      ]
+    },
+    {
+      "dur": 2.3,
+      "cam": {
+        "frame": "xclose",
+        "on": "bo",
+        "bg": "shock",
+        "zoom": [
+          1.0,
+          1.12
+        ]
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 400,
+            "face": 0,
+            "pose": "stand",
+            "expr": "pain",
+            "extras": [
+              "red"
+            ],
+            "shake": 2
+          },
+          {
+            "t": 0.05,
+            "say": "Á! Cái mũi tui!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 2.2,
+      "cam": {
+        "frame": "full",
+        "on": [
+          470,
+          880
+        ],
+        "w": 760
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 420,
+            "face": 1,
+            "pose": "sit_ground",
+            "expr": "shock",
+            "extras": [
+              "pale"
+            ]
+          },
+          {
+            "t": 0.3,
+            "say": "Hả? Sáng rồi á?!"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "bed",
+          "x": 380,
+          "y": 1000
+        }
+      ],
+      "text": [
+        {
+          "t": 0,
+          "dur": 1.2,
+          "text": "6 GIỜ SÁNG",
+          "pos": "upper",
+          "style": "box",
+          "size": 1.0
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "phone_ring",
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "dur": 2.2,
+      "cam": {
+        "frame": "close",
+        "on": "bo",
+        "bg": "gloom",
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 420,
+            "face": 1,
+            "pose": "hands_hips",
+            "expr": "determined",
+            "extras": [
+              "pale"
+            ]
+          },
+          {
+            "t": 0.1,
+            "say": "Tối nay... nhất định ngủ sớm!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 3.2,
+      "cam": {
+        "frame": "full",
+        "on": [
+          470,
+          880
+        ],
+        "w": 760,
+        "bg": "night",
+        "dy": 120
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 420,
+            "face": 1,
+            "pose": "sit_ground",
+            "expr": "laugh",
+            "hold": "phone",
+            "look": "down",
+            "vocal": "giggle"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "bed",
+          "x": 380,
+          "y": 1000
+        }
+      ],
+      "text": [
+        {
+          "t": 0,
+          "dur": 1.6,
+          "text": "TỐI HÔM ĐÓ...",
+          "pos": "upper",
+          "style": "outline",
+          "size": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "t": 2.0,
+          "name": "rimshot",
+          "vol": 0.5
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "text": "Follow {handle} để xem tập sau!",
+    "dur": 3.2,
+    "tag": "Tập mới mỗi ngày"
+  },
+  "publish": {
+    "title": "Quyết tâm ngủ sớm và cái kết 📱😴",
+    "description": "“Xem một clip thôi” — câu nói dối lớn nhất mỗi tối 🤣 Ai cũng từng bị điện thoại rơi vào mặt!",
+    "hashtags": [
+      "hoathinh",
+      "hai",
+      "ngusom",
+      "thucdem",
+      "cliphai",
+      "funny"
+    ],
+    "tags": [
+      "hoạt hình hài",
+      "clip hài",
+      "hoạt hình doodle",
+      "hài hước",
+      "người que",
+      "funny animation",
+      "doodle animation",
+      "stickman",
+      "ngủ sớm",
+      "thức khuya",
+      "lướt điện thoại",
+      "điện thoại rơi vào mặt",
+      "cú đêm"
+    ],
+    "youtube": {
+      "title": "Quyết tâm ngủ sớm và cái kết 📱😴 | Ai cũng từng như vậy",
+      "description": "Tối nào cũng hứa ngủ sớm, rồi “xem một clip thôi”… 3 tiếng sau điện thoại rơi thẳng vào mặt 😂\nBạn thường ngủ lúc mấy giờ? Bình luận nhé!",
+      "hashtags": [
+        "shorts",
+        "hoathinh",
+        "hai",
+        "ngusom",
+        "thucdem"
+      ]
+    },
+    "facebook": {
+      "title": "Quyết tâm ngủ sớm và cái kết 📱",
+      "description": "“Xem một clip thôi” — câu nói dối lớn nhất mỗi tối 🤣\n👉 Tag ngay đứa cú đêm nhất bạn biết!",
+      "hashtags": [
+        "reels",
+        "hoathinh",
+        "hai",
+        "thucdem",
+        "ngusom"
+      ]
+    },
+    "tiktok": {
+      "title": "Xem một clip thôi... 📱😴",
+      "description": "Hứa ngủ sớm rồi điện thoại rơi vào mặt 🤣 Tag đứa cú đêm!",
+      "hashtags": [
+        "xuhuong",
+        "fyp",
+        "hoathinh",
+        "hai",
+        "thucdem",
+        "ngusom"
+      ],
+      "tags": [
+        "ngủ sớm",
+        "thức khuya",
+        "lướt điện thoại",
+        "cú đêm",
+        "hoạt hình hài",
+        "clip hài"
+      ]
+    },
+    "pinned_comment": "Đang xem clip này lúc mấy giờ? Khai thật đi 😂👇"
+  }
+}

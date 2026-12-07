@@ -1,0 +1,533 @@
+{
+  "title": "Vợ hỏi: Anh nhìn gì đó? và cái kết",
+  "slug": "nhin-gi-do",
+  "formula": "misunderstanding (hiểu lầm) + vợ phạt kiểu bất ngờ",
+  "brand": {
+    "handle": "@doodleink"
+  },
+  "setting": "street",
+  "cast": {
+    "bo": {
+      "preset": "dad",
+      "tts": {
+        "eleven": "SdmGnkViMeeyj8437zXa",
+        "file_speed": 1.1
+      }
+    },
+    "me": {
+      "preset": "mom",
+      "tts": {
+        "eleven": "pJN0JrgGn3lXPoDMQTIR",
+        "file_speed": 1.1
+      }
+    },
+    "ngoc": {
+      "preset": "woman",
+      "shirt": "#ff8fab",
+      "pattern": "flowers",
+      "pattern_color": "#fff3b0",
+      "tts": {
+        "eleven": "4Da3f5bM6ljtHx4eGQao",
+        "file_speed": 1.08
+      }
+    }
+  },
+  "music": [
+    {
+      "from": 0,
+      "mood": "happy"
+    },
+    {
+      "from": 4.6,
+      "mood": "dramatic"
+    },
+    {
+      "from": 6.2,
+      "mood": "none"
+    },
+    {
+      "from": 6.5,
+      "mood": "suspense"
+    },
+    {
+      "from": 7.6,
+      "mood": "silly"
+    },
+    {
+      "from": 12.6,
+      "mood": "happy"
+    }
+  ],
+  "shots": [
+    {
+      "dur": 2.2,
+      "cam": {
+        "frame": "full",
+        "on": [
+          480,
+          870
+        ],
+        "w": 860
+      },
+      "chars": {
+        "me": [
+          {
+            "t": 0,
+            "x": 160,
+            "face": 1,
+            "pose": "walk",
+            "expr": "happy",
+            "move_to": [
+              240,
+              null
+            ],
+            "dur": 1.0
+          },
+          {
+            "t": 0.15,
+            "say": "Anh ơi, đi nhanh lên!"
+          }
+        ],
+        "bo": [
+          {
+            "t": 0,
+            "x": 380,
+            "face": 1,
+            "pose": "walk",
+            "expr": "neutral",
+            "move_to": [
+              440,
+              null
+            ],
+            "dur": 0.8
+          },
+          {
+            "t": 1.0,
+            "pose": "stand",
+            "expr": "starstruck",
+            "look": [
+              1,
+              0
+            ]
+          }
+        ],
+        "ngoc": [
+          {
+            "t": 0,
+            "x": 710,
+            "face": -1,
+            "pose": "stand",
+            "expr": "happy"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "sign",
+          "x": 770,
+          "y": 1000,
+          "scale": 1.35,
+          "text": "BÁNH MÌ"
+        }
+      ]
+    },
+    {
+      "dur": 2.4,
+      "cam": {
+        "frame": "close",
+        "on": "bo",
+        "bg": "love",
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 440,
+            "face": 1,
+            "pose": "stand",
+            "expr": "love",
+            "look": [
+              1,
+              0
+            ]
+          },
+          {
+            "t": 0.1,
+            "say": "Trời ơi... đẹp quá!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 1.6,
+      "cam": {
+        "frame": "close",
+        "on": "me",
+        "bg": "shock",
+        "punch": 0.05
+      },
+      "chars": {
+        "me": [
+          {
+            "t": 0,
+            "x": 240,
+            "face": 1,
+            "pose": "hands_hips",
+            "expr": "rage",
+            "extras": [
+              "red"
+            ]
+          },
+          {
+            "t": 0.05,
+            "say": "Anh nhìn gì đó?!",
+            "bubble": "shout"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 1.3,
+      "cam": {
+        "frame": "xclose",
+        "on": "bo",
+        "bg": "shock",
+        "zoom": [
+          1.0,
+          1.12
+        ]
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 440,
+            "face": 0,
+            "pose": "stand",
+            "expr": "panic",
+            "shake": 2.5,
+            "vocal": "gasp"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "t": 0.0,
+          "name": "record_scratch",
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "dur": 2.6,
+      "cam": {
+        "frame": "full",
+        "on": [
+          480,
+          870
+        ],
+        "w": 860
+      },
+      "chars": {
+        "bo": [
+          {
+            "t": 0,
+            "x": 440,
+            "face": 1,
+            "pose": "point",
+            "expr": "grin"
+          },
+          {
+            "t": 0.1,
+            "say": "Ổ bánh mì kìa em!"
+          }
+        ],
+        "me": [
+          {
+            "t": 0,
+            "x": 240,
+            "face": 1,
+            "pose": "hands_hips",
+            "expr": "angry"
+          },
+          {
+            "t": 1.3,
+            "expr": "confused",
+            "look": [
+              1,
+              -0.2
+            ]
+          },
+          {
+            "t": 1.9,
+            "expr": "happy"
+          }
+        ],
+        "ngoc": [
+          {
+            "t": 0,
+            "x": 710,
+            "face": 1,
+            "pose": "walk",
+            "expr": "happy",
+            "move_to": [
+              1200,
+              null
+            ],
+            "dur": 1.2
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "sign",
+          "x": 770,
+          "y": 1000,
+          "scale": 1.35,
+          "text": "BÁNH MÌ"
+        }
+      ],
+      "fx": [
+        {
+          "t": 1.2,
+          "type": "lightbulb",
+          "on": "me",
+          "at": "head_top",
+          "dy": -30
+        }
+      ]
+    },
+    {
+      "dur": 2.4,
+      "cam": {
+        "frame": "full",
+        "on": [
+          500,
+          870
+        ],
+        "w": 820
+      },
+      "chars": {
+        "me": [
+          {
+            "t": 0,
+            "x": 300,
+            "face": 1,
+            "pose": "eat",
+            "expr": "love",
+            "hold": "burger",
+            "hold_b": "burger"
+          },
+          {
+            "t": 1.5,
+            "vocal": "burp"
+          }
+        ],
+        "bo": [
+          {
+            "t": 0,
+            "x": 520,
+            "face": -1,
+            "pose": "hold_out",
+            "expr": "happy"
+          },
+          {
+            "t": 0.2,
+            "say": "Phần anh đâu em?"
+          },
+          {
+            "t": 1.5,
+            "expr": "sad"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "sign",
+          "x": 770,
+          "y": 1000,
+          "scale": 1.35,
+          "text": "BÁNH MÌ"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "chomp",
+          "vol": 0.6
+        },
+        {
+          "t": 0.9,
+          "name": "chomp",
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "dur": 2.2,
+      "cam": {
+        "frame": "close",
+        "on": "me",
+        "bg": "rays",
+        "zoom": [
+          1.0,
+          1.08
+        ]
+      },
+      "chars": {
+        "me": [
+          {
+            "t": 0,
+            "x": 300,
+            "face": 1,
+            "pose": "eat",
+            "expr": "smug",
+            "hold": "burger"
+          },
+          {
+            "t": 0.1,
+            "say": "Nhìn no rồi còn gì!"
+          }
+        ]
+      }
+    },
+    {
+      "dur": 3.2,
+      "cam": {
+        "frame": "full",
+        "on": [
+          500,
+          870
+        ],
+        "w": 820,
+        "dy": 150
+      },
+      "chars": {
+        "me": [
+          {
+            "t": 0,
+            "x": 300,
+            "face": 1,
+            "pose": "eat",
+            "expr": "happy",
+            "hold": "burger"
+          }
+        ],
+        "bo": [
+          {
+            "t": 0,
+            "x": 520,
+            "face": -1,
+            "pose": "sit_ground",
+            "expr": "cry"
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "sign",
+          "x": 770,
+          "y": 1000,
+          "scale": 1.35,
+          "text": "BÁNH MÌ"
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.1,
+          "type": "rain_cloud",
+          "on": "bo",
+          "at": "head_top",
+          "dy": -60,
+          "dur": 3.0
+        }
+      ],
+      "sfx": [
+        {
+          "t": 2.0,
+          "name": "sad_trombone",
+          "vol": 0.45
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "text": "Follow {handle} để xem tập sau!",
+    "dur": 3.2,
+    "tag": "Tập mới mỗi ngày"
+  },
+  "publish": {
+    "title": "Vợ hỏi “Anh nhìn gì đó?” và cái kết 🥖😭",
+    "description": "Nhìn bánh mì thôi mà cũng bị phạt nhịn đói 🤣 Tag ngay ông chồng hay “nhìn lung tung”!",
+    "hashtags": [
+      "hoathinh",
+      "hai",
+      "vochong",
+      "giadinh",
+      "cliphai",
+      "funny"
+    ],
+    "tags": [
+      "hoạt hình hài",
+      "clip hài",
+      "hoạt hình doodle",
+      "hài hước",
+      "người que",
+      "funny animation",
+      "doodle animation",
+      "stickman",
+      "vợ chồng",
+      "anh nhìn gì đó",
+      "bánh mì",
+      "hiểu lầm",
+      "hài gia đình"
+    ],
+    "youtube": {
+      "title": "Vợ hỏi “Anh nhìn gì đó?” và cái kết 🥖😭 | Hài vợ chồng",
+      "description": "Đang đi dạo, chồng nhìn say đắm… vợ nổi cơn ghen. Hoá ra anh chỉ nhìn ổ bánh mì! Và đây là hình phạt 😂\nCác chồng đã bao giờ bị oan như vậy chưa?",
+      "hashtags": [
+        "shorts",
+        "hoathinh",
+        "hai",
+        "vochong",
+        "giadinh"
+      ]
+    },
+    "facebook": {
+      "title": "Vợ hỏi anh nhìn gì đó và cái kết 🥖",
+      "description": "Nhìn bánh mì thôi mà cũng bị phạt nhịn đói 🤣\n👉 Tag ngay ông chồng nhà bạn vào xem!",
+      "hashtags": [
+        "reels",
+        "hoathinh",
+        "hai",
+        "vochong",
+        "giadinh"
+      ]
+    },
+    "tiktok": {
+      "title": "Anh nhìn gì đó?! 🥖😭",
+      "description": "Chồng nhìn bánh mì, vợ tưởng nhìn gái 🤣 Tag chồng vào!",
+      "hashtags": [
+        "xuhuong",
+        "fyp",
+        "hoathinh",
+        "hai",
+        "vochong",
+        "giadinh"
+      ],
+      "tags": [
+        "vợ chồng",
+        "anh nhìn gì đó",
+        "hiểu lầm",
+        "hài gia đình",
+        "hoạt hình hài",
+        "clip hài"
+      ]
+    },
+    "pinned_comment": "Các chồng ơi, đã bao giờ bị oan như thế này chưa? 😂👇"
+  }
+}
